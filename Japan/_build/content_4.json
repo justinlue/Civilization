@@ -1,0 +1,43 @@
+[
+{"id":"kyoto","kanji":"京都府","kana":"きょうとふ","romaji":"Kyoto","region":"kinki","tagline":"千年の都、お茶と寺社の宝庫","spots":["清水寺","金閣寺","伏見稲荷大社"],"foods":["宇治茶・抹茶スイーツ","京漬物","八つ橋"],"access":"東海道新幹線で京都へ。JR・私鉄・市バスが観光地を結ぶ。",
+ "cities":[
+  {"id":"kyoto","kanji":"京都","kana":"きょうと","romaji":"Kyoto","lat":35.012,"lon":135.768,"capital":true,"spots":["清水寺","金閣寺","嵐山"],"foods":["抹茶スイーツ","湯豆腐"],"access":"東海道新幹線・京都駅。地下鉄・市バスが市内を網羅。"},
+  {"id":"uji","kanji":"宇治","kana":"うじ","romaji":"Uji","lat":34.884,"lon":135.799,"spots":["平等院鳳凰堂","宇治上神社"],"foods":["宇治茶","抹茶スイーツ"],"access":"JR奈良線で京都から約20分。"},
+  {"id":"miyazu","kanji":"宮津","kana":"みやづ","romaji":"Miyazu","lat":35.535,"lon":135.196,"spots":["天橋立","傘松公園"],"foods":["カニ","ちりめん"],"access":"京都丹後鉄道で京都から特急で約2時間。"}]},
+{"id":"osaka","kanji":"大阪府","kana":"おおさかふ","romaji":"Osaka","region":"kinki","tagline":"天下の台所、笑いと食い倒れの街","spots":["大阪城","道頓堀","通天閣"],"foods":["たこ焼き","お好み焼き","串カツ"],"access":"東海道・山陽新幹線 新大阪駅。関西国際空港・伊丹空港。",
+ "cities":[
+  {"id":"osaka","kanji":"大阪","kana":"おおさか","romaji":"Osaka","lat":34.694,"lon":135.502,"capital":true,"spots":["大阪城","道頓堀"],"foods":["たこ焼き","お好み焼き"],"access":"新幹線・新大阪駅、JR大阪駅。地下鉄網が充実。"},
+  {"id":"sakai","kanji":"堺","kana":"さかい","romaji":"Sakai","lat":34.573,"lon":135.483,"spots":["大仙公園","旧堺燈台"],"foods":["包丁","和菓子"],"access":"南海本線で難波から約10分。"},
+  {"id":"kishiwada","kanji":"岸和田","kana":"きしわだ","romaji":"Kishiwada","lat":34.46,"lon":135.37,"spots":["岸和田城","だんじり会館"],"foods":["かしみん焼き","水なす"],"access":"南海本線で難波から約30分。"}]},
+{"id":"hyogo","kanji":"兵庫県","kana":"ひょうごけん","romaji":"Hyogo","region":"kinki","tagline":"海と城と、異人館の港町","spots":["姫路城","有馬温泉","北野異人館街"],"foods":["神戸牛","明石焼き","姫路おでん"],"access":"山陽新幹線で新神戸・姫路へ。神戸空港・伊丹空港あり。",
+ "cities":[
+  {"id":"kobe","kanji":"神戸","kana":"こうべ","romaji":"Kobe","lat":34.690,"lon":135.196,"capital":true,"spots":["北野異人館街","メリケンパーク"],"foods":["神戸牛","南京町の中華"],"access":"山陽新幹線・新神戸駅。大阪からJRで約25分。"},
+  {"id":"himeji","kanji":"姫路","kana":"ひめじ","romaji":"Himeji","lat":34.815,"lon":134.685,"spots":["姫路城","好古園"],"foods":["姫路おでん","穴子"],"access":"山陽新幹線・姫路駅から徒歩で姫路城へ。"},
+  {"id":"arima","kanji":"有馬温泉","kana":"ありまおんせん","romaji":"Arima Onsen","lat":34.80,"lon":135.23,"spots":["金の湯・銀の湯","有馬温泉街"],"foods":["炭酸せんべい","山の幸"],"access":"神戸から神戸電鉄で約30分。大阪からバスで約1時間。"}]},
+{"id":"nara","kanji":"奈良県","kana":"ならけん","romaji":"Nara","region":"kinki","tagline":"古都の鹿と、大仏さま","spots":["東大寺","奈良公園の鹿","春日大社"],"foods":["柿の葉寿司","奈良漬","吉野葛"],"access":"近鉄奈良線で大阪難波から約40分、京都から約45分。",
+ "cities":[
+  {"id":"nara","kanji":"奈良","kana":"なら","romaji":"Nara","lat":34.685,"lon":135.805,"capital":true,"spots":["東大寺","奈良公園"],"foods":["柿の葉寿司","奈良漬"],"access":"近鉄奈良駅。大阪難波から約40分。"},
+  {"id":"kashihara","kanji":"橿原","kana":"かしはら","romaji":"Kashihara","lat":34.509,"lon":135.793,"spots":["橿原神宮","藤原宮跡"],"foods":["そうめん","柿の葉寿司"],"access":"近鉄橿原線で奈良から約35分。"},
+  {"id":"yoshino","kanji":"吉野","kana":"よしの","romaji":"Yoshino","lat":34.39,"lon":135.86,"spots":["吉野山の桜","金峯山寺"],"foods":["吉野葛","葛餅"],"access":"近鉄吉野線で橿原神宮前から約40分。"}]},
+{"id":"wakayama","kanji":"和歌山県","kana":"わかやまけん","romaji":"Wakayama","region":"kinki","tagline":"聖地・熊野と、梅干しの里","spots":["高野山","那智の滝","白浜温泉"],"foods":["梅干し","みかん","和歌山ラーメン"],"access":"JR紀勢本線特急くろしおで新大阪から。南紀白浜空港あり。",
+ "cities":[
+  {"id":"wakayama","kanji":"和歌山","kana":"わかやま","romaji":"Wakayama","lat":34.230,"lon":135.171,"capital":true,"spots":["和歌山城","和歌浦"],"foods":["和歌山ラーメン","梅干し"],"access":"JR紀州路快速で新大阪から約1時間。"},
+  {"id":"shirahama","kanji":"白浜","kana":"しらはま","romaji":"Shirahama","lat":33.68,"lon":135.35,"spots":["白良浜","三段壁"],"foods":["海鮮","梅干し"],"access":"JR特急くろしおで新大阪から約2時間20分。南紀白浜空港あり。"},
+  {"id":"koyasan","kanji":"高野山","kana":"こうやさん","romaji":"Koyasan","lat":34.21,"lon":135.58,"spots":["奥之院","壇上伽藍"],"foods":["精進料理","胡麻豆腐"],"access":"南海高野線で難波から約1時間30分、ケーブルカー乗り換え。"},
+  {"id":"nachikatsuura","kanji":"那智勝浦","kana":"なちかつうら","romaji":"Nachikatsuura","lat":33.63,"lon":135.94,"spots":["那智の滝","熊野那智大社"],"foods":["まぐろ","梅干し"],"access":"JR紀勢本線特急で新大阪から約3時間30分。"}]},
+{"id":"tottori","kanji":"鳥取県","kana":"とっとりけん","romaji":"Tottori","region":"chugoku","tagline":"砂丘と梨と、名探偵のふるさと","spots":["鳥取砂丘","大山","白壁土蔵群"],"foods":["二十世紀梨","松葉ガニ","らっきょう"],"access":"JR山陰本線。鳥取砂丘コナン空港あり。",
+ "cities":[
+  {"id":"tottori","kanji":"鳥取","kana":"とっとり","romaji":"Tottori","lat":35.504,"lon":134.238,"capital":true,"spots":["鳥取砂丘","鳥取城跡"],"foods":["梨","松葉ガニ"],"access":"JR山陰本線・鳥取駅。鳥取砂丘コナン空港からバスで約20分。"},
+  {"id":"yonago","kanji":"米子","kana":"よなご","romaji":"Yonago","lat":35.428,"lon":133.331,"spots":["米子城跡","皆生温泉"],"foods":["乳製品","境港の海鮮"],"access":"JR山陰本線・米子駅。米子空港あり。"},
+  {"id":"kurayoshi","kanji":"倉吉","kana":"くらよし","romaji":"Kurayoshi","lat":35.43,"lon":133.83,"spots":["白壁土蔵群","打吹公園"],"foods":["二十世紀梨","和菓子"],"access":"JR山陰本線・倉吉駅からバスで約10分。"}]},
+{"id":"shimane","kanji":"島根県","kana":"しまねけん","romaji":"Shimane","region":"chugoku","tagline":"縁結びの聖地と、神話の国","spots":["出雲大社","松江城","石見銀山"],"foods":["出雲そば","しじみ","和菓子"],"access":"JR山陰本線。出雲縁結び空港あり。",
+ "cities":[
+  {"id":"matsue","kanji":"松江","kana":"まつえ","romaji":"Matsue","lat":35.472,"lon":133.051,"capital":true,"spots":["松江城","宍道湖の夕日"],"foods":["しじみ汁","出雲そば"],"access":"JR山陰本線・松江駅。出雲空港からバスで約25分。"},
+  {"id":"izumo","kanji":"出雲","kana":"いずも","romaji":"Izumo","lat":35.367,"lon":132.755,"spots":["出雲大社","日御碕"],"foods":["出雲そば","ぜんざい"],"access":"JR山陰本線・出雲市駅から一畑電車で出雲大社前へ。"},
+  {"id":"tsuwano","kanji":"津和野","kana":"つわの","romaji":"Tsuwano","lat":34.47,"lon":131.84,"spots":["殿町通り","太皷谷稲成神社"],"foods":["鯉料理","源氏巻"],"access":"JR山口線・津和野駅。"}]},
+{"id":"okayama","kanji":"岡山県","kana":"おかやまけん","romaji":"Okayama","region":"chugoku","tagline":"桃太郎伝説と、白壁の美観地区","spots":["倉敷美観地区","後楽園","岡山城"],"foods":["白桃","マスカット","きびだんご"],"access":"山陽新幹線で岡山へ。瀬戸大橋で四国とつながる。",
+ "cities":[
+  {"id":"okayama","kanji":"岡山","kana":"おかやま","romaji":"Okayama","lat":34.655,"lon":133.919,"capital":true,"spots":["後楽園","岡山城"],"foods":["きびだんご","白桃"],"access":"山陽新幹線・岡山駅。新大阪から約45分。"},
+  {"id":"kurashiki","kanji":"倉敷","kana":"くらしき","romaji":"Kurashiki","lat":34.585,"lon":133.772,"spots":["倉敷美観地区","大原美術館"],"foods":["マスカット","和菓子"],"access":"JR山陽本線で岡山から約15分。"},
+  {"id":"tsuyama","kanji":"津山","kana":"つやま","romaji":"Tsuyama","lat":35.07,"lon":134.00,"spots":["津山城（鶴山公園）","城東町並み保存地区"],"foods":["ホルモンうどん","作州牛"],"access":"JR津山線で岡山から約50分。"}]}
+]

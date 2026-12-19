@@ -1,0 +1,42 @@
+[
+{"id":"gunma","kanji":"群馬県","kana":"ぐんまけん","romaji":"Gunma","region":"kanto","tagline":"温泉と山の幸、上毛かるたの県","spots":["草津温泉","富岡製糸場","尾瀬"],"foods":["下仁田ねぎ","こんにゃく","焼きまんじゅう"],"access":"上越・北陸新幹線で高崎へ。高崎からJR各線で各地へ。",
+ "cities":[
+  {"id":"maebashi","kanji":"前橋","kana":"まえばし","romaji":"Maebashi","lat":36.391,"lon":139.061,"capital":true,"spots":["前橋公園","臨江閣"],"foods":["焼きまんじゅう","しもつかれ"],"access":"JR両毛線・前橋駅。高崎から約15分。"},
+  {"id":"takasaki","kanji":"高崎","kana":"たかさき","romaji":"Takasaki","lat":36.322,"lon":139.012,"spots":["高崎白衣大観音","少林山達磨寺"],"foods":["高崎だるま","パスタ"],"access":"上越・北陸新幹線・高崎駅。東京から約50分。"},
+  {"id":"kusatsu","kanji":"草津","kana":"くさつ","romaji":"Kusatsu","lat":36.62,"lon":138.60,"spots":["湯畑","草津温泉街"],"foods":["温泉まんじゅう","湯の花"],"access":"高崎からJR吾妻線・バスで約2時間。"}]},
+{"id":"saitama","kanji":"埼玉県","kana":"さいたまけん","romaji":"Saitama","region":"kanto","tagline":"小江戸の蔵と、パワースポットの山","spots":["川越蔵造りの町並み","長瀞渓谷","三峯神社"],"foods":["草加せんべい","川越いも","うなぎ"],"access":"東北・上越新幹線で大宮へ。東京から通勤電車で約30分。",
+ "cities":[
+  {"id":"saitama","kanji":"さいたま","kana":"さいたま","romaji":"Saitama","lat":35.861,"lon":139.645,"capital":true,"spots":["大宮盆栽村","鉄道博物館"],"foods":["うなぎ","芋ようかん"],"access":"大宮駅は新幹線・JR各線のターミナル。"},
+  {"id":"kawagoe","kanji":"川越","kana":"かわごえ","romaji":"Kawagoe","lat":35.925,"lon":139.485,"spots":["蔵造りの町並み","時の鐘"],"foods":["さつまいも菓子","うなぎ"],"access":"東武東上線・JR川越線で池袋から約30分。"},
+  {"id":"chichibu","kanji":"秩父","kana":"ちちぶ","romaji":"Chichibu","lat":35.992,"lon":139.085,"spots":["秩父神社","長瀞渓谷"],"foods":["秩父そば","豚みそ丼"],"access":"西武秩父線で池袋から約1時間20分。"}]},
+{"id":"chiba","kanji":"千葉県","kana":"ちばけん","romaji":"Chiba","region":"kanto","tagline":"房総の海と、成田のお参り","spots":["成田山新勝寺","鋸山","房総の海"],"foods":["落花生","銚子の醤油","海鮮"],"access":"成田国際空港。JR総武線・京葉線で東京から約40分。",
+ "cities":[
+  {"id":"chiba","kanji":"千葉","kana":"ちば","romaji":"Chiba","lat":35.607,"lon":140.106,"capital":true,"spots":["千葉城（亥鼻公園）","千葉港"],"foods":["落花生","海鮮丼"],"access":"JR総武線快速で東京から約40分。"},
+  {"id":"narita","kanji":"成田","kana":"なりた","romaji":"Narita","lat":35.777,"lon":140.318,"spots":["成田山新勝寺","成田山表参道"],"foods":["うなぎ","鉄砲漬"],"access":"成田国際空港から京成線で約10分。東京から約1時間。"},
+  {"id":"tateyama","kanji":"館山","kana":"たてやま","romaji":"Tateyama","lat":34.996,"lon":139.870,"spots":["館山城","白浜海岸"],"foods":["房総の海の幸","びわ"],"access":"JR内房線特急で東京から約1時間50分。"}]},
+{"id":"tokyo","kanji":"東京都","kana":"とうきょうと","romaji":"Tokyo","region":"kanto","tagline":"江戸の粋と、世界の最先端が交差する","spots":["浅草寺","明治神宮","東京スカイツリー"],"foods":["もんじゃ焼き","江戸前寿司","雷おこし"],"access":"東京駅に新幹線が集結。羽田空港・成田空港の2大空港。",
+ "cities":[
+  {"id":"tokyo","kanji":"東京","kana":"とうきょう","romaji":"Tokyo","lat":35.690,"lon":139.700,"capital":true,"spots":["浅草寺","皇居外苑"],"foods":["もんじゃ焼き","江戸前寿司"],"access":"JR山手線・地下鉄網が都内を網羅。新幹線は東京駅。"},
+  {"id":"hachioji","kanji":"八王子","kana":"はちおうじ","romaji":"Hachioji","lat":35.666,"lon":139.316,"spots":["高尾山","八王子城跡"],"foods":["八王子ラーメン","とろろそば"],"access":"JR中央線特急で新宿から約40分。"},
+  {"id":"okutama","kanji":"奥多摩","kana":"おくたま","romaji":"Okutama","lat":35.81,"lon":139.10,"spots":["奥多摩湖","日原鍾乳洞"],"foods":["わさび","山菜料理"],"access":"JR青梅線で立川から約1時間20分。"}]},
+{"id":"kanagawa","kanji":"神奈川県","kana":"かながわけん","romaji":"Kanagawa","region":"kanto","tagline":"港町ヨコハマと、古都・鎌倉","spots":["鎌倉大仏","箱根温泉・芦ノ湖","みなとみらい"],"foods":["横浜中華街","しゅうまい","箱根寄木細工"],"access":"東海道新幹線・新横浜駅。羽田空港から京急で横浜へ約25分。",
+ "cities":[
+  {"id":"yokohama","kanji":"横浜","kana":"よこはま","romaji":"Yokohama","lat":35.444,"lon":139.638,"capital":true,"spots":["みなとみらい","横浜中華街"],"foods":["しゅうまい","中華料理"],"access":"東海道新幹線・新横浜駅から地下鉄で約15分。"},
+  {"id":"kamakura","kanji":"鎌倉","kana":"かまくら","romaji":"Kamakura","lat":35.319,"lon":139.550,"spots":["高徳院の大仏","鶴岡八幡宮"],"foods":["鎌倉野菜","和菓子"],"access":"JR横須賀線で東京から約1時間。"},
+  {"id":"hakone","kanji":"箱根","kana":"はこね","romaji":"Hakone","lat":35.232,"lon":139.107,"spots":["芦ノ湖","箱根神社"],"foods":["温泉まんじゅう","寄木細工"],"access":"小田急ロマンスカーで新宿から約1時間25分。"}]},
+{"id":"niigata","kanji":"新潟県","kana":"にいがたけん","romaji":"Niigata","region":"chubu","tagline":"米と酒、雪と海の国","spots":["佐渡島","越後湯沢温泉","苗場"],"foods":["コシヒカリ","笹団子","へぎそば"],"access":"上越新幹線で新潟・長岡へ。新潟空港あり。",
+ "cities":[
+  {"id":"niigata","kanji":"新潟","kana":"にいがた","romaji":"Niigata","lat":37.916,"lon":139.036,"capital":true,"spots":["萬代橋","朱鷺メッセ"],"foods":["へぎそば","日本酒"],"access":"上越新幹線・新潟駅。東京から最速約1時間40分。"},
+  {"id":"nagaoka","kanji":"長岡","kana":"ながおか","romaji":"Nagaoka","lat":37.446,"lon":138.851,"spots":["長岡花火","錦鯉の里"],"foods":["長岡生姜醤油ラーメン","栃尾あぶらげ"],"access":"上越新幹線・長岡駅。新潟から約20分。"},
+  {"id":"sado","kanji":"佐渡","kana":"さど","romaji":"Sado","lat":38.02,"lon":138.37,"spots":["佐渡金山","たらい舟"],"foods":["佐渡の海鮮","柿"],"access":"新潟港からジェットフォイルで約1時間。"}]},
+{"id":"toyama","kanji":"富山県","kana":"とやまけん","romaji":"Toyama","region":"chubu","tagline":"立山連峰と、富山湾の宝石","spots":["立山黒部アルペンルート","黒部ダム","五箇山合掌造り"],"foods":["ホタルイカ","白えび","富山ブラックラーメン"],"access":"北陸新幹線で富山へ。富山きときと空港あり。",
+ "cities":[
+  {"id":"toyama","kanji":"富山","kana":"とやま","romaji":"Toyama","lat":36.696,"lon":137.212,"capital":true,"spots":["富岩運河環水公園","富山城"],"foods":["白えび天丼","富山ブラック"],"access":"北陸新幹線・富山駅。東京から最速約2時間10分。"},
+  {"id":"takaoka","kanji":"高岡","kana":"たかおか","romaji":"Takaoka","lat":36.754,"lon":137.026,"spots":["高岡大仏","瑞龍寺"],"foods":["高岡銅器","昆布"],"access":"JRあいの風とやま鉄道で富山から約20分。"},
+  {"id":"tateyama","kanji":"立山","kana":"たてやま","romaji":"Tateyama","lat":36.58,"lon":137.31,"spots":["立山室堂","雪の大谷"],"foods":["山菜","とち餅"],"access":"富山地方鉄道で富山から約1時間、立山駅からケーブルカー。"}]},
+{"id":"ishikawa","kanji":"石川県","kana":"いしかわけん","romaji":"Ishikawa","region":"chubu","tagline":"金箔のきらめく、加賀百万石の城下町","spots":["兼六園","東茶屋街","白米千枚田"],"foods":["金箔スイーツ","加賀友禅","ズワイガニ"],"access":"北陸新幹線で金沢へ。小松空港あり。",
+ "cities":[
+  {"id":"kanazawa","kanji":"金沢","kana":"かなざわ","romaji":"Kanazawa","lat":36.561,"lon":136.656,"capital":true,"spots":["兼六園","金沢21世紀美術館"],"foods":["金箔ソフト","和菓子"],"access":"北陸新幹線・金沢駅。東京から最速約2時間30分。"},
+  {"id":"wajima","kanji":"輪島","kana":"わじま","romaji":"Wajima","lat":37.39,"lon":136.90,"spots":["白米千枚田","輪島朝市"],"foods":["輪島塗","海鮮"],"access":"金沢から特急バスで約2時間。"},
+  {"id":"kaga","kanji":"加賀","kana":"かが","romaji":"Kaga","lat":36.30,"lon":136.37,"spots":["山代温泉","那谷寺"],"foods":["加賀温泉郷の会席","九谷焼"],"access":"北陸新幹線・加賀温泉駅すぐ。"}]}
+]
