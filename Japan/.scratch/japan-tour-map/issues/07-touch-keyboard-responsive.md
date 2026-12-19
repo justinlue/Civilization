@@ -4,9 +4,13 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Pinch-zoom and one-finger drag work on touch devices
-- [ ] On a phone-width screen the profile panel is a usable bottom sheet
-- [ ] Tab/Enter/Space reach Prefectures and city markers; +/−/0 zoom keys work
-- [ ] Interactive controls have accessible names
+- [x] Pinch-zoom and one-finger drag work on touch devices
+- [x] On a phone-width screen the profile panel is a usable bottom sheet
+- [x] Tab/Enter/Space reach Prefectures and city markers; +/−/0 zoom keys work
+- [x] Interactive controls have accessible names
+
+## Comments
+
+Verified real multi-touch drag and pinch-zoom, phone-width expandable/dismissible bottom sheet without obstructing city markers, Tab/Enter/Space navigation across prefectures and city markers (preserving focus during fly-to and zoom), +/−/0/Escape shortcuts with open-dialog guard, visible focus styling, and accessible names. See 82dec47, b002778, and f1d4ca6.

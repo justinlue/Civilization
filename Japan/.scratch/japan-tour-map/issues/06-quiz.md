@@ -4,9 +4,13 @@
 
 **Blocked by:** 02, 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A round runs 10 random questions across all three types with 4 choices each
-- [ ] Correct and wrong answers give immediate feedback and advance
-- [ ] End screen shows score; best score persists across reloads
-- [ ] Outline questions render recognisable shapes and the right answer is always among the options
+- [x] A round runs 10 random questions across all three types with 4 choices each
+- [x] Correct and wrong answers give immediate feedback and advance
+- [x] End screen shows score; best score persists across reloads
+- [x] Outline questions render recognisable shapes and the right answer is always among the options
+
+## Comments
+
+Verified 10-question rounds spanning outline, capital, and unambiguous specialty questions with 4 shuffled options, recognisable single-ring framing for Okinawa/Tokyo/Nagasaki, instant right/wrong feedback with Koharu reactions inside the modal, end-screen score, best-score persistence across reloads, and storage fallback. See 7b717ac, b1af69c, and f1d4ca6.

@@ -4,9 +4,13 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] こはる appears with speech bubbles reacting to hover, select and stamp events
-- [ ] Sparkle/speed-line transitions play on selection and stamp moments
-- [ ] Sound effects play after first interaction; mute toggle works and persists
-- [ ] Reduced-motion users get no disorienting animation; no copyrighted characters or external assets
+- [x] こはる appears with speech bubbles reacting to hover, select and stamp events
+- [x] Sparkle/speed-line transitions play on selection and stamp moments
+- [x] Sound effects play after first interaction; mute toggle works and persists
+- [x] Reduced-motion users get no disorienting animation; no copyrighted characters or external assets
+
+## Comments
+
+Verified inline-SVG chibi mascot こはる (map + quiz modal), hover/select/stamp/47-complete/quiz speech-bubble reactions, sparkle & speed-line transitions (including modal celebration bursts), reduced-motion suppression, gesture-gated 5-sound WebAudio synth, and persistent mute toggle with storage fallback. See 3048020, edee1c2, and f1d4ca6.
