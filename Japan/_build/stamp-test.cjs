@@ -1,3 +1,5 @@
+const {visit,point} = require("./pointer.cjs");
+const {prefectures} = require("./content.json");
 const {chromium} = require("playwright");
 const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
@@ -10,11 +12,13 @@ const path = require("node:path");
     page.setDefaultTimeout(2000);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    await page.clock.install();
     await page.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
     const book = page.getByRole("button",{name:/Stamp rally/});
-    const visit = selector => page.locator(selector).dispatchEvent("click");
-    await visit("#main path[data-id=tokyo]");
-    await visit("#ogasawara path[data-id=tokyo]");
+    const home = page.getByRole("button",{name:"Reset view"});
+    await visit(page,"main","tokyo");
+    await home.click();
+    await visit(page,"ogasawara","tokyo");
     assert.match(await book.innerText(),/1 \/ 47/);
     await book.click();
     const album = page.getByRole("dialog");
@@ -34,23 +38,24 @@ const path = require("node:path");
       get(){throw new DOMException("Storage denied","SecurityError");}
     }));
     await page.reload();
-    await page.mouse.click(800,180);
-    assert.match(await book.innerText(),/1 \/ 47/);
-    await page.locator("path[data-id]").evaluateAll(paths=>{
-      for (const path of paths) path.dispatchEvent(new MouseEvent("click",{bubbles:true}));
-    });
+    for (const pref of prefectures) {
+      await visit(page,pref.id==="okinawa"?"okinawa":"main",pref.id);
+      if (!await album.isVisible()) await home.click();
+    }
     assert.ok(await album.getByText("日本一周 制覇",{exact:true}).isVisible());
     assert.match(await album.innerText(),/47 \/ 47/);
     await album.getByRole("button",{name:"Back to map"}).click();
-    await visit("#main path[data-id=tokyo]");
+    await home.click();
+    await visit(page,"main","tokyo");
     assert.ok(!await album.isVisible());
     await page.reload();
-    await page.mouse.move(800,180);
+    const coords = await point(page.getByLabel("北海道",{exact:true}));
+    await page.mouse.move(...coords);
     const tooltip = page.getByRole("tooltip");
     assert.match(await tooltip.innerText(),/北海道.*札幌.*Uncollected/s);
-    await page.mouse.click(800,180);
+    await visit(page,"main","hokkaido");
     await page.getByRole("button",{name:"Reset view"}).click();
-    await page.mouse.move(800,180);
+    await page.mouse.move(...coords);
     assert.match(await tooltip.innerText(),/北海道.*札幌.*Collected/s);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }

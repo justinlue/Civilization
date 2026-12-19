@@ -43,6 +43,7 @@ nav button:active{transform:translateY(2px);box-shadow:none}
 .inset .land{filter:none}
 .inset .labels{font-size:72px;stroke-width:10px}
 #bonin .land path{stroke-width:3px}
+#bonin .land path:is(:hover,.hovered){stroke-width:5px}
 #profile{position:absolute;top:80px;bottom:0;right:0;width:340px;overflow:auto;background:var(--paper);border-left:var(--edge);padding:20px}
 body:has(#profile:not([hidden])) main{margin-right:340px}
 body:has(#profile:not([hidden])) #main{width:calc(97% - clamp(160px,16vw,240px))}
@@ -180,8 +181,9 @@ document.addEventListener('prefectureselect',({detail:{id}})=>{
   if (stamps.has(id)) return;
   stamps.add(id);
   saveStamps();
+  rally.classList.remove('earned');
+  void rally.offsetWidth; // Restart the imprint even when the previous stamp is still animating.
   rally.classList.add('earned');
-  document.dispatchEvent(new CustomEvent('stampaward',{detail:{id,count:stamps.size}}));
   if (stamps.size===47) album.showModal();
 });
 const legend = document.querySelector('#legend ul');
@@ -235,12 +237,15 @@ function project(city) {
   const merc = Math.asinh(Math.tan(city.lat*Math.PI/180))*180/Math.PI;
   return {x:(city.lon-x0)*scale,y:(y1-merc)*scale,city};
 }
+function projectedCities(id,view) {
+  return byId[id].cities.filter(city=>city.view===view).map(project);
+}
 function drawPins(svg) {
   const layer = svg.querySelector('.pins');
   layer.replaceChildren();
   if (!selectedId) return;
   const scale = svg.getScreenCTM().a;
-  const points = byId[selectedId].cities.filter(c=>c.view===svg.id).map(project);
+  const points = projectedCities(selectedId,svg.id);
   const placed = [];
   const {a,e,f} = svg.getScreenCTM(), rect = svg.getBoundingClientRect();
   for (const {x,y,city} of points) {
@@ -293,7 +298,7 @@ function framePrefecture(id,{svg,fly}) {
   // Frame the main island of each inset group, excluding distant outliers.
   const rings = geo.views[key].prefs[id];
   const bounds = key==='main' && !['tokyo','nagasaki'].includes(id) ? path.getBBox() : ringBox(rings[0]);
-  const points = byId[id].cities.filter(city=>city.view===key).map(project);
+  const points = projectedCities(id,key);
   const x = Math.min(bounds.x,...points.map(p=>p.x)), y = Math.min(bounds.y,...points.map(p=>p.y));
   const width = Math.max(bounds.x+bounds.width,...points.map(p=>p.x))-x;
   const height = Math.max(bounds.y+bounds.height,...points.map(p=>p.y))-y;
@@ -320,6 +325,25 @@ document.addEventListener('pointerdown',()=>stampTip.hidden=true);
 document.addEventListener('pointerout',e=>{
   if (e.target.dataset.id) stampTip.hidden = true;
 });
+let pendingVisit;
+function cancelVisit() {
+  clearTimeout(pendingVisit?.timer);
+  pendingVisit = null;
+}
+function visit(id,key,detail) {
+  if (detail>1 && pendingVisit?.id===id && pendingVisit.key===key) {
+    cancelVisit();
+    return;
+  }
+  if (pendingVisit) pendingVisit.commit();
+  if (!detail) return selectPrefecture(id,key);
+  // Allow a second pointer click to turn this visit into a zoom gesture.
+  function commit() {
+    cancelVisit();
+    selectPrefecture(id,key);
+  }
+  pendingVisit = {id,key,commit,timer:setTimeout(commit,250)};
+}
 function setupMap(svg,key,home) {
   let animation;
   function current() {
@@ -380,13 +404,13 @@ function setupMap(svg,key,home) {
   });
   for (const type of ['pointerup','pointercancel']) svg.addEventListener(type,()=>drag=null);
   svg.addEventListener('click',e => {
-    if (moved || e.detail>1) return;
+    if (moved && e.detail) return;
     if (e.target.dataset.city) {
       showCity(byId[selectedId].cities.find(c=>c.id===e.target.dataset.city));
       return;
     }
     const id = e.target.dataset.id;
-    if (id) selectPrefecture(id,key);
+    if (id) visit(id,key,e.detail);
   });
 }
 for (const [key,view] of Object.entries(geo.views)) {
@@ -419,6 +443,7 @@ for (const [key,view] of Object.entries(geo.views)) {
   new ResizeObserver(()=>drawPins(svg)).observe(svg);
 }
 function resetView() {
+  cancelVisit();
   profile.hidden = true;
   selectedId = null;
   document.querySelectorAll('path[data-id]').forEach(el=>el.setAttribute('aria-pressed','false'));

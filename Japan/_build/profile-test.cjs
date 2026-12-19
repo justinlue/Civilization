@@ -1,3 +1,4 @@
+const {visit} = require("./pointer.cjs");
 const {chromium} = require("playwright");
 const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
@@ -9,28 +10,15 @@ const {prefectures} = require("./content.json");
   try {
     const page = await browser.newPage({offline:true,reducedMotion:"reduce"});
     page.setDefaultTimeout(1500);
+    await page.clock.install();
     await page.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
     const profile = page.locator("#profile");
-    for (const [width,height] of [[1024,768],[390,844]]) {
-      await page.setViewportSize({width,height});
-      const covered = await page.evaluate(()=>{
-        const misses = [];
-        for (const path of document.querySelectorAll("path[data-id]")) {
-          path.dispatchEvent(new MouseEvent("click",{bubbles:true}));
-          document.querySelector("dialog[open]")?.close();
-          for (const marker of document.querySelectorAll("[data-city]")) {
-            const {x,y,width,height} = marker.getBoundingClientRect();
-            if (document.elementFromPoint(x+width/2,y+height/2)!==marker) misses.push(marker.dataset.city);
-          }
-        }
-        return misses;
-      });
-      assert.deepEqual(covered,[]);
-    }
-    await page.setViewportSize({width:1280,height:720});
+    const reset = page.getByRole("button",{name:"Reset view"});
+    const back = page.getByRole("button",{name:"Back to map"});
     for (const pref of prefectures) {
       const view = pref.id==="okinawa" ? "okinawa" : "main";
-      await page.locator("#"+view+" path[data-id="+pref.id+"]").dispatchEvent("click");
+      await visit(page,view,pref.id);
+      if (await back.isVisible()) await back.click();
       const text = await profile.innerText();
       for (const field of [pref.kanji,pref.romaji,pref.tagline,...pref.spots,...pref.foods,pref.access,...pref.cities.map(c=>c.kanji)]) {
         assert.ok(text.includes(field),field);
@@ -53,6 +41,21 @@ const {prefectures} = require("./content.json");
         }
         await profile.getByRole("button",{name:"Back to profile"}).click();
         assert.ok((await profile.innerText()).includes(pref.tagline));
+      }
+      await reset.click();
+    }
+    for (const [width,height] of [[1024,768],[390,844]]) {
+      await page.setViewportSize({width,height});
+      const places = await page.locator("path[data-id]").evaluateAll(paths=>
+        paths.map(el=>[el.ownerSVGElement.id,el.dataset.id]));
+      for (const [view,id] of places) {
+        await visit(page,view,id);
+        const covered = await page.locator("[data-city]").evaluateAll(markers=>markers.filter(marker=>{
+          const {x,y,width,height} = marker.getBoundingClientRect();
+          return document.elementFromPoint(x+width/2,y+height/2)!==marker;
+        }).map(marker=>marker.dataset.city));
+        assert.deepEqual(covered,[],id);
+        await reset.click();
       }
     }
   } finally { await browser.close(); }
