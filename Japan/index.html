@@ -100,6 +100,48 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 }
 #stampTip{position:fixed;pointer-events:none;background:var(--ink);color:white;border-radius:10px;padding:8px 13px;font-size:14px;box-shadow:0 3px #183d5930}
 </style>
+<style id="anime-style">
+header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
+#mute{cursor:pointer;background:var(--paper);color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 11px;line-height:1.15;white-space:nowrap;display:grid;place-items:center}
+#mute small{display:block;letter-spacing:1px}
+#mute:hover{background:#ffe999}
+#mute[aria-pressed=true]{background:#e8eff2;color:#4f6d7f;box-shadow:0 2px #183d5980}
+#mute:active{transform:translateY(2px);box-shadow:none}
+#mascot{position:absolute;left:18px;bottom:16px;z-index:5;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100% - 210px));pointer-events:none}
+#mascot svg{width:82px;height:90px;flex:0 0 auto;filter:drop-shadow(0 4px 0 #183d5938)}
+#mascot .bubble{position:relative;background:var(--paper);border:var(--edge);border-radius:16px;padding:9px 13px;font-size:13px;line-height:1.35;color:var(--ink);box-shadow:0 4px #183d593b;max-width:255px}
+#mascot .bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:7px solid transparent;border-right-color:var(--ink);border-left:0}
+#mascot .bubble::after{content:"";position:absolute;left:-7px;bottom:15px;border:6px solid transparent;border-right-color:var(--paper);border-left:0}
+#mascot .name{display:inline-block;background:#ffdb70;border:1.5px solid var(--ink);border-radius:999px;padding:0 7px;margin-right:6px;font-size:11px;line-height:1.5}
+#mascot .face{display:none}
+#mascot[data-mood=idle] .face-idle,#mascot[data-mood=happy] .face-happy,#mascot[data-mood=excited] .face-excited,#mascot[data-mood=oops] .face-oops{display:inline}
+#fxLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#fxLayer .fx-lines{position:absolute;inset:-25%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#183d591f 0deg 2deg,transparent 2deg 11deg,#fff8d640 11deg 12.5deg,transparent 12.5deg 18deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%)}
+#fxLayer .fx-sparks{position:absolute;inset:0}
+#fxLayer .fx-sparks span{position:absolute;left:50%;top:50%;font-size:22px;line-height:1;opacity:0;text-shadow:0 2px 0 var(--ink);will-change:transform,opacity}
+@media(prefers-reduced-motion:no-preference){
+  #fxLayer.burst .fx-lines{animation:speedlines .55s ease-out}
+  #fxLayer.burst-stamp .fx-lines{animation:speedlines .72s ease-out}
+  #fxLayer.burst .fx-sparks span,#fxLayer.burst-stamp .fx-sparks span{animation:sparkle .68s cubic-bezier(.15,.85,.3,1) var(--d,0ms) both}
+  #mascot.hop svg{animation:koharuHop .42s ease-out}
+  #mascot.pop .bubble{animation:bubblePop .28s ease-out}
+  @keyframes speedlines{0%{opacity:0;transform:scale(1.18) rotate(-4deg)}22%{opacity:.95}100%{opacity:0;transform:scale(1) rotate(5deg)}}
+  @keyframes sparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
+  @keyframes koharuHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-3deg)}70%{transform:translateY(-3px) rotate(2deg)}}
+  @keyframes bubblePop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+}
+@media(max-width:900px){
+  #mascot{left:8px;bottom:8px;gap:6px;max-width:calc(100% - 180px)}
+  #mascot svg{width:58px;height:64px}
+  #mascot .bubble{padding:6px 9px;font-size:11.5px;max-width:185px}
+  body:has(#profile:not([hidden])) #mascot{bottom:6px;max-width:calc(100% - 175px)}
+  body:has(#profile:not([hidden])) #mascot svg{width:48px;height:53px}
+}
+@media(max-width:510px){
+  #mute{padding:6px 8px}
+  #mascot .bubble{font-size:11px;padding:5px 8px}
+}
+</style>
 <header>
 <svg viewBox="0 0 72 64" width="66" aria-hidden="true">
 <circle cx="36" cy="32" r="29" fill="#ffce5e" stroke="#183d59" stroke-width="2.5"/>
@@ -110,6 +152,7 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 </svg>
 <div><h1 lang="ja">日本めぐり <b>47</b></h1><small>Japan Prefecture Tour</small></div>
 <button id="rally" aria-haspopup="dialog"><small>Stamp rally</small><span aria-live="polite"></span></button>
+<button id="mute" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute / unmute sound"><span aria-hidden="true">🔊</span><small>Sound</small></button>
 </header>
 <dialog id="album" aria-labelledby="albumTitle">
   <h2 id="albumTitle">Stamp rally</h2>
@@ -133,6 +176,71 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 <button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
 <button id="reset" aria-label="Reset view" title="Reset view"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg></button>
 </nav>
+<div id="fxLayer" aria-hidden="true"><div class="fx-lines"></div><div class="fx-sparks"></div></div>
+<aside id="mascot" aria-label="Mascot Koharu" data-mood="idle">
+<svg viewBox="0 0 120 132" aria-hidden="true">
+  <ellipse cx="60" cy="124" rx="28" ry="5" fill="#183d5928"/>
+  <!-- Hair back -->
+  <path d="M26 56C22 76 24 94 34 98H86C96 94 98 76 94 56Z" fill="#6b3e2e" stroke="#183d59" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Sailor uniform body -->
+  <path d="M35 117L41 88H79L85 117Z" fill="#fffdf3" stroke="#183d59" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M33 114H87L89 123H31Z" fill="#1d4e78" stroke="#183d59" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Sailor collar -->
+  <path d="M40 88L60 104L80 88L74 84H46Z" fill="#1d4e78" stroke="#183d59" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M44 88L60 100L76 88" fill="none" stroke="#fffdf3" stroke-width="2"/>
+  <!-- Red neckerchief bow -->
+  <path d="M51 99L60 103L52 110Z M69 99L60 103L68 110Z" fill="#ed5345" stroke="#183d59" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="60" cy="103" r="3.4" fill="#ffcf48" stroke="#183d59" stroke-width="1.8"/>
+  <!-- Camera strap & retro camera -->
+  <path d="M44 88L74 111" stroke="#8a5233" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="65" y="103" width="22" height="15" rx="4" fill="#2f4858" stroke="#183d59" stroke-width="2.2"/>
+  <rect x="67" y="104" width="18" height="4" rx="1.5" fill="#fffdf3"/>
+  <rect x="80" y="100.5" width="4" height="3" rx="1" fill="#ffcf48" stroke="#183d59" stroke-width="1.4"/>
+  <circle cx="76" cy="111.5" r="4.5" fill="#63c5da" stroke="#183d59" stroke-width="2"/>
+  <circle cx="74.5" cy="110" r="1.4" fill="#fff"/>
+  <!-- Chibi head -->
+  <circle cx="60" cy="60" r="29" fill="#ffe4c9" stroke="#183d59" stroke-width="2.8"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="42" cy="67" rx="5" ry="3" fill="#ff9898" opacity=".65"/>
+  <ellipse cx="78" cy="67" rx="5" ry="3" fill="#ff9898" opacity=".65"/>
+  <!-- Hair bangs -->
+  <path d="M30 56C31 35 45 27 60 27C75 27 89 35 90 56C85 47 78 44 73 52C70 43 63 42 58 51C53 42 46 44 42 52C38 46 33 48 30 56Z" fill="#6b3e2e" stroke="#183d59" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M43 38Q52 33 61 36M66 36Q73 34 79 39" fill="none" stroke="#9d644d" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="76" y="42" width="10" height="4.5" rx="2" transform="rotate(18 81 44)" fill="#ffcf48" stroke="#183d59" stroke-width="1.6"/>
+  <!-- Sunny travel hat -->
+  <ellipse cx="60" cy="31" rx="35" ry="8" fill="#ffd66b" stroke="#183d59" stroke-width="2.6"/>
+  <path d="M36 30C38 14 48 9 60 9C72 9 82 14 84 30Z" fill="#ffe184" stroke="#183d59" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M37 26Q60 32 83 26" fill="none" stroke="#183d59" stroke-width="4.5"/>
+  <circle cx="77" cy="26" r="4" fill="#ed5345" stroke="#183d59" stroke-width="1.8"/>
+  <!-- Mood: idle -->
+  <g class="face face-idle">
+    <circle cx="48" cy="60" r="4.6" fill="#183d59"/>
+    <circle cx="72" cy="60" r="4.6" fill="#183d59"/>
+    <circle cx="46.6" cy="58.2" r="1.7" fill="#fff"/>
+    <circle cx="70.6" cy="58.2" r="1.7" fill="#fff"/>
+    <path d="M54 71Q60 76 66 71" fill="none" stroke="#183d59" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- Mood: happy -->
+  <g class="face face-happy">
+    <path d="M43 61Q48 55 53 61M67 61Q72 55 77 61" fill="none" stroke="#183d59" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M52 69Q60 79 68 69Z" fill="#ed5345" stroke="#183d59" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <!-- Mood: excited -->
+  <g class="face face-excited">
+    <path d="M48 54L49.7 58.3L54 60L49.7 61.7L48 66L46.3 61.7L42 60L46.3 58.3Z" fill="#ffae00" stroke="#183d59" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M72 54L73.7 58.3L78 60L73.7 61.7L72 66L70.3 61.7L66 60L70.3 58.3Z" fill="#ffae00" stroke="#183d59" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M51 69Q60 80 69 69Z" fill="#ed5345" stroke="#183d59" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M97 22L99 27L104 29L99 31L97 36L95 31L90 29L95 27Z" fill="#ffcf48" stroke="#183d59" stroke-width="1.5"/>
+  </g>
+  <!-- Mood: oops -->
+  <g class="face face-oops">
+    <path d="M43 56L52 60L43 64M77 56L68 60L77 64" fill="none" stroke="#183d59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="72" r="3.4" fill="#ed5345" stroke="#183d59" stroke-width="2"/>
+    <path d="M89 48C93 54 93 58 89 58C85 58 85 54 89 48Z" fill="#7be0ff" stroke="#183d59" stroke-width="1.6"/>
+  </g>
+</svg>
+<div class="bubble" role="status" aria-live="polite"><span class="name" lang="ja">こはる</span><span class="say">こんにちは! Ready to explore all 47 prefectures?</span></div>
+</aside>
 </main>
 <aside id="profile" aria-live="polite" hidden></aside>
 <div id="stampTip" role="tooltip" hidden></div>
@@ -184,6 +292,7 @@ document.addEventListener('prefectureselect',({detail:{id}})=>{
   rally.classList.remove('earned');
   void rally.offsetWidth; // Restart the imprint even when the previous stamp is still animating.
   rally.classList.add('earned');
+  document.dispatchEvent(new CustomEvent('stampawarded',{detail:{id,count:stamps.size,completed:stamps.size===47}}));
   if (stamps.size===47) album.showModal();
 });
 const legend = document.querySelector('#legend ul');
@@ -453,5 +562,222 @@ function resetView() {
 document.querySelector('#reset').onclick = resetView;
 document.querySelector('#plus').onclick = () => maps[activeMap.id].zoom(1.5);
 document.querySelector('#minus').onclick = () => maps[activeMap.id].zoom(1/1.5);
+</script>
+<script id="anime-js">
+(() => {
+  const mascot = document.querySelector('#mascot');
+  const sayEl = mascot.querySelector('.say');
+  const fxLayer = document.querySelector('#fxLayer');
+  const fxSparks = fxLayer.querySelector('.fx-sparks');
+  const muteBtn = document.querySelector('#mute');
+  const muteKey = 'japan47.muted';
+  const sparkColors = ['#ffcf48', '#ed5345', '#ffffff', '#7ce8ff'];
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastHoverId = null;
+  let lastHoverTime = 0;
+  let lastTickTime = 0;
+  let justStamped = null;
+  let fxTimer = null;
+  let muted = false;
+  let unlocked = false;
+  let audioCtx = null;
+
+  try { muted = localStorage.getItem(muteKey) === '1'; }
+  catch { /* Storage is optional when playing from disk. */ }
+
+  function renderMute() {
+    muteBtn.setAttribute('aria-pressed', String(muted));
+    muteBtn.querySelector('span').textContent = muted ? '🔇' : '🔊';
+    muteBtn.querySelector('small').textContent = muted ? 'Muted' : 'Sound';
+  }
+  renderMute();
+
+  function unlockAudio() {
+    if (unlocked) return;
+    unlocked = true;
+    document.removeEventListener('pointerdown', unlockAudio, true);
+    document.removeEventListener('keydown', unlockAudio, true);
+  }
+  document.addEventListener('pointerdown', unlockAudio, true);
+  document.addEventListener('keydown', unlockAudio, true);
+
+  muteBtn.onclick = () => {
+    unlocked = true;
+    muted = !muted;
+    try { localStorage.setItem(muteKey, muted ? '1' : '0'); }
+    catch { /* Continue mute state in memory. */ }
+    renderMute();
+    if (!muted) sfx('tick');
+  };
+
+  function getAudio() {
+    if (muted || !unlocked) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch { return null; }
+  }
+
+  function tone(ctx, {type = 'triangle', f0, f1, delay = 0, dur = 0.08, gain = 0.07}) {
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const amp = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t0);
+    if (f1) osc.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    amp.gain.setValueAtTime(0.0001, t0);
+    amp.gain.linearRampToValueAtTime(gain, t0 + 0.01);
+    amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(amp).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  }
+
+  function sfx(kind) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    try {
+      if (kind === 'tick') {
+        const now = performance.now();
+        if (now - lastTickTime < 90) return;
+        lastTickTime = now;
+        tone(ctx, {type: 'triangle', f0: 880, f1: 1120, dur: 0.04, gain: 0.045});
+      } else if (kind === 'select') {
+        tone(ctx, {type: 'triangle', f0: 523.25, dur: 0.08, gain: 0.06});
+        tone(ctx, {type: 'triangle', f0: 783.99, delay: 0.06, dur: 0.1, gain: 0.06});
+      } else if (kind === 'stamp') {
+        tone(ctx, {type: 'sine', f0: 250, f1: 92, dur: 0.14, gain: 0.1});
+        tone(ctx, {type: 'triangle', f0: 640, f1: 960, delay: 0.02, dur: 0.11, gain: 0.075});
+      } else if (kind === 'correct') {
+        tone(ctx, {type: 'triangle', f0: 659.25, dur: 0.09, gain: 0.075});
+        tone(ctx, {type: 'sine', f0: 1046.5, delay: 0.09, dur: 0.16, gain: 0.08});
+      } else if (kind === 'wrong') {
+        tone(ctx, {type: 'sawtooth', f0: 215, f1: 175, dur: 0.09, gain: 0.05});
+        tone(ctx, {type: 'sawtooth', f0: 185, f1: 145, delay: 0.11, dur: 0.13, gain: 0.05});
+      } else if (kind === 'fanfare') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          tone(ctx, {type: 'triangle', f0: f, delay: i * 0.08, dur: i === 4 ? 0.28 : 0.12, gain: 0.075});
+        });
+      }
+    } catch { /* Audio playback is optional in restricted environments. */ }
+  }
+
+  function speak(text, mood = 'idle', hop = false) {
+    mascot.dataset.mood = mood;
+    sayEl.textContent = text;
+    if (reducedMotion()) return;
+    mascot.classList.remove('pop', 'hop');
+    void mascot.offsetWidth;
+    mascot.classList.add('pop');
+    if (hop) mascot.classList.add('hop');
+  }
+  mascot.addEventListener('animationend', e => {
+    if (e.animationName === 'koharuHop') mascot.classList.remove('hop');
+    if (e.animationName === 'bubblePop') mascot.classList.remove('pop');
+  });
+
+  function playFx(kind) {
+    if (reducedMotion()) return;
+    clearTimeout(fxTimer);
+    fxLayer.classList.remove('burst', 'burst-stamp');
+    fxSparks.replaceChildren();
+    const count = kind === 'fanfare' ? 16 : kind === 'stamp' ? 10 : 6;
+    const radius = kind === 'select' ? 115 : 165;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + ((i % 2) ? 0.14 : -0.14);
+      const dist = radius * (0.72 + (i % 3) * 0.22);
+      const spark = document.createElement('span');
+      spark.textContent = i % 3 === 0 ? '★' : '✦';
+      spark.style.color = sparkColors[i % sparkColors.length];
+      spark.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+      spark.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
+      spark.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (45 + i * 12)) + 'deg');
+      spark.style.setProperty('--d', (i * 18) + 'ms');
+      fxSparks.append(spark);
+    }
+    void fxLayer.offsetWidth;
+    fxLayer.classList.add(kind === 'select' ? 'burst' : 'burst-stamp');
+    fxTimer = setTimeout(() => {
+      fxLayer.classList.remove('burst', 'burst-stamp');
+      fxSparks.replaceChildren();
+    }, 950);
+  }
+
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || e.buttons) return;
+    const id = e.target?.dataset?.id;
+    if (!id) { lastHoverId = null; return; }
+    const now = performance.now();
+    if (id === lastHoverId || now - lastHoverTime < 80) return;
+    lastHoverId = id;
+    lastHoverTime = now;
+    const pref = byId[id];
+    if (!pref) return;
+    const cap = pref.cities.find(c => c.capital);
+    const note = stamps.has(id)
+      ? `${pref.kanji}! Already stamped — click to revisit ${cap.kanji}.`
+      : `Ooh, ${pref.kanji}! Capital is ${cap.kanji} — click to grab its stamp!`;
+    speak(note, 'idle');
+    sfx('tick');
+  }, {passive: true});
+
+  document.addEventListener('stampawarded', ({detail: {id, count, completed}}) => {
+    const pref = byId[id];
+    if (!pref) return;
+    justStamped = id;
+    queueMicrotask(() => { if (justStamped === id) justStamped = null; });
+    if (completed) {
+      speak(`やったー! ${count} / 47 日本一周 制覇! You toured all of Japan!`, 'excited', true);
+      playFx('fanfare');
+      sfx('fanfare');
+    } else {
+      speak(`ポン! Got the ${pref.kanji} stamp! (${count} / 47)`, 'excited', true);
+      playFx('stamp');
+      sfx('stamp');
+    }
+  });
+
+  document.addEventListener('prefectureselect', ({detail: {id}}) => {
+    if (justStamped === id) { justStamped = null; return; }
+    const pref = byId[id];
+    if (!pref) return;
+    speak(`Welcome back to ${pref.kanji}! ${pref.tagline}`, 'happy', true);
+    playFx('select');
+    sfx('select');
+  });
+
+  document.addEventListener('quizanswer', ({detail}) => {
+    if (!detail) return;
+    const pref = detail.prefId ? byId[detail.prefId] : null;
+    const name = pref ? pref.kanji : 'that one';
+    if (detail.correct) {
+      speak(`ピンポン! Spot on — ${name}!`, 'happy', true);
+      sfx('correct');
+    } else {
+      speak(`あちゃー! That was ${name} — you'll get the next one!`, 'oops');
+      sfx('wrong');
+    }
+  });
+
+  document.addEventListener('quizfinish', ({detail}) => {
+    if (!detail) return;
+    const {score, total, isNewBest} = detail;
+    if (isNewBest) {
+      speak(`すごい! ${score} / ${total} — a new best score!`, 'excited', true);
+      playFx('fanfare');
+      sfx('fanfare');
+    } else if (score >= Math.ceil(total * 0.8)) {
+      speak(`お見事! ${score} / ${total} — true 旅の達人 energy!`, 'excited', true);
+      playFx('fanfare');
+      sfx('fanfare');
+    } else {
+      speak(`お疲れさま! ${score} / ${total} — ready for another round?`, 'happy');
+      sfx('select');
+    }
+  });
+})();
 </script>
 </html>
