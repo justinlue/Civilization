@@ -84,8 +84,8 @@ def classify(pref, ring):
     """Return view name for a polygon given its lon/lat centroid."""
     if pref == 'okinawa':
         return 'okinawa'
-    if pref == 'kagoshima' and centroid(ring)[1] < 29.5:
-        return 'okinawa'          # Amami islands travel with the Okinawa inset
+    if pref == 'kagoshima' and centroid(ring)[1] < 30.5:
+        return 'okinawa'          # Amami and Yakushima travel with the Okinawa inset
     if pref == 'tokyo' and centroid(ring)[0] > 140.5:
         return 'ogasawara'
     return 'main'
@@ -107,12 +107,14 @@ for f in data['features']:
         if len(outer) < 3:
             continue
         area = abs(ring_area(outer))
-        view = classify(pref, outer)
-        buckets.setdefault(view, {}).setdefault(pref, []).append((outer, area, poly[1:]))
+        # GADM 4.1 attaches Shodoshima to Okayama despite belonging to Kagawa.
+        owner = 'kagawa' if pref == 'okayama' and outer[0] == (134.3383, 34.5629) else pref
+        view = classify(owner, outer)
+        buckets.setdefault(view, {}).setdefault(owner, []).append((outer, area, poly[1:]))
 
 # Per-view bounds & simplification settings
-TOL = {'main': 0.012, 'okinawa': 0.012, 'ogasawara': 0.012}
-MIN_AREA = {'main': 0.004, 'okinawa': 0.003, 'ogasawara': 0.0}
+TOL = {'main': 0.012, 'okinawa': 0.012, 'ogasawara': 0.001}
+MIN_AREA = {'main': 0.001, 'okinawa': 0.003, 'ogasawara': 0.0}
 VIEW_W = 1000.0
 
 views = {}
@@ -143,7 +145,7 @@ for view, prefs in buckets.items():
         paths = []
         best = None
         for ring, area, holes in kept:
-            pts = [((lon - x0) * scale, (merc(lat) - y0) * scale) for lon, lat in ring]
+            pts = [((lon - x0) * scale, (y1 - merc(lat)) * scale) for lon, lat in ring]
             pts.append(pts[0])
             simp = dp(pts, TOL[view] * scale)
             if len(simp) < 4:
@@ -158,8 +160,8 @@ for view, prefs in buckets.items():
             out_prefs[pref] = paths
             if view == 'main':
                 cx, cy = centroid(best[1])
-                anchors[pref] = [round((cx - x0) * scale, 1), round((merc(cy) - y0) * scale, 1)]
-    views[view] = {'w': VIEW_W, 'h': h, 'prefs': out_prefs}
+                anchors[pref] = [round((cx - x0) * scale, 1), round((y1 - merc(cy)) * scale, 1)]
+    views[view] = {'w': VIEW_W, 'h': h, 'prefs': out_prefs, 'x0': x0, 'y1': y1, 'scale': scale}
     report[view] = (round(x0, 3), round(x1, 3), round(y0, 3), round(y1, 3), h)
 
 json.dump({'views': views, 'anchors': anchors}, open(OUT, 'w', encoding='utf-8'), separators=(',', ':'))
