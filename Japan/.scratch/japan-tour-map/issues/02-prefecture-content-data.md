@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] All 47 Prefectures present, each with a Prefectural capital and 2–4 Popular cities
-- [ ] Every Prefecture and city has Attractions, Specialties and a Transport note
-- [ ] Validator passes for ids, counts, coordinates and placeholder-free text
-- [ ] 奄美/屋久島 and 小笠原 cities project into the correct Inset views
+- [x] All 47 Prefectures present, each with a Prefectural capital and 2–4 Popular cities
+- [x] Every Prefecture and city has Attractions, Specialties and a Transport note
+- [x] Validator passes for ids, counts, coordinates and placeholder-free text
+- [x] 奄美/屋久島 and 小笠原 cities project into the correct Inset views
+
+## Comments
+
+Validated all 47 profiles and 155 city locations against the simplified map, including Amami, Yakushima and Ogasawara. See 26fe722 and fdb98b3.

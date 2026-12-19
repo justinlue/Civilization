@@ -4,11 +4,15 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Opening the file from disk shows all 47 Prefectures with no network requests and no console errors
-- [ ] Prefectures are grouped into the 8 Regions by colour, with a legend
-- [ ] Hovering any Prefecture (e.g. 北海道) highlights its edges
-- [ ] Wheel zoom, drag pan, double-click zoom, ＋/－/reset all work
-- [ ] Clicking a Prefecture flies the viewport to frame it and styles it as selected
-- [ ] 沖縄県, 奄美 (in the Okinawa Inset) and 小笠原 (in the Ogasawara Inset) are visible and interactive
+- [x] Opening the file from disk shows all 47 Prefectures with no network requests and no console errors
+- [x] Prefectures are grouped into the 8 Regions by colour, with a legend
+- [x] Hovering any Prefecture (e.g. 北海道) highlights its edges
+- [x] Wheel zoom, drag pan, double-click zoom, ＋/－/reset all work
+- [x] Clicking a Prefecture flies the viewport to frame it and styles it as selected
+- [x] 沖縄県, 奄美 (in the Okinawa Inset) and 小笠原 (in the Ogasawara Inset) are visible and interactive
+
+## Comments
+
+Offline Chrome checks passed for all 49 selectable shapes across 47 prefectures, including inset hover and double-click zoom. See fdb98b3 and 589bf6e.

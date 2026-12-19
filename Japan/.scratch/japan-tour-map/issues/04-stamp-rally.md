@@ -4,10 +4,14 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] First click on a Prefecture awards its Stamp; repeat clicks do not double-count
-- [ ] HUD shows `n / 47` and updates immediately
-- [ ] Progress survives reload; reset asks for confirmation and clears it
-- [ ] 47/47 triggers a celebration and shows the certificate
-- [ ] Storage failures do not break the app
+- [x] First click on a Prefecture awards its Stamp; repeat clicks do not double-count
+- [x] HUD shows `n / 47` and updates immediately
+- [x] Progress survives reload; reset asks for confirmation and clears it
+- [x] 47/47 triggers a celebration and shows the certificate
+- [x] Storage failures do not break the app
+
+## Comments
+
+Verified a full 47-stamp tour, the certificate, reload, duplicate visits, reset confirmation and storage fallback. See 01df79b and 589bf6e.
