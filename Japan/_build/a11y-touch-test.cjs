@@ -284,7 +284,7 @@ async function dispatchTouch(cdp, type, touchPoints) {
     // Slice 5: Accessible names on interactive controls, landmarks, and map regions
     const byId = Object.fromEntries(prefectures.map(p => [p.id, p.kanji]));
     const a11yReport = await desktop.evaluate((expectedKanji) => {
-      const nameOf = el => {
+      const nameOf = (el, includeText = true) => {
         const direct = el.getAttribute("aria-label");
         if (direct && direct.trim()) return direct.trim();
         const lb = el.getAttribute("aria-labelledby");
@@ -292,7 +292,7 @@ async function dispatchTouch(cdp, type, touchPoints) {
           const text = lb.split(/\s+/).map(id => document.getElementById(id)?.textContent || "").join(" ").trim();
           if (text) return text;
         }
-        return (el.textContent || "").trim();
+        return includeText ? (el.textContent || "").trim() : "";
       };
       const unnamedControls = [...document.querySelectorAll("button,[role=button]")]
         .filter(el => !nameOf(el))
@@ -303,19 +303,9 @@ async function dispatchTouch(cdp, type, touchPoints) {
         el.getAttribute("tabindex") !== "0" ||
         !["true","false"].includes(el.getAttribute("aria-pressed"))
       ).map(el => el.dataset.id);
-      const landmarkNameOf = el => {
-        const direct = el.getAttribute("aria-label");
-        if (direct && direct.trim()) return direct.trim();
-        const lb = el.getAttribute("aria-labelledby");
-        if (lb) {
-          const text = lb.split(/\s+/).map(id => document.getElementById(id)?.textContent || "").join(" ").trim();
-          if (text) return text;
-        }
-        return "";
-      };
       const regions = ["#main","#okinawa","#ogasawara","#legend","#profile","nav",".inset","#bonin"].map(sel => {
         const el = document.querySelector(sel);
-        return {sel, name: el ? landmarkNameOf(el) : ""};
+        return {sel, name: el ? nameOf(el, false) : ""};
       });
       const resetSvgHidden = document.querySelector("#reset svg")?.getAttribute("aria-hidden") === "true";
       return {unnamedControls, badPrefectures, regions, resetSvgHidden};
@@ -326,6 +316,46 @@ async function dispatchTouch(cdp, type, touchPoints) {
       assert.ok(name.length > 0, `Region ${sel} must have an accessible name`);
     }
     assert.equal(a11yReport.resetSvgHidden, true, "Decorative icon inside #reset should be aria-hidden");
+
+    // Slice 6: Normal motion — city marker keyboard focus survives fly-to and + / - zoom
+    const motionPage = await browser.newPage({offline:true,reducedMotion:"no-preference",viewport:{width:1280,height:800}});
+    motionPage.setDefaultTimeout(2500);
+    motionPage.on("pageerror", e => errors.push(e.message));
+    motionPage.on("request", r => { if (!r.url().startsWith("file:")) errors.push(r.url()); });
+    await motionPage.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
+
+    const motionHokkaido = motionPage.getByLabel("北海道",{exact:true});
+    await motionHokkaido.focus();
+    await motionPage.keyboard.press("Enter");
+    // Immediately Tab onto a city marker while the 360ms fly-to animation is still running
+    await motionPage.keyboard.press("Tab");
+    const targetCity = await motionPage.evaluate(() => document.activeElement?.dataset?.city || null);
+    assert.ok(targetCity, "Tab immediately after Enter should focus a city marker during fly-to");
+    await motionPage.waitForTimeout(450);
+    assert.equal(
+      await motionPage.evaluate(() => document.activeElement?.dataset?.city || null),
+      targetCity,
+      "Keyboard focus must remain on the city marker after fly-to finishes"
+    );
+
+    // Zoom in with '+' and verify focus stays on the city marker across animated redraws
+    await motionPage.keyboard.press("+");
+    await motionPage.waitForTimeout(450);
+    assert.equal(
+      await motionPage.evaluate(() => document.activeElement?.dataset?.city || null),
+      targetCity,
+      "Keyboard focus must remain on the city marker after '+' zoom"
+    );
+
+    // Zoom out with '-' and verify focus stays on the city marker across animated redraws
+    await motionPage.keyboard.press("-");
+    await motionPage.waitForTimeout(450);
+    assert.equal(
+      await motionPage.evaluate(() => document.activeElement?.dataset?.city || null),
+      targetCity,
+      "Keyboard focus must remain on the city marker after '-' zoom"
+    );
+    await motionPage.close();
 
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

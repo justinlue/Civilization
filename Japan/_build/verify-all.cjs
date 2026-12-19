@@ -45,6 +45,14 @@ function attachGuards(page, errors) {
   });
 }
 
+async function visibleFaces(mascotLocator) {
+  return mascotLocator.locator("svg g.face").evaluateAll(groups =>
+    groups
+      .filter(g => getComputedStyle(g).display !== "none")
+      .map(g => [...g.classList].find(c => c.startsWith("face-"))?.slice(5) || "")
+  );
+}
+
 function verifyStaticDeliverable() {
   const stat = fs.statSync(INDEX_PATH);
   assert.ok(stat.size > 50_000 && stat.size < MAX_BYTES,
@@ -376,8 +384,12 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
     await choices.nth(pickIdx).click();
     assert.ok((await page.evaluate(() => window.__audioLog.tones)) > tonesBefore,
       `Quiz answer ${i + 1} should trigger WebAudio SFX`);
-    const mood = await page.locator("#mascot").getAttribute("data-mood");
-    assert.equal(mood, mask[i] ? "happy" : "oops", "Mascot mood should reflect quiz right/wrong");
+    const quizMascot = dialog.locator("#quizMascot");
+    assert.ok(await quizMascot.isVisible(), "Quiz mascot Koharu should be visible inside quiz modal");
+    assert.deepEqual(await visibleFaces(quizMascot), [mask[i] ? "happy" : "oops"],
+      "Quiz mascot SVG face should visibly reflect right/wrong answer");
+    assert.ok((await quizMascot.getByRole("status").innerText()).includes(answerPref.kanji),
+      "Quiz mascot bubble should name the prefecture");
 
     const nextBtn = dialog.getByRole("button", { name: i < 9 ? /Next/i : /result|finish/i });
     await nextBtn.click();
@@ -387,7 +399,10 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
   assert.match(endText, /8\s*\/\s*10/);
   assert.match(endText, /Best score:\s*8\s*\/\s*10/i);
   assert.match(endText, /New best/i);
-  assert.equal(await page.locator("#mascot").getAttribute("data-mood"), "excited");
+  const quizMascot = dialog.locator("#quizMascot");
+  assert.deepEqual(await visibleFaces(quizMascot), ["excited"]);
+  assert.deepEqual(await visibleFaces(page.locator("#mascot")), ["excited"]);
+  assert.match(await quizMascot.getByRole("status").innerText(), /8 \/ 10/);
   assert.match(await page.locator("#mascot").getByRole("status").innerText(), /8 \/ 10/);
 
   await dialog.getByRole("button", { name: "Back to map" }).click();

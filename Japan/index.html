@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 :root{--ink:#183d59;--paper:#fffdf3;--red:#ed5345;--edge:2px solid var(--ink)}
 body{margin:0;color:var(--ink);font:700 15px/1.4 "Segoe UI","Yu Gothic UI",sans-serif;user-select:none}
-header{display:flex;align-items:center;gap:12px;padding:10px 3%;height:80px;background:var(--paper);border-bottom:var(--edge)}
+header{display:flex;align-items:center;gap:12px;padding:10px 3%;height:80px;background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%);border-bottom:var(--edge)}
 h1{font:bold 29px/1.2 "Yu Gothic",sans-serif;margin:0;letter-spacing:-1px}
 h1 b{color:var(--red);font:italic 1000 33px/1 Arial}
 small{font:900 10px/1.3 Arial;letter-spacing:2.2px;text-transform:uppercase}
@@ -78,10 +78,15 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 @media(max-width:900px) and (prefers-reduced-motion:no-preference){
   #profile{transition:top .24s ease}
 }
-#rally,#album button{cursor:pointer;background:#ffdb70;color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 14px}
-#rally{margin-left:auto;white-space:nowrap;line-height:1.15}
-#rally small{display:block;letter-spacing:1px}
-#rally:hover,#album button:hover{background:#ffe999}
+header button,#album button{cursor:pointer;color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 14px;white-space:nowrap;line-height:1.15}
+header button small{display:block;letter-spacing:1px}
+header button:active{transform:translateY(2px);box-shadow:none}
+#quizBtn{margin-left:auto;background:#7fd8e3}
+#quizBtn:hover{background:#a5e7ef}
+#rally,#album button{background:#ffdb70}
+#rally:hover,#album button:hover,#mute:hover{background:#ffe999}
+#mute{background:var(--paper);padding:7px 11px;display:grid;place-items:center}
+#mute[aria-pressed=true]{background:#e8eff2;color:#4f6d7f;box-shadow:0 2px #183d5980}
 #album{color:var(--ink);background:var(--paper);width:min(94vw,560px);border:var(--edge);border-radius:22px;text-align:center;padding:22px}
 #album::backdrop{background:#0d314a88}
 #album h2{margin:0}
@@ -101,10 +106,12 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
   @keyframes imprint{0%{transform:scale(1.25) rotate(-9deg)}35%{transform:scale(.9);background:#ff977c}}
 }
 @media(max-width:510px){
+  header{gap:5px;padding:8px}
   header>svg{display:none}
-  h1,h1 b{font-size:21px}
-  header small{letter-spacing:1px;font-size:9px}
-  #rally{padding:7px}
+  header>div{min-width:0}
+  h1,h1 b{font-size:18px}
+  header small{letter-spacing:.4px;font-size:8.5px}
+  header button{padding:5px 7px;font-size:12px}
   #legend{padding:10px 12px;max-width:52vw}
   #legend h2{font-size:14px;padding-bottom:5px}
   #legend li{font-size:11px;padding:2px 0;gap:6px}
@@ -118,11 +125,6 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 .pins circle:focus-visible{outline:none;stroke:#ff7a00;stroke-width:4}
 </style>
 <style id="quiz-style">
-#quizBtn{margin-left:auto;cursor:pointer;background:#7fd8e3;color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 14px;white-space:nowrap;line-height:1.15}
-#quizBtn small{display:block;letter-spacing:1px}
-#quizBtn:hover{background:#a5e7ef}
-#quizBtn:active{transform:translateY(2px);box-shadow:none}
-#rally{margin-left:0}
 #quiz{color:var(--ink);background:var(--paper);width:min(94vw,540px);border:var(--edge);border-radius:22px;padding:20px 22px;text-align:center}
 #quiz::backdrop{background:#0d314a88}
 #quiz button{cursor:pointer;color:inherit;font:inherit;border:var(--edge);border-radius:13px;background:white;padding:9px 14px;box-shadow:0 3px var(--ink)}
@@ -156,7 +158,6 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 #quiz .quiz-primary{background:#ffdb70}
 #quiz .quiz-primary:hover:not(:disabled){background:#ffe999}
 #quiz .quiz-end{padding:14px 8px 6px}
-#quiz .quiz-rank{display:inline-block;background:#ffe589;border:var(--edge);border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:8px}
 #quiz .quiz-score{font:1000 clamp(34px,8vw,46px)/1.1 Arial;color:var(--red);margin:6px 0}
 #quiz .quiz-best{font-size:15px;margin:4px 0 8px}
 #quiz .quiz-newbest{display:inline-block;background:var(--red);color:white;border-radius:999px;padding:3px 11px;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-left:6px;vertical-align:middle}
@@ -165,8 +166,6 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
   #quiz .quiz-newbest{animation:imprint .6s ease-out}
 }
 @media(max-width:510px){
-  header{gap:5px;padding:8px 8px}
-  #quizBtn{padding:5px 7px;font-size:12px}
   #quiz{padding:16px 14px}
   #quiz .quiz-choices{grid-template-columns:1fr;gap:8px}
   #quiz .quiz-choices button{min-height:46px;flex-direction:row;justify-content:space-between;padding:8px 12px}
@@ -174,30 +173,31 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 }
 </style>
 <style id="anime-style">
-header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
-#mute{cursor:pointer;background:var(--paper);color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 11px;line-height:1.15;white-space:nowrap;display:grid;place-items:center}
-#mute small{display:block;letter-spacing:1px}
-#mute:hover{background:#ffe999}
-#mute[aria-pressed=true]{background:#e8eff2;color:#4f6d7f;box-shadow:0 2px #183d5980}
-#mute:active{transform:translateY(2px);box-shadow:none}
-#mascot{position:absolute;left:18px;bottom:16px;z-index:5;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100% - 210px));pointer-events:none}
-#mascot svg{width:82px;height:90px;flex:0 0 auto;filter:drop-shadow(0 4px 0 #183d5938)}
-#mascot .bubble{position:relative;background:var(--paper);border:var(--edge);border-radius:16px;padding:9px 13px;font-size:13px;line-height:1.35;color:var(--ink);box-shadow:0 4px #183d593b;max-width:255px}
-#mascot .bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:7px solid transparent;border-right-color:var(--ink);border-left:0}
-#mascot .bubble::after{content:"";position:absolute;left:-7px;bottom:15px;border:6px solid transparent;border-right-color:var(--paper);border-left:0}
-#mascot .name{display:inline-block;background:#ffdb70;border:1.5px solid var(--ink);border-radius:999px;padding:0 7px;margin-right:6px;font-size:11px;line-height:1.5}
-#mascot .face{display:none}
-#mascot[data-mood=idle] .face-idle,#mascot[data-mood=happy] .face-happy,#mascot[data-mood=excited] .face-excited,#mascot[data-mood=oops] .face-oops{display:inline}
-#fxLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
-#fxLayer .fx-lines{position:absolute;inset:-25%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#183d591f 0deg 2deg,transparent 2deg 11deg,#fff8d640 11deg 12.5deg,transparent 12.5deg 18deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%)}
-#fxLayer .fx-sparks{position:absolute;inset:0}
-#fxLayer .fx-sparks span{position:absolute;left:50%;top:50%;font-size:22px;line-height:1;opacity:0;text-shadow:0 2px 0 var(--ink);will-change:transform,opacity}
+.koharu{display:flex;align-items:flex-end;gap:10px}
+.koharu svg{flex:0 0 auto;filter:drop-shadow(0 4px 0 #183d5938)}
+.koharu .bubble{position:relative;background:var(--paper);border:var(--edge);border-radius:16px;padding:9px 13px;font-size:13px;line-height:1.35;color:var(--ink);box-shadow:0 4px #183d593b;text-align:left}
+.koharu .bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:7px solid transparent;border-right-color:var(--ink);border-left:0}
+.koharu .bubble::after{content:"";position:absolute;left:-7px;bottom:15px;border:6px solid transparent;border-right-color:var(--paper);border-left:0}
+.koharu .name{display:inline-block;background:#ffdb70;border:1.5px solid var(--ink);border-radius:999px;padding:0 7px;margin-right:6px;font-size:11px;line-height:1.5}
+.koharu .face{display:none}
+.koharu[data-mood=idle] .face-idle,.koharu[data-mood=happy] .face-happy,.koharu[data-mood=excited] .face-excited,.koharu[data-mood=oops] .face-oops{display:inline}
+#mascot{position:absolute;left:18px;bottom:16px;z-index:5;max-width:min(360px,calc(100% - 210px));pointer-events:none}
+#mascot svg{width:82px;height:90px}
+#mascot .bubble{max-width:255px}
+#quizMascot{margin-top:12px;align-items:center}
+#quizMascot svg{width:60px;height:66px}
+#quizMascot .bubble{flex:1;min-width:0;padding:8px 11px;font-size:13px}
+.fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+dialog .fx-layer{position:fixed;z-index:10}
+.fx-layer .fx-lines{position:absolute;inset:-25%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,#183d591f 0deg 2deg,transparent 2deg 11deg,#fff8d640 11deg 12.5deg,transparent 12.5deg 18deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 34%,#000 72%)}
+.fx-layer .fx-sparks{position:absolute;inset:0}
+.fx-layer .fx-sparks span{position:absolute;left:50%;top:50%;font-size:22px;line-height:1;opacity:0;text-shadow:0 2px 0 var(--ink);will-change:transform,opacity}
 @media(prefers-reduced-motion:no-preference){
-  #fxLayer.burst .fx-lines{animation:speedlines .55s ease-out}
-  #fxLayer.burst-stamp .fx-lines{animation:speedlines .72s ease-out}
-  #fxLayer.burst .fx-sparks span,#fxLayer.burst-stamp .fx-sparks span{animation:sparkle .68s cubic-bezier(.15,.85,.3,1) var(--d,0ms) both}
-  #mascot.hop svg{animation:koharuHop .42s ease-out}
-  #mascot.pop .bubble{animation:bubblePop .28s ease-out}
+  .fx-layer.burst .fx-lines{animation:speedlines .55s ease-out}
+  .fx-layer.burst-stamp .fx-lines{animation:speedlines .72s ease-out}
+  .fx-layer.burst .fx-sparks span,.fx-layer.burst-stamp .fx-sparks span{animation:sparkle .68s cubic-bezier(.15,.85,.3,1) var(--d,0ms) both}
+  .koharu.hop svg{animation:koharuHop .42s ease-out}
+  .koharu.pop .bubble{animation:bubblePop .28s ease-out}
   @keyframes speedlines{0%{opacity:0;transform:scale(1.18) rotate(-4deg)}22%{opacity:.95}100%{opacity:0;transform:scale(1) rotate(5deg)}}
   @keyframes sparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}}
   @keyframes koharuHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-3deg)}70%{transform:translateY(-3px) rotate(2deg)}}
@@ -211,11 +211,9 @@ header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
   body:has(#profile:not([hidden])) #mascot svg{width:48px;height:53px}
 }
 @media(max-width:510px){
-  header>div{min-width:0}
-  h1,h1 b{font-size:18px}
-  header small{letter-spacing:.4px;font-size:8.5px}
-  #rally,#mute{padding:5px 7px;font-size:12px}
   #mascot .bubble{font-size:11px;padding:5px 8px}
+  #quizMascot svg{width:50px;height:55px}
+  #quizMascot .bubble{font-size:12px;padding:6px 9px}
 }
 </style>
 <header>
@@ -232,6 +230,7 @@ header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
 <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute / unmute sound"><span aria-hidden="true">🔊</span><small>Sound</small></button>
 </header>
 <dialog id="album" aria-labelledby="albumTitle">
+  <div class="fx-layer" aria-hidden="true"><div class="fx-lines"></div><div class="fx-sparks"></div></div>
   <h2 id="albumTitle">Stamp rally</h2>
   <section id="certificate" hidden>
     <small>★ Certificate of completion ★</small>
@@ -242,6 +241,7 @@ header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
   <form method="dialog"><button>Back to map</button> <button type="button" id="erase">Reset stamps</button></form>
 </dialog>
 <dialog id="quiz" aria-labelledby="quizTitle">
+  <div class="fx-layer" aria-hidden="true"><div class="fx-lines"></div><div class="fx-sparks"></div></div>
   <div class="quiz-head">
     <h2 id="quizTitle" lang="ja">旅の達人 <small>Quiz</small></h2>
     <div class="quiz-meta">
@@ -250,6 +250,9 @@ header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
     </div>
   </div>
   <div id="quizBody"></div>
+  <div id="quizMascot" class="koharu" aria-label="Mascot Koharu" data-mood="idle">
+    <div class="bubble" role="status" aria-live="polite"><span class="name" lang="ja">こはる</span><span class="say">Ready for 旅の達人? Pick the matching prefecture!</span></div>
+  </div>
   <form method="dialog" class="quiz-foot"><button>Back to map</button></form>
 </dialog>
 <main>
@@ -264,8 +267,8 @@ header{background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%)}
 <button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
 <button id="reset" aria-label="Reset view" title="Reset view"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg></button>
 </nav>
-<div id="fxLayer" aria-hidden="true"><div class="fx-lines"></div><div class="fx-sparks"></div></div>
-<aside id="mascot" aria-label="Mascot Koharu" data-mood="idle">
+<div id="fxLayer" class="fx-layer" aria-hidden="true"><div class="fx-lines"></div><div class="fx-sparks"></div></div>
+<aside id="mascot" class="koharu" aria-label="Mascot Koharu" data-mood="idle">
 <svg viewBox="0 0 120 132" aria-hidden="true">
   <ellipse cx="60" cy="124" rx="28" ry="5" fill="#183d5928"/>
   <!-- Hair back -->
@@ -370,13 +373,15 @@ function renderStamps() {
     marks.append(mark);
   }
 }
-renderStamps();
-rally.onclick = ()=>{
+function openModal(dialog) {
   cancelVisit();
-  const quiz = document.querySelector('#quiz');
-  if (quiz?.open) quiz.close();
-  if (!album.open) album.showModal();
-};
+  for (const other of document.querySelectorAll('dialog[open]')) {
+    if (other !== dialog) other.close();
+  }
+  if (!dialog.open) dialog.showModal();
+}
+renderStamps();
+rally.onclick = () => openModal(album);
 rally.onanimationend = ()=>rally.classList.remove('earned');
 document.addEventListener('prefectureselect',({detail:{id}})=>{
   if (stamps.has(id)) return;
@@ -385,8 +390,8 @@ document.addEventListener('prefectureselect',({detail:{id}})=>{
   rally.classList.remove('earned');
   void rally.offsetWidth; // Restart the imprint even when the previous stamp is still animating.
   rally.classList.add('earned');
+  if (stamps.size===47) openModal(album);
   document.dispatchEvent(new CustomEvent('stampawarded',{detail:{id,count:stamps.size,completed:stamps.size===47}}));
-  if (stamps.size===47 && !album.open) album.showModal();
 });
 const legend = document.querySelector('#legend ul');
 for (const [jp,en,color] of Object.values(regions)) {
@@ -421,10 +426,18 @@ function sheetHandleHtml() {
   const expanded = profile.classList.contains('expanded');
   return `<button type="button" class="sheet-handle" aria-expanded="${expanded}" aria-label="${expanded?'Collapse':'Expand'} profile sheet"><span></span></button>`;
 }
+function resetSheetStyle() {
+  profile.style.transform = '';
+  profile.style.transition = '';
+}
 function bindSheetHandle() {
   const handle = profile.querySelector('.sheet-handle');
   if (!handle) return;
   let startY = null, dy = 0, dragged = false, suppressClick = false, pointerId = null;
+  function resetDrag() {
+    startY = null; dy = 0; dragged = false; pointerId = null;
+    resetSheetStyle();
+  }
   handle.addEventListener('pointerdown',e => {
     if (e.pointerType==='mouse' && e.button!==0) return;
     startY = e.clientY;
@@ -446,9 +459,7 @@ function bindSheetHandle() {
   function endDrag(e) {
     if (e.pointerId!==pointerId || startY===null) return;
     const delta = dy, wasDragged = dragged;
-    startY = null; dy = 0; dragged = false; pointerId = null;
-    profile.style.transform = '';
-    profile.style.transition = '';
+    resetDrag();
     if (!wasDragged) return;
     suppressClick = true;
     setTimeout(()=>{ suppressClick = false; },0);
@@ -502,6 +513,8 @@ function projectedCities(id,view) {
 }
 function drawPins(svg) {
   const layer = svg.querySelector('.pins');
+  const active = document.activeElement;
+  const focusedCity = active?.dataset?.city && svg.contains(active) ? active.dataset.city : null;
   layer.replaceChildren();
   if (!selectedId) return;
   const scale = svg.getScreenCTM().a;
@@ -537,6 +550,7 @@ function drawPins(svg) {
       if (e.key==='Enter'||e.key===' ') { e.preventDefault(); showCity(city); }
     };
   }
+  if (focusedCity) layer.querySelector(`[data-city="${focusedCity}"]`)?.focus({preventScroll:true});
 }
 let activeMap = document.querySelector('#main');
 const maps = {};
@@ -551,6 +565,20 @@ function selectPrefecture(id, key) {
   }
   document.dispatchEvent(new CustomEvent('prefectureselect',{detail:{id,key}}));
 }
+const OUTLIER_PREFS = new Set(['tokyo', 'nagasaki', 'okinawa']);
+function ringsBox(rings) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const ring of rings) {
+    for (let i = 0; i < ring.length; i += 2) {
+      const x = ring[i], y = ring[i + 1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  return {x: minX, y: minY, width: maxX - minX, height: maxY - minY};
+}
 function framePrefecture(id,{svg,fly}) {
   const key = svg.id;
   const path = svg.querySelector('path[data-id="'+id+'"]');
@@ -559,18 +587,13 @@ function framePrefecture(id,{svg,fly}) {
   if (wasFocused) path.focus({preventScroll:true});
   // Frame the main island of each inset group, excluding distant outliers.
   const rings = geo.views[key].prefs[id];
-  const bounds = key==='main' && !['tokyo','nagasaki'].includes(id) ? path.getBBox() : ringBox(rings[0]);
+  const bounds = key==='main' && !OUTLIER_PREFS.has(id) ? path.getBBox() : ringsBox([rings[0]]);
   const points = projectedCities(id,key);
   const x = Math.min(bounds.x,...points.map(p=>p.x)), y = Math.min(bounds.y,...points.map(p=>p.y));
   const width = Math.max(bounds.x+bounds.width,...points.map(p=>p.x))-x;
   const height = Math.max(bounds.y+bounds.height,...points.map(p=>p.y))-y;
   const size = Math.max(width,height,key==='main'?80:30)*1.36;
   fly([x+(width-size)/2,y+(height-size)/2,size,size]);
-}
-function ringBox(ring) {
-  const xs = ring.filter((_,i) => i%2===0), ys = ring.filter((_,i) => i%2===1);
-  const x = Math.min(...xs), y = Math.min(...ys);
-  return {x,y,width:Math.max(...xs)-x,height:Math.max(...ys)-y};
 }
 const stampTip = document.querySelector('#stampTip');
 document.addEventListener('pointermove',e=>{
@@ -608,6 +631,8 @@ function visit(id,key,detail) {
 }
 function setupMap(svg,key,home) {
   let animation;
+  const minWidth = key==='main' ? 38 : 5;
+  const clampRatio = (w, target) => Math.min(1300, Math.max(minWidth, target)) / w;
   function current() {
     const {x,y,width,height} = svg.viewBox.baseVal;
     return [x,y,width,height];
@@ -632,7 +657,7 @@ function setupMap(svg,key,home) {
     cancelAnimationFrame(animation);
     const [x,y,w,h] = current();
     const {x:cx,y:cy} = event ? new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse()) : {x:x+w/2,y:y+h/2};
-    const ratio = Math.min(1300,Math.max(key==='main'?38:5,w/factor))/w;
+    const ratio = clampRatio(w,w/factor);
     const next = [cx+(x-cx)*ratio,cy+(y-cy)*ratio,w*ratio,h*ratio];
     if (event?.type==='wheel') draw(next);
     else fly(next);
@@ -681,7 +706,7 @@ function setupMap(svg,key,home) {
         const [x,y,w,h] = current();
         const ctm = svg.getScreenCTM();
         const {x:cx,y:cy} = new DOMPoint(oldMid.x,oldMid.y).matrixTransform(ctm.inverse());
-        const ratio = Math.min(1300,Math.max(key==='main'?38:5,w/(newDist/oldDist)))/w;
+        const ratio = clampRatio(w,w/(newDist/oldDist));
         const newScale = ctm.a/ratio;
         const nx = cx+(x-cx)*ratio-(newMid.x-oldMid.x)/newScale;
         const ny = cy+(y-cy)*ratio-(newMid.y-oldMid.y)/newScale;
@@ -730,7 +755,7 @@ for (const [key,view] of Object.entries(geo.views)) {
       if (e.key==='Enter'||e.key===' ') { e.preventDefault(); visit(id,key,0); }
     });
     if (key!=='main') {
-      const {x,y,width,height} = ringBox(rings[0]);
+      const {x,y,width,height} = ringsBox([rings[0]]);
       const target = svgNode(scene,'circle',{'data-id':id,cx:x+width/2,cy:y+height/2,r:1,fill:'transparent','aria-hidden':'true'});
       target.addEventListener('pointerenter',()=>path.classList.add('hovered'));
       target.addEventListener('pointerleave',()=>path.classList.remove('hovered'));
@@ -750,8 +775,7 @@ function resetView() {
   cancelVisit();
   profile.hidden = true;
   profile.classList.remove('expanded');
-  profile.style.transform = '';
-  profile.style.transition = '';
+  resetSheetStyle();
   selectedId = null;
   document.querySelectorAll('path[data-id]').forEach(el=>el.setAttribute('aria-pressed','false'));
   for (const map of Object.values(maps)) map.fly(map.home);
@@ -774,19 +798,6 @@ document.addEventListener('keydown',e=>{
 (() => {
   const ROUND_SIZE = 10;
   const BEST_KEY = 'japan47.quizBest';
-  const MAIN_RING_ONLY = new Set(['okinawa', 'tokyo', 'nagasaki']);
-  const TYPES = ['outline', 'capital', 'specialty'];
-  const RIGHT_LINES = [
-    'こはる「さすが！旅の達人だね！」',
-    'こはる「バッチリ正解！すごいすごい！」',
-    'こはる「おおっ、よく知ってるね！」',
-    'こはる「完璧！次のスポットへ出発！」'
-  ];
-  const WRONG_LINES = [
-    'こはる「惜しい！次はきっと当たるよ！」',
-    'こはる「なるほど〜、メモしておこうね！」',
-    'こはる「ドンマイ！地図でも探してみよう！」'
-  ];
 
   const quizBtn = document.querySelector('#quizBtn');
   const quizDialog = document.querySelector('#quiz');
@@ -826,46 +837,73 @@ document.addEventListener('keydown',e=>{
 
   function outlineRings(prefId) {
     const raw = prefId === 'okinawa' ? geo.views.okinawa.prefs.okinawa : geo.views.main.prefs[prefId];
-    return MAIN_RING_ONLY.has(prefId) ? [raw[0]] : raw;
+    return OUTLIER_PREFS.has(prefId) ? [raw[0]] : raw;
   }
 
-  function ringsBox(rings) {
-    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const ring of rings) {
-      for (let i = 0; i < ring.length; i += 2) {
-        const x = ring[i], y = ring[i + 1];
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
-      }
+  function renderTextClue(card, clueText, subclueText) {
+    const clue = document.createElement('div');
+    clue.className = 'quiz-clue';
+    clue.lang = 'ja';
+    clue.textContent = clueText;
+    card.append(clue);
+    if (subclueText) {
+      const sub = document.createElement('p');
+      sub.className = 'quiz-subclue';
+      sub.textContent = subclueText;
+      card.append(sub);
     }
-    return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
   }
+
+  const QUESTION_TYPES = {
+    outline: {
+      badge: 'Outline',
+      prompt: 'Which prefecture has this shape?',
+      clue: () => ({}),
+      render(card, q) {
+        const rings = outlineRings(q.pref.id);
+        const box = ringsBox(rings);
+        const pad = Math.max(box.width, box.height, 8) * 0.14;
+        const vb = `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`;
+        const svg = svgNode(card, 'svg', {
+          class: 'quiz-outline',
+          role: 'img',
+          'aria-label': 'Prefecture silhouette',
+          viewBox: vb,
+          preserveAspectRatio: 'xMidYMid meet'
+        });
+        svgNode(svg, 'path', { d: outline(rings) });
+      }
+    },
+    capital: {
+      badge: 'Capital',
+      prompt: 'Which prefecture has this capital?',
+      clue(pref) {
+        const cap = pref.cities.find(c => c.capital);
+        return { clue: cap.kanji, subclue: cap.romaji };
+      },
+      render(card, q) { renderTextClue(card, q.clue, q.subclue); }
+    },
+    specialty: {
+      badge: 'Specialty',
+      prompt: 'Which prefecture is famous for this specialty?',
+      clue(pref) {
+        const pool = uniqueFoods.get(pref.id);
+        return { clue: pool[Math.floor(Math.random() * pool.length)], subclue: '' };
+      },
+      render(card, q) { renderTextClue(card, q.clue); }
+    }
+  };
+  const TYPES = Object.keys(QUESTION_TYPES);
 
   function buildRound() {
     const extraType = TYPES[Math.floor(Math.random() * TYPES.length)];
-    const typePlan = shuffle([
-      'outline', 'outline', 'outline',
-      'capital', 'capital', 'capital',
-      'specialty', 'specialty', 'specialty',
-      extraType
-    ]);
+    const typePlan = shuffle([...TYPES, ...TYPES, ...TYPES, extraType]);
     const picked = shuffle(prefectures).slice(0, ROUND_SIZE);
     return picked.map((pref, idx) => {
       const type = typePlan[idx];
       const distractors = shuffle(prefectures.filter(p => p.id !== pref.id)).slice(0, 3);
       const options = shuffle([pref, ...distractors]);
-      if (type === 'capital') {
-        const cap = pref.cities.find(c => c.capital);
-        return { type, pref, options, clue: cap.kanji, subclue: cap.romaji };
-      }
-      if (type === 'specialty') {
-        const pool = uniqueFoods.get(pref.id);
-        const food = pool[Math.floor(Math.random() * pool.length)];
-        return { type, pref, options, clue: food, subclue: '' };
-      }
-      return { type, pref, options };
+      return { type, pref, options, ...QUESTION_TYPES[type].clue(pref) };
     });
   }
 
@@ -883,57 +921,30 @@ document.addEventListener('keydown',e=>{
     answered = false;
     updateHeader();
     const q = round[index];
+    const spec = QUESTION_TYPES[q.type];
     quizBody.replaceChildren();
 
     const card = document.createElement('div');
     card.className = 'quiz-card';
-
     const badge = document.createElement('span');
     badge.className = 'quiz-badge';
+    badge.textContent = spec.badge;
     const prompt = document.createElement('p');
     prompt.className = 'quiz-prompt';
-
-    if (q.type === 'outline') {
-      badge.textContent = 'Outline';
-      prompt.textContent = 'Which prefecture has this shape?';
-      card.append(badge, prompt);
-
-      const rings = outlineRings(q.pref.id);
-      const box = ringsBox(rings);
-      const pad = Math.max(box.width, box.height, 8) * 0.14;
-      const vb = `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`;
-      const svg = svgNode(card, 'svg', {
-        class: 'quiz-outline',
-        role: 'img',
-        'aria-label': 'Prefecture silhouette',
-        viewBox: vb,
-        preserveAspectRatio: 'xMidYMid meet'
-      });
-      svgNode(svg, 'path', { d: outline(rings) });
-    } else if (q.type === 'capital') {
-      badge.textContent = 'Capital';
-      prompt.textContent = 'Which prefecture has this capital?';
-      const clue = document.createElement('div');
-      clue.className = 'quiz-clue';
-      clue.lang = 'ja';
-      clue.textContent = q.clue;
-      const sub = document.createElement('p');
-      sub.className = 'quiz-subclue';
-      sub.textContent = q.subclue;
-      card.append(badge, prompt, clue, sub);
-    } else {
-      badge.textContent = 'Specialty';
-      prompt.textContent = 'Which prefecture is famous for this specialty?';
-      const clue = document.createElement('div');
-      clue.className = 'quiz-clue';
-      clue.lang = 'ja';
-      clue.textContent = q.clue;
-      card.append(badge, prompt, clue);
-    }
+    prompt.textContent = spec.prompt;
+    card.append(badge, prompt);
+    spec.render(card, q);
 
     const choicesWrap = document.createElement('div');
     choicesWrap.className = 'quiz-choices';
-    const buttons = q.options.map(opt => {
+    const feedback = document.createElement('div');
+    feedback.className = 'quiz-feedback';
+    feedback.hidden = true;
+    const actions = document.createElement('div');
+    actions.className = 'quiz-actions';
+    const ui = { buttons: [], feedback, actions };
+
+    ui.buttons = q.options.map(opt => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.choice = opt.id;
@@ -943,48 +954,35 @@ document.addEventListener('keydown',e=>{
       const en = document.createElement('small');
       en.textContent = opt.romaji;
       btn.append(ja, en);
-      btn.addEventListener('click', () => handleAnswer(opt, btn, buttons, feedback, actions));
+      btn.addEventListener('click', () => handleAnswer(opt, btn, ui));
       choicesWrap.append(btn);
       return btn;
     });
 
-    const feedback = document.createElement('div');
-    feedback.className = 'quiz-feedback';
-    feedback.setAttribute('role', 'status');
-    feedback.setAttribute('aria-live', 'polite');
-    feedback.hidden = true;
-
-    const actions = document.createElement('div');
-    actions.className = 'quiz-actions';
-
     quizBody.append(card, choicesWrap, feedback, actions);
-    buttons[0].focus();
+    ui.buttons[0].focus();
   }
 
-  function handleAnswer(chosen, chosenBtn, buttons, feedback, actions) {
+  function handleAnswer(chosen, chosenBtn, ui) {
     if (answered) return;
     answered = true;
     const q = round[index];
     const correct = chosen.id === q.pref.id;
     if (correct) score++;
 
-    for (const btn of buttons) {
+    for (const btn of ui.buttons) {
       btn.disabled = true;
       if (btn.dataset.choice === q.pref.id) btn.dataset.state = 'correct';
     }
     if (!correct) chosenBtn.dataset.state = 'wrong';
 
-    feedback.hidden = false;
-    feedback.dataset.result = correct ? 'correct' : 'wrong';
+    ui.feedback.hidden = false;
+    ui.feedback.dataset.result = correct ? 'correct' : 'wrong';
     const mainLine = document.createElement('div');
     mainLine.textContent = correct
       ? `✓ Correct! ${q.pref.kanji} (${q.pref.romaji})`
       : `✕ Not quite — it's ${q.pref.kanji} (${q.pref.romaji})`;
-    const reactLine = document.createElement('small');
-    reactLine.lang = 'ja';
-    const pool = correct ? RIGHT_LINES : WRONG_LINES;
-    reactLine.textContent = pool[index % pool.length];
-    feedback.replaceChildren(mainLine, reactLine);
+    ui.feedback.replaceChildren(mainLine);
 
     document.dispatchEvent(new CustomEvent('quizanswer', {
       detail: { correct, prefId: q.pref.id, type: q.type, score, index, total: ROUND_SIZE }
@@ -999,7 +997,7 @@ document.addEventListener('keydown',e=>{
       if (index < ROUND_SIZE) renderQuestion();
       else renderEnd();
     });
-    actions.replaceChildren(nextBtn);
+    ui.actions.replaceChildren(nextBtn);
     nextBtn.focus();
   }
 
@@ -1008,21 +1006,9 @@ document.addEventListener('keydown',e=>{
     if (isNewBest) saveBest(score);
     updateHeader();
 
-    const [rankJa, rankEn, comment] = score === ROUND_SIZE
-      ? ['日本マスター', 'Japan Master', 'こはる「全問正解！！完璧な旅の達人だよ！」']
-      : score >= 7
-      ? ['旅の達人', 'Travel Pro', 'こはる「すごい！日本全国ばっちりだね！」']
-      : score >= 4
-      ? ['見習いトラベラー', 'Rising Traveller', 'こはる「いい調子！もう少しで達人だよ！」']
-      : ['これから出発！', 'Just Starting Out', 'こはる「地図をめぐってまた挑戦しよう！」'];
-
     quizBody.replaceChildren();
     const end = document.createElement('div');
     end.className = 'quiz-end';
-
-    const rank = document.createElement('div');
-    rank.className = 'quiz-rank';
-    rank.innerHTML = `<span lang="ja">${rankJa}</span> · ${rankEn}`;
 
     const scoreEl = document.createElement('div');
     scoreEl.className = 'quiz-score';
@@ -1038,10 +1024,6 @@ document.addEventListener('keydown',e=>{
       bestEl.append(tag);
     }
 
-    const msg = document.createElement('p');
-    msg.lang = 'ja';
-    msg.textContent = comment;
-
     const actions = document.createElement('div');
     actions.className = 'quiz-actions';
     const again = document.createElement('button');
@@ -1051,7 +1033,7 @@ document.addEventListener('keydown',e=>{
     again.addEventListener('click', startRound);
     actions.append(again);
 
-    end.append(rank, scoreEl, bestEl, msg, actions);
+    end.append(scoreEl, bestEl, actions);
     quizBody.append(end);
     again.focus();
 
@@ -1064,32 +1046,35 @@ document.addEventListener('keydown',e=>{
     round = buildRound();
     index = 0;
     score = 0;
+    document.dispatchEvent(new CustomEvent('quizstart'));
     renderQuestion();
   }
 
   quizBtn.addEventListener('click', () => {
-    cancelVisit();
-    if (album.open) album.close();
+    openModal(quizDialog);
     startRound();
-    if (!quizDialog.open) quizDialog.showModal();
   });
 })();
 </script>
 <script id="anime-js">
 (() => {
   const mascot = document.querySelector('#mascot');
-  const sayEl = mascot.querySelector('.say');
+  const quizMascot = document.querySelector('#quizMascot');
+  quizMascot.prepend(mascot.querySelector('svg').cloneNode(true));
+  const mascots = [mascot, quizMascot];
   const fxLayer = document.querySelector('#fxLayer');
-  const fxSparks = fxLayer.querySelector('.fx-sparks');
+  const quizDialog = document.querySelector('#quiz');
+  const quizFx = quizDialog.querySelector('.fx-layer');
+  const albumFx = album.querySelector('.fx-layer');
   const muteBtn = document.querySelector('#mute');
   const muteKey = 'japan47.muted';
   const sparkColors = ['#ffcf48', '#ed5345', '#ffffff', '#7ce8ff'];
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fxTimers = new WeakMap();
   let lastHoverId = null;
   let lastHoverTime = 0;
   let lastTickTime = 0;
   let justStamped = null;
-  let fxTimer = null;
   let muted = false;
   let unlocked = false;
   let audioCtx = null;
@@ -1157,9 +1142,6 @@ document.addEventListener('keydown',e=>{
         if (now - lastTickTime < 90) return;
         lastTickTime = now;
         tone(ctx, {type: 'triangle', f0: 880, f1: 1120, dur: 0.04, gain: 0.045});
-      } else if (kind === 'select') {
-        tone(ctx, {type: 'triangle', f0: 523.25, dur: 0.08, gain: 0.06});
-        tone(ctx, {type: 'triangle', f0: 783.99, delay: 0.06, dur: 0.1, gain: 0.06});
       } else if (kind === 'stamp') {
         tone(ctx, {type: 'sine', f0: 250, f1: 92, dur: 0.14, gain: 0.1});
         tone(ctx, {type: 'triangle', f0: 640, f1: 960, delay: 0.02, dur: 0.11, gain: 0.075});
@@ -1177,25 +1159,30 @@ document.addEventListener('keydown',e=>{
     } catch { /* Audio playback is optional in restricted environments. */ }
   }
 
-  function speak(text, mood = 'idle', hop = false) {
-    mascot.dataset.mood = mood;
-    sayEl.textContent = text;
-    if (reducedMotion()) return;
-    mascot.classList.remove('pop', 'hop');
-    void mascot.offsetWidth;
-    mascot.classList.add('pop');
-    if (hop) mascot.classList.add('hop');
+  function speak(text, mood = 'idle', hop = false, targets = [mascot]) {
+    for (const el of targets) {
+      el.dataset.mood = mood;
+      el.querySelector('.say').textContent = text;
+      if (reducedMotion()) continue;
+      el.classList.remove('pop', 'hop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+      if (hop) el.classList.add('hop');
+    }
   }
-  mascot.addEventListener('animationend', e => {
-    if (e.animationName === 'koharuHop') mascot.classList.remove('hop');
-    if (e.animationName === 'bubblePop') mascot.classList.remove('pop');
-  });
+  for (const el of mascots) {
+    el.addEventListener('animationend', e => {
+      if (e.animationName === 'koharuHop') el.classList.remove('hop');
+      if (e.animationName === 'bubblePop') el.classList.remove('pop');
+    });
+  }
 
-  function playFx(kind) {
-    if (reducedMotion()) return;
-    clearTimeout(fxTimer);
-    fxLayer.classList.remove('burst', 'burst-stamp');
-    fxSparks.replaceChildren();
+  function playFx(kind, layer = fxLayer) {
+    if (reducedMotion() || !layer) return;
+    clearTimeout(fxTimers.get(layer));
+    const sparks = layer.querySelector('.fx-sparks');
+    layer.classList.remove('burst', 'burst-stamp');
+    sparks.replaceChildren();
     const count = kind === 'fanfare' ? 16 : kind === 'stamp' ? 10 : 6;
     const radius = kind === 'select' ? 115 : 165;
     for (let i = 0; i < count; i++) {
@@ -1208,14 +1195,14 @@ document.addEventListener('keydown',e=>{
       spark.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
       spark.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (45 + i * 12)) + 'deg');
       spark.style.setProperty('--d', (i * 18) + 'ms');
-      fxSparks.append(spark);
+      sparks.append(spark);
     }
-    void fxLayer.offsetWidth;
-    fxLayer.classList.add(kind === 'select' ? 'burst' : 'burst-stamp');
-    fxTimer = setTimeout(() => {
-      fxLayer.classList.remove('burst', 'burst-stamp');
-      fxSparks.replaceChildren();
-    }, 950);
+    void layer.offsetWidth;
+    layer.classList.add(kind === 'select' ? 'burst' : 'burst-stamp');
+    fxTimers.set(layer, setTimeout(() => {
+      layer.classList.remove('burst', 'burst-stamp');
+      sparks.replaceChildren();
+    }, 950));
   }
 
   document.addEventListener('pointermove', e => {
@@ -1243,11 +1230,11 @@ document.addEventListener('keydown',e=>{
     queueMicrotask(() => { if (justStamped === id) justStamped = null; });
     if (completed) {
       speak(`やったー! ${count} / 47 日本一周 制覇! You toured all of Japan!`, 'excited', true);
-      playFx('fanfare');
+      playFx('fanfare', album.open ? albumFx : fxLayer);
       sfx('fanfare');
     } else {
       speak(`ポン! Got the ${pref.kanji} stamp! (${count} / 47)`, 'excited', true);
-      playFx('stamp');
+      playFx('stamp', fxLayer);
       sfx('stamp');
     }
   });
@@ -1257,8 +1244,12 @@ document.addEventListener('keydown',e=>{
     const pref = byId[id];
     if (!pref) return;
     speak(`Welcome back to ${pref.kanji}! ${pref.tagline}`, 'happy', true);
-    playFx('select');
-    sfx('select');
+    playFx('select', fxLayer);
+    sfx('tick');
+  });
+
+  document.addEventListener('quizstart', () => {
+    speak('Ready for 旅の達人? Pick the matching prefecture!', 'idle', false, mascots);
   });
 
   document.addEventListener('quizanswer', ({detail}) => {
@@ -1266,10 +1257,10 @@ document.addEventListener('keydown',e=>{
     const pref = detail.prefId ? byId[detail.prefId] : null;
     const name = pref ? pref.kanji : 'that one';
     if (detail.correct) {
-      speak(`ピンポン! Spot on — ${name}!`, 'happy', true);
+      speak(`Pin-pon! Spot on — ${name}!`, 'happy', true, mascots);
       sfx('correct');
     } else {
-      speak(`あちゃー! That was ${name} — you'll get the next one!`, 'oops');
+      speak(`Oops! That one was ${name} — you'll get the next one!`, 'oops', false, mascots);
       sfx('wrong');
     }
   });
@@ -1278,17 +1269,15 @@ document.addEventListener('keydown',e=>{
     if (!detail) return;
     const {score, total, isNewBest} = detail;
     if (isNewBest) {
-      speak(`すごい! ${score} / ${total} — a new best score!`, 'excited', true);
-      playFx('fanfare');
-      sfx('fanfare');
+      speak(`Amazing! ${score} / ${total} — a new best score!`, 'excited', true, mascots);
+      playFx('fanfare', quizDialog.open ? quizFx : fxLayer);
     } else if (score >= Math.ceil(total * 0.8)) {
-      speak(`お見事! ${score} / ${total} — true 旅の達人 energy!`, 'excited', true);
-      playFx('fanfare');
-      sfx('fanfare');
+      speak(`Awesome! ${score} / ${total} — true 旅の達人 energy!`, 'excited', true, mascots);
+      playFx('fanfare', quizDialog.open ? quizFx : fxLayer);
     } else {
-      speak(`お疲れさま! ${score} / ${total} — ready for another round?`, 'happy');
-      sfx('select');
+      speak(`Nice run! ${score} / ${total} — ready for another round?`, 'happy', false, mascots);
     }
+    sfx('fanfare');
   });
 })();
 </script>

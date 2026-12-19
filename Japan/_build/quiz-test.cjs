@@ -92,6 +92,14 @@ async function readQuestion(dialog) {
   return { progress, type, answerPref, answerIndex, choices, choiceLabels, clueKey };
 }
 
+async function visibleFaces(mascotLocator) {
+  return mascotLocator.locator("svg g.face").evaluateAll(groups =>
+    groups
+      .filter(g => getComputedStyle(g).display !== "none")
+      .map(g => [...g.classList].find(c => c.startsWith("face-"))?.slice(5) || "")
+  );
+}
+
 /**
  * Play a full 10-question round with a caller-specified pattern of right/wrong answers.
  * Returns { typesSeen, clueKeys, score }.
@@ -100,6 +108,8 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
   const typesSeen = new Set();
   const clueKeys = [];
   let score = 0;
+  const quizMascot = dialog.locator("#quizMascot");
+  const quizBubble = quizMascot.getByRole("status");
 
   for (let i = 0; i < 10; i++) {
     const q = await readQuestion(dialog);
@@ -123,14 +133,20 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
       for (let c = 0; c < 4; c++) {
         assert.ok(await q.choices.nth(c).isDisabled(), "Choice buttons must disable after answering");
       }
-      const feedback = await dialog.locator("[role='status']").innerText();
+      const feedback = await dialog.locator(".quiz-feedback").innerText();
+      const reaction = await quizBubble.innerText();
+      assert.doesNotMatch(feedback, /こはる「/, "Quiz feedback must use English interface chrome");
+      assert.doesNotMatch(reaction, /こはる「/, "Quiz mascot reaction must use English interface chrome");
+      assert.ok(reaction.includes(q.answerPref.kanji), "Quiz mascot reaction should name the prefecture");
       if (pickRight) {
         assert.equal(await q.choices.nth(pickIdx).getAttribute("data-state"), "correct");
         assert.match(feedback, /correct/i);
+        assert.deepEqual(await visibleFaces(quizMascot), ["happy"], "Correct answer should show Koharu's happy face inside quiz");
       } else {
         assert.equal(await q.choices.nth(pickIdx).getAttribute("data-state"), "wrong");
         assert.equal(await q.choices.nth(q.answerIndex).getAttribute("data-state"), "correct");
         assert.ok(feedback.includes(q.answerPref.kanji), "Wrong feedback should reveal the right prefecture");
+        assert.deepEqual(await visibleFaces(quizMascot), ["oops"], "Wrong answer should show Koharu's oops face inside quiz");
       }
     }
 
@@ -155,15 +171,7 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
 
     await page.goto(PAGE_URL);
 
-    // Capture quiz CustomEvents on document
-    const installEventSpy = () => page.evaluate(() => {
-      window.__quizEvents = [];
-      document.addEventListener("quizanswer", e => window.__quizEvents.push({ name: "quizanswer", detail: e.detail }));
-      document.addEventListener("quizfinish", e => window.__quizEvents.push({ name: "quizfinish", detail: e.detail }));
-    });
-    await installEventSpy();
-
-    // 1. HUD button launches 旅の達人 quiz dialog; Back to map & Escape close it cleanly
+    // 1. HUD button launches 旅の達人 quiz dialog with visible Koharu inside; Back to map & Escape close it cleanly
     const quizBtn = page.getByRole("button", { name: /旅の達人/ });
     assert.ok(await quizBtn.isVisible(), "Quiz button should be visible in header");
     await quizBtn.click();
@@ -173,6 +181,12 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     assert.ok(await dialog.isVisible(), "Quiz dialog should open");
     assert.match(await dialog.getByRole("heading").first().innerText(), /旅の達人/);
 
+    const quizMascot = dialog.locator("#quizMascot");
+    assert.ok(await quizMascot.isVisible(), "Koharu mascot should be visible inside the quiz modal");
+    assert.equal(await quizMascot.locator("svg").count(), 1, "Quiz mascot should render inline SVG art");
+    assert.deepEqual(await visibleFaces(quizMascot), ["idle"], "Quiz mascot should start with idle face");
+    assert.equal(await dialog.getByRole("status").count(), 1, "Quiz dialog should expose a single role=status bubble");
+
     await dialog.getByRole("button", { name: "Back to map" }).click();
     assert.ok(!(await dialog.isVisible()), "Quiz dialog should close on Back to map");
 
@@ -181,7 +195,7 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     await page.keyboard.press("Escape");
     assert.ok(!(await dialog.isVisible()), "Quiz dialog should close on Escape");
 
-    // 2. Round 1: 7 / 10 across all 3 types, verifying instant feedback & CustomEvents
+    // 2. Round 1: 7 / 10 across all 3 types, verifying instant feedback & visible Koharu reactions
     await quizBtn.click();
     const mask7 = [true, false, true, true, false, true, true, false, true, true];
     const r1 = await playRound(page, dialog, mask7, { verifyFeedback: true });
@@ -190,21 +204,14 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     assert.match(endText1, /7\s*\/\s*10/);
     assert.match(endText1, /Best score:\s*7\s*\/\s*10/i);
     assert.match(endText1, /New best/i);
-
-    let events = await page.evaluate(() => window.__quizEvents);
-    const r1Answers = events.filter(e => e.name === "quizanswer");
-    const r1Finish = events.filter(e => e.name === "quizfinish");
-    assert.equal(r1Answers.length, 10, "Should dispatch 10 quizanswer events");
-    assert.equal(r1Answers[0].detail.correct, true);
-    assert.equal(r1Answers[1].detail.correct, false);
-    assert.equal(r1Answers[9].detail.score, 7);
-    assert.equal(r1Answers[9].detail.index, 9);
-    assert.equal(r1Answers[9].detail.total, 10);
-    assert.equal(r1Finish.length, 1);
-    assert.deepEqual(r1Finish[0].detail, { score: 7, total: 10, best: 7, isNewBest: true });
+    assert.doesNotMatch(endText1, /日本マスター|見習いトラベラー|これから出発|こはる「/,
+      "End screen must not show unasked-for Japanese-only rank titles or Japanese-only chrome");
+    assert.deepEqual(await visibleFaces(quizMascot), ["excited"], "New best finish should show Koharu's excited face");
+    assert.match(await quizMascot.getByRole("status").innerText(), /7 \/ 10/);
 
     // 3. Round 2 via "Play again": lower score (4 / 10) keeps best at 7 / 10 and randomizes questions
     await dialog.getByRole("button", { name: "Play again" }).click();
+    assert.deepEqual(await visibleFaces(quizMascot), ["idle"], "Play again should reset Koharu to idle face");
     const mask4 = [true, false, false, true, false, true, false, false, true, false];
     const r2 = await playRound(page, dialog, mask4);
     assert.notDeepEqual(r2.clueKeys, r1.clueKeys, "New round should randomize questions");
@@ -213,15 +220,11 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     assert.match(endText2, /4\s*\/\s*10/);
     assert.match(endText2, /Best score:\s*7\s*\/\s*10/i);
     assert.doesNotMatch(endText2, /New best/i);
+    assert.deepEqual(await visibleFaces(quizMascot), ["happy"], "Non-record lower score should show Koharu's happy face");
+    assert.match(await quizMascot.getByRole("status").innerText(), /4 \/ 10/);
 
-    events = await page.evaluate(() => window.__quizEvents);
-    const r2Finish = events.filter(e => e.name === "quizfinish").at(-1);
-    assert.deepEqual(r2Finish.detail, { score: 4, total: 10, best: 7, isNewBest: false });
-
-    // 4. Reload persistence: best score (7) survives reload, beating it (9) updates and persists
+    // 4. Reload persistence: best score (7) survives reload, beating it (9) updates and persists in UI
     await page.reload();
-    await installEventSpy();
-    assert.equal(await page.evaluate(() => localStorage.getItem("japan47.quizBest")), "7");
     await quizBtn.click();
     assert.match(await dialog.innerText(), /Best:\s*7\s*\/\s*10/i);
 
@@ -231,19 +234,14 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     assert.match(endText3, /9\s*\/\s*10/);
     assert.match(endText3, /Best score:\s*9\s*\/\s*10/i);
     assert.match(endText3, /New best/i);
-
-    events = await page.evaluate(() => window.__quizEvents);
-    assert.deepEqual(events.filter(e => e.name === "quizfinish").at(-1).detail, {
-      score: 9, total: 10, best: 9, isNewBest: true
-    });
+    assert.deepEqual(await visibleFaces(quizMascot), ["excited"]);
 
     await page.reload();
-    assert.equal(await page.evaluate(() => localStorage.getItem("japan47.quizBest")), "9");
     await quizBtn.click();
     assert.match(await dialog.innerText(), /Best:\s*9\s*\/\s*10/i);
     await dialog.getByRole("button", { name: "Back to map" }).click();
 
-    // 5. Mobile viewport (390x844): header buttons stay within viewport and quiz works cleanly
+    // 5. Mobile viewport (390x844): header buttons stay within viewport and quiz + Koharu fit cleanly
     await page.setViewportSize({ width: 390, height: 844 });
     const headerOverflow = await page.evaluate(() => {
       const h = document.querySelector("header");
@@ -254,6 +252,7 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     assert.ok(btnBox && btnBox.x >= 0 && btnBox.x + btnBox.width <= 390, "Quiz button must fit inside 390px viewport");
     await quizBtn.click();
     assert.ok(await dialog.isVisible());
+    assert.ok(await quizMascot.isVisible(), "Quiz mascot should remain visible on 390px mobile viewport");
     const dlgBox = await dialog.boundingBox();
     assert.ok(dlgBox && dlgBox.width <= 390, "Quiz dialog must fit inside 390px viewport");
     await dialog.getByRole("button", { name: "Back to map" }).click();
