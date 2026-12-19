@@ -24,7 +24,7 @@
  "cities":[
   {"id":"kagoshima","kanji":"鹿児島","kana":"かごしま","romaji":"Kagoshima","lat":31.596,"lon":130.557,"capital":true,"spots":["仙巌園","桜島フェリー"],"foods":["黒豚とんかつ","白熊かき氷"],"access":"九州新幹線・鹿児島中央駅。鹿児島空港からバスで約50分。"},
   {"id":"ibusuki","kanji":"指宿","kana":"いぶすき","romaji":"Ibusuki","lat":31.25,"lon":130.63,"spots":["砂むし温泉","池田湖"],"foods":["温たまらん丼","かつお"],"access":"JR指宿枕崎線で鹿児島中央から約50分。"},
-  {"id":"kirishima","kanji":"霧島","kana":"きりしま","romaji":"Kirishima","lat":31.74,"lon":130.76,"spots":["霧島神宮","霧島温泉郷"],"foods":["黒豚","地鶏"],"access":"JR日豊本線・霧島神宮駅。鹿児島空港から車で約30分。"},
+  {"id":"amami","kanji":"奄美","kana":"あまみ","romaji":"Amami","lat":28.377,"lon":129.493,"spots":["大浜海浜公園","おがみ山公園"],"foods":["鶏飯","黒糖"],"access":"奄美空港から路線バスで名瀬の市街地へ。"},
   {"id":"yakushima","kanji":"屋久島","kana":"やくしま","romaji":"Yakushima","lat":30.34,"lon":130.51,"spots":["縄文杉","白谷雲水峡"],"foods":["飛び魚","たんかん"],"access":"鹿児島港からフェリーで約4時間、高速船で約2時間。屋久島空港あり。"}]},
 {"id":"okinawa","kanji":"沖縄県","kana":"おきなわけん","romaji":"Okinawa","region":"kyushu-okinawa","tagline":"青い海と、ゆいまーるの島々","spots":["首里城","美ら海水族館","川平湾"],"foods":["ゴーヤチャンプルー","沖縄そば","紅芋タルト"],"access":"那覇空港が玄関口。市内はゆいレール、離島へはフェリー。",
  "cities":[

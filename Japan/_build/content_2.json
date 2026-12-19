@@ -18,6 +18,7 @@
  "cities":[
   {"id":"tokyo","kanji":"東京","kana":"とうきょう","romaji":"Tokyo","lat":35.690,"lon":139.700,"capital":true,"spots":["浅草寺","皇居外苑"],"foods":["もんじゃ焼き","江戸前寿司"],"access":"JR山手線・地下鉄網が都内を網羅。新幹線は東京駅。"},
   {"id":"hachioji","kanji":"八王子","kana":"はちおうじ","romaji":"Hachioji","lat":35.666,"lon":139.316,"spots":["高尾山","八王子城跡"],"foods":["八王子ラーメン","とろろそば"],"access":"JR中央線特急で新宿から約40分。"},
+  {"id":"ogasawara","kanji":"小笠原村・母島","kana":"おがさわらむら・ははじま","romaji":"Ogasawara · Hahajima","lat":26.641,"lon":142.158,"spots":["ロース記念館","小富士"],"foods":["島レモネード"],"access":"竹芝桟橋からおがさわら丸で父島へ。ははじま丸に乗り継ぎ、母島の沖港へ。"},
   {"id":"okutama","kanji":"奥多摩","kana":"おくたま","romaji":"Okutama","lat":35.81,"lon":139.10,"spots":["奥多摩湖","日原鍾乳洞"],"foods":["わさび","山菜料理"],"access":"JR青梅線で立川から約1時間20分。"}]},
 {"id":"kanagawa","kanji":"神奈川県","kana":"かながわけん","romaji":"Kanagawa","region":"kanto","tagline":"港町ヨコハマと、古都・鎌倉","spots":["鎌倉大仏","箱根温泉・芦ノ湖","みなとみらい"],"foods":["横浜中華街","しゅうまい","箱根寄木細工"],"access":"東海道新幹線・新横浜駅。羽田空港から京急で横浜へ約25分。",
  "cities":[

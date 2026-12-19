@@ -1,7 +1,7 @@
 [
 {"id":"kyoto","kanji":"京都府","kana":"きょうとふ","romaji":"Kyoto","region":"kinki","tagline":"千年の都、お茶と寺社の宝庫","spots":["清水寺","金閣寺","伏見稲荷大社"],"foods":["宇治茶・抹茶スイーツ","京漬物","八つ橋"],"access":"東海道新幹線で京都へ。JR・私鉄・市バスが観光地を結ぶ。",
  "cities":[
-  {"id":"kyoto","kanji":"京都","kana":"きょうと","romaji":"Kyoto","lat":35.012,"lon":135.768,"capital":true,"spots":["清水寺","金閣寺","嵐山"],"foods":["抹茶スイーツ","湯豆腐"],"access":"東海道新幹線・京都駅。地下鉄・市バスが市内を網羅。"},
+  {"id":"kyoto","kanji":"京都","kana":"きょうと","romaji":"Kyoto","lat":35.012,"lon":135.768,"capital":true,"spots":["金閣寺","嵐山"],"foods":["抹茶スイーツ","湯豆腐"],"access":"東海道新幹線・京都駅。地下鉄・市バスが市内を網羅。"},
   {"id":"uji","kanji":"宇治","kana":"うじ","romaji":"Uji","lat":34.884,"lon":135.799,"spots":["平等院鳳凰堂","宇治上神社"],"foods":["宇治茶","抹茶スイーツ"],"access":"JR奈良線で京都から約20分。"},
   {"id":"miyazu","kanji":"宮津","kana":"みやづ","romaji":"Miyazu","lat":35.535,"lon":135.196,"spots":["天橋立","傘松公園"],"foods":["カニ","ちりめん"],"access":"京都丹後鉄道で京都から特急で約2時間。"}]},
 {"id":"osaka","kanji":"大阪府","kana":"おおさかふ","romaji":"Osaka","region":"kinki","tagline":"天下の台所、笑いと食い倒れの街","spots":["大阪城","道頓堀","通天閣"],"foods":["たこ焼き","お好み焼き","串カツ"],"access":"東海道・山陽新幹線 新大阪駅。関西国際空港・伊丹空港。",
