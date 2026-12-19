@@ -371,7 +371,12 @@ function renderStamps() {
   }
 }
 renderStamps();
-rally.onclick = ()=>album.showModal();
+rally.onclick = ()=>{
+  cancelVisit();
+  const quiz = document.querySelector('#quiz');
+  if (quiz?.open) quiz.close();
+  if (!album.open) album.showModal();
+};
 rally.onanimationend = ()=>rally.classList.remove('earned');
 document.addEventListener('prefectureselect',({detail:{id}})=>{
   if (stamps.has(id)) return;
@@ -381,7 +386,7 @@ document.addEventListener('prefectureselect',({detail:{id}})=>{
   void rally.offsetWidth; // Restart the imprint even when the previous stamp is still animating.
   rally.classList.add('earned');
   document.dispatchEvent(new CustomEvent('stampawarded',{detail:{id,count:stamps.size,completed:stamps.size===47}}));
-  if (stamps.size===47) album.showModal();
+  if (stamps.size===47 && !album.open) album.showModal();
 });
 const legend = document.querySelector('#legend ul');
 for (const [jp,en,color] of Object.values(regions)) {
@@ -1063,9 +1068,10 @@ document.addEventListener('keydown',e=>{
   }
 
   quizBtn.addEventListener('click', () => {
+    cancelVisit();
     if (album.open) album.close();
     startRound();
-    quizDialog.showModal();
+    if (!quizDialog.open) quizDialog.showModal();
   });
 })();
 </script>
