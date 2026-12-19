@@ -117,6 +117,62 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 #bonin .land path:focus-visible{stroke-width:6px}
 .pins circle:focus-visible{outline:none;stroke:#ff7a00;stroke-width:4}
 </style>
+<style id="quiz-style">
+#quizBtn{margin-left:auto;cursor:pointer;background:#7fd8e3;color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 14px;white-space:nowrap;line-height:1.15}
+#quizBtn small{display:block;letter-spacing:1px}
+#quizBtn:hover{background:#a5e7ef}
+#quizBtn:active{transform:translateY(2px);box-shadow:none}
+#rally{margin-left:0}
+#quiz{color:var(--ink);background:var(--paper);width:min(94vw,540px);border:var(--edge);border-radius:22px;padding:20px 22px;text-align:center}
+#quiz::backdrop{background:#0d314a88}
+#quiz button{cursor:pointer;color:inherit;font:inherit;border:var(--edge);border-radius:13px;background:white;padding:9px 14px;box-shadow:0 3px var(--ink)}
+#quiz button:hover:not(:disabled){background:#fff3c4}
+#quiz button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+#quiz button:disabled{cursor:default;box-shadow:none}
+#quiz .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px dashed #d0dcd9}
+#quiz h2{margin:0;font-size:21px;text-align:left}
+#quiz .quiz-meta{display:flex;gap:8px;align-items:center;font-size:13px;white-space:nowrap}
+#quiz .quiz-progress,#quiz .quiz-best-pill{background:#ffe589;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px}
+#quiz .quiz-best-pill{background:#def7f7}
+#quiz .quiz-card{margin:14px 0 12px;padding:14px;border:2px dashed #b9d4d9;border-radius:16px;background:#f7fcfd}
+#quiz .quiz-badge{display:inline-block;font:900 11px/1 Arial;letter-spacing:1.6px;text-transform:uppercase;background:var(--ink);color:white;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+#quiz .quiz-prompt{margin:0 0 10px;font-size:15px}
+#quiz .quiz-clue{font:900 clamp(26px,6vw,34px)/1.2 "Yu Gothic",sans-serif;color:#143854;margin:4px 0 2px}
+#quiz .quiz-subclue{font-size:13px;color:#476d82;margin:0}
+#quiz .quiz-outline{display:block;margin:4px auto 0;width:min(100%,250px);height:168px;background:#e6f7fa;border:1.5px solid #96c7d2;border-radius:14px}
+#quiz .quiz-outline path{fill:#5aa9e6;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#quiz .quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#quiz .quiz-choices button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 8px;min-height:58px}
+#quiz .quiz-choices button span{font:900 17px/1.2 "Yu Gothic",sans-serif}
+#quiz .quiz-choices button small{font-size:11px;letter-spacing:.8px;color:#4a6d82;text-transform:none}
+#quiz .quiz-choices button[data-state="correct"]{background:#c6f2c6;border-color:#26733b;color:#144624}
+#quiz .quiz-choices button[data-state="wrong"]{background:#ffd1cb;border-color:#b83126;color:#7a1c15}
+#quiz .quiz-choices button:disabled:not([data-state]){opacity:.58}
+#quiz .quiz-feedback{min-height:46px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;border-radius:12px;font-size:14px;background:#fff7d6;border:1.5px solid #e0be62;margin-top:8px}
+#quiz .quiz-feedback[data-result="correct"]{background:#dff7df;border-color:#3d9150}
+#quiz .quiz-feedback[data-result="wrong"]{background:#ffe3df;border-color:#d1493e}
+#quiz .quiz-feedback small{font-size:12px;letter-spacing:0;text-transform:none;color:#38596e}
+#quiz .quiz-actions{margin-top:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#quiz .quiz-primary{background:#ffdb70}
+#quiz .quiz-primary:hover:not(:disabled){background:#ffe999}
+#quiz .quiz-end{padding:14px 8px 6px}
+#quiz .quiz-rank{display:inline-block;background:#ffe589;border:var(--edge);border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:8px}
+#quiz .quiz-score{font:1000 clamp(34px,8vw,46px)/1.1 Arial;color:var(--red);margin:6px 0}
+#quiz .quiz-best{font-size:15px;margin:4px 0 8px}
+#quiz .quiz-newbest{display:inline-block;background:var(--red);color:white;border-radius:999px;padding:3px 11px;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+#quiz .quiz-foot{margin-top:14px;padding-top:10px;border-top:2px dashed #d0dcd9;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+  #quiz .quiz-newbest{animation:imprint .6s ease-out}
+}
+@media(max-width:510px){
+  header{gap:6px;padding:8px 2.5%}
+  #quizBtn{padding:6px 8px;font-size:13px}
+  #quiz{padding:16px 14px}
+  #quiz .quiz-choices{grid-template-columns:1fr;gap:8px}
+  #quiz .quiz-choices button{min-height:46px;flex-direction:row;justify-content:space-between;padding:8px 12px}
+  #quiz .quiz-outline{height:144px}
+}
+</style>
 <header>
 <svg viewBox="0 0 72 64" width="66" aria-hidden="true">
 <circle cx="36" cy="32" r="29" fill="#ffce5e" stroke="#183d59" stroke-width="2.5"/>
@@ -126,6 +182,7 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 <path d="M11 51H60M22 56H50" stroke="#183d59" stroke-linecap="round" stroke-width="3"/>
 </svg>
 <div><h1 lang="ja">日本めぐり <b>47</b></h1><small>Japan Prefecture Tour</small></div>
+<button id="quizBtn" aria-haspopup="dialog"><small>Quiz</small><span lang="ja">旅の達人</span></button>
 <button id="rally" aria-haspopup="dialog"><small>Stamp rally</small><span aria-live="polite"></span></button>
 </header>
 <dialog id="album" aria-labelledby="albumTitle">
@@ -137,6 +194,17 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
   </section>
   <div id="marks" lang="ja"></div>
   <form method="dialog"><button>Back to map</button> <button type="button" id="erase">Reset stamps</button></form>
+</dialog>
+<dialog id="quiz" aria-labelledby="quizTitle">
+  <div class="quiz-head">
+    <h2 id="quizTitle" lang="ja">旅の達人 <small>Quiz</small></h2>
+    <div class="quiz-meta">
+      <span class="quiz-progress"></span>
+      <span class="quiz-best-pill"></span>
+    </div>
+  </div>
+  <div id="quizBody"></div>
+  <form method="dialog" class="quiz-foot"><button>Back to map</button></form>
 </dialog>
 <main>
 <span class="sea" style="left:32%;top:38%">Sea of Japan</span>
@@ -584,5 +652,309 @@ document.addEventListener('keydown',e=>{
   else if (e.key==='0') { e.preventDefault(); resetView(); }
   else if (e.key==='Escape' && !profile.hidden) { e.preventDefault(); resetView(); }
 });
+</script>
+<script id="quiz-js">
+(() => {
+  const ROUND_SIZE = 10;
+  const BEST_KEY = 'japan47.quizBest';
+  const MAIN_RING_ONLY = new Set(['okinawa', 'tokyo', 'nagasaki']);
+  const TYPES = ['outline', 'capital', 'specialty'];
+  const RIGHT_LINES = [
+    'こはる「さすが！旅の達人だね！」',
+    'こはる「バッチリ正解！すごいすごい！」',
+    'こはる「おおっ、よく知ってるね！」',
+    'こはる「完璧！次のスポットへ出発！」'
+  ];
+  const WRONG_LINES = [
+    'こはる「惜しい！次はきっと当たるよ！」',
+    'こはる「なるほど〜、メモしておこうね！」',
+    'こはる「ドンマイ！地図でも探してみよう！」'
+  ];
+
+  const quizBtn = document.querySelector('#quizBtn');
+  const quizDialog = document.querySelector('#quiz');
+  const quizBody = document.querySelector('#quizBody');
+  const progressEl = quizDialog.querySelector('.quiz-progress');
+  const bestPillEl = quizDialog.querySelector('.quiz-best-pill');
+
+  // Identify unambiguous specialties (belonging to exactly 1 prefecture)
+  const foodCounts = new Map();
+  for (const pref of prefectures) {
+    for (const food of pref.foods) foodCounts.set(food, (foodCounts.get(food) || 0) + 1);
+  }
+  const uniqueFoods = new Map(
+    prefectures.map(p => [p.id, p.foods.filter(f => foodCounts.get(f) === 1)])
+  );
+
+  let bestScore = 0;
+  try {
+    const saved = Number.parseInt(localStorage.getItem(BEST_KEY), 10);
+    if (Number.isInteger(saved) && saved >= 0 && saved <= ROUND_SIZE) bestScore = saved;
+  } catch { /* Continue in memory when storage is unavailable. */ }
+
+  function saveBest(value) {
+    bestScore = value;
+    try { localStorage.setItem(BEST_KEY, String(bestScore)); }
+    catch { /* Continue in memory when storage is unavailable. */ }
+  }
+
+  function shuffle(items) {
+    const arr = [...items];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function outlineRings(prefId) {
+    const raw = prefId === 'okinawa' ? geo.views.okinawa.prefs.okinawa : geo.views.main.prefs[prefId];
+    return MAIN_RING_ONLY.has(prefId) ? [raw[0]] : raw;
+  }
+
+  function ringsBox(rings) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const ring of rings) {
+      for (let i = 0; i < ring.length; i += 2) {
+        const x = ring[i], y = ring[i + 1];
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+    return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+  }
+
+  function buildRound() {
+    const extraType = TYPES[Math.floor(Math.random() * TYPES.length)];
+    const typePlan = shuffle([
+      'outline', 'outline', 'outline',
+      'capital', 'capital', 'capital',
+      'specialty', 'specialty', 'specialty',
+      extraType
+    ]);
+    const picked = shuffle(prefectures).slice(0, ROUND_SIZE);
+    return picked.map((pref, idx) => {
+      const type = typePlan[idx];
+      const distractors = shuffle(prefectures.filter(p => p.id !== pref.id)).slice(0, 3);
+      const options = shuffle([pref, ...distractors]);
+      if (type === 'capital') {
+        const cap = pref.cities.find(c => c.capital);
+        return { type, pref, options, clue: cap.kanji, subclue: cap.romaji };
+      }
+      if (type === 'specialty') {
+        const pool = uniqueFoods.get(pref.id);
+        const food = pool[Math.floor(Math.random() * pool.length)];
+        return { type, pref, options, clue: food, subclue: '' };
+      }
+      return { type, pref, options };
+    });
+  }
+
+  let round = [];
+  let index = 0;
+  let score = 0;
+  let answered = false;
+
+  function updateHeader() {
+    bestPillEl.textContent = `Best: ${bestScore} / ${ROUND_SIZE}`;
+    progressEl.textContent = index < round.length ? `${index + 1} / ${ROUND_SIZE}` : 'Done';
+  }
+
+  function renderQuestion() {
+    answered = false;
+    updateHeader();
+    const q = round[index];
+    quizBody.replaceChildren();
+
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+
+    const badge = document.createElement('span');
+    badge.className = 'quiz-badge';
+    const prompt = document.createElement('p');
+    prompt.className = 'quiz-prompt';
+
+    if (q.type === 'outline') {
+      badge.textContent = 'Outline';
+      prompt.textContent = 'Which prefecture has this shape?';
+      card.append(badge, prompt);
+
+      const rings = outlineRings(q.pref.id);
+      const box = ringsBox(rings);
+      const pad = Math.max(box.width, box.height, 8) * 0.14;
+      const vb = `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`;
+      const svg = svgNode(card, 'svg', {
+        class: 'quiz-outline',
+        role: 'img',
+        'aria-label': 'Prefecture silhouette',
+        viewBox: vb,
+        preserveAspectRatio: 'xMidYMid meet'
+      });
+      svgNode(svg, 'path', { d: outline(rings) });
+    } else if (q.type === 'capital') {
+      badge.textContent = 'Capital';
+      prompt.textContent = 'Which prefecture has this capital?';
+      const clue = document.createElement('div');
+      clue.className = 'quiz-clue';
+      clue.lang = 'ja';
+      clue.textContent = q.clue;
+      const sub = document.createElement('p');
+      sub.className = 'quiz-subclue';
+      sub.textContent = q.subclue;
+      card.append(badge, prompt, clue, sub);
+    } else {
+      badge.textContent = 'Specialty';
+      prompt.textContent = 'Which prefecture is famous for this specialty?';
+      const clue = document.createElement('div');
+      clue.className = 'quiz-clue';
+      clue.lang = 'ja';
+      clue.textContent = q.clue;
+      card.append(badge, prompt, clue);
+    }
+
+    const choicesWrap = document.createElement('div');
+    choicesWrap.className = 'quiz-choices';
+    const buttons = q.options.map(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.choice = opt.id;
+      const ja = document.createElement('span');
+      ja.lang = 'ja';
+      ja.textContent = opt.kanji;
+      const en = document.createElement('small');
+      en.textContent = opt.romaji;
+      btn.append(ja, en);
+      btn.addEventListener('click', () => handleAnswer(opt, btn, buttons, feedback, actions));
+      choicesWrap.append(btn);
+      return btn;
+    });
+
+    const feedback = document.createElement('div');
+    feedback.className = 'quiz-feedback';
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-live', 'polite');
+    feedback.hidden = true;
+
+    const actions = document.createElement('div');
+    actions.className = 'quiz-actions';
+
+    quizBody.append(card, choicesWrap, feedback, actions);
+    buttons[0].focus();
+  }
+
+  function handleAnswer(chosen, chosenBtn, buttons, feedback, actions) {
+    if (answered) return;
+    answered = true;
+    const q = round[index];
+    const correct = chosen.id === q.pref.id;
+    if (correct) score++;
+
+    for (const btn of buttons) {
+      btn.disabled = true;
+      if (btn.dataset.choice === q.pref.id) btn.dataset.state = 'correct';
+    }
+    if (!correct) chosenBtn.dataset.state = 'wrong';
+
+    feedback.hidden = false;
+    feedback.dataset.result = correct ? 'correct' : 'wrong';
+    const mainLine = document.createElement('div');
+    mainLine.textContent = correct
+      ? `✓ Correct! ${q.pref.kanji} (${q.pref.romaji})`
+      : `✕ Not quite — it's ${q.pref.kanji} (${q.pref.romaji})`;
+    const reactLine = document.createElement('small');
+    reactLine.lang = 'ja';
+    const pool = correct ? RIGHT_LINES : WRONG_LINES;
+    reactLine.textContent = pool[index % pool.length];
+    feedback.replaceChildren(mainLine, reactLine);
+
+    document.dispatchEvent(new CustomEvent('quizanswer', {
+      detail: { correct, prefId: q.pref.id, type: q.type, score, index, total: ROUND_SIZE }
+    }));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'quiz-primary';
+    nextBtn.textContent = index < ROUND_SIZE - 1 ? 'Next question →' : 'See results';
+    nextBtn.addEventListener('click', () => {
+      index++;
+      if (index < ROUND_SIZE) renderQuestion();
+      else renderEnd();
+    });
+    actions.replaceChildren(nextBtn);
+    nextBtn.focus();
+  }
+
+  function renderEnd() {
+    const isNewBest = score > bestScore;
+    if (isNewBest) saveBest(score);
+    updateHeader();
+
+    const [rankJa, rankEn, comment] = score === ROUND_SIZE
+      ? ['日本マスター', 'Japan Master', 'こはる「全問正解！！完璧な旅の達人だよ！」']
+      : score >= 7
+      ? ['旅の達人', 'Travel Pro', 'こはる「すごい！日本全国ばっちりだね！」']
+      : score >= 4
+      ? ['見習いトラベラー', 'Rising Traveller', 'こはる「いい調子！もう少しで達人だよ！」']
+      : ['これから出発！', 'Just Starting Out', 'こはる「地図をめぐってまた挑戦しよう！」'];
+
+    quizBody.replaceChildren();
+    const end = document.createElement('div');
+    end.className = 'quiz-end';
+
+    const rank = document.createElement('div');
+    rank.className = 'quiz-rank';
+    rank.innerHTML = `<span lang="ja">${rankJa}</span> · ${rankEn}`;
+
+    const scoreEl = document.createElement('div');
+    scoreEl.className = 'quiz-score';
+    scoreEl.textContent = `${score} / ${ROUND_SIZE}`;
+
+    const bestEl = document.createElement('p');
+    bestEl.className = 'quiz-best';
+    bestEl.textContent = `Best score: ${bestScore} / ${ROUND_SIZE}`;
+    if (isNewBest) {
+      const tag = document.createElement('span');
+      tag.className = 'quiz-newbest';
+      tag.textContent = 'New best!';
+      bestEl.append(tag);
+    }
+
+    const msg = document.createElement('p');
+    msg.lang = 'ja';
+    msg.textContent = comment;
+
+    const actions = document.createElement('div');
+    actions.className = 'quiz-actions';
+    const again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'quiz-primary';
+    again.textContent = 'Play again';
+    again.addEventListener('click', startRound);
+    actions.append(again);
+
+    end.append(rank, scoreEl, bestEl, msg, actions);
+    quizBody.append(end);
+    again.focus();
+
+    document.dispatchEvent(new CustomEvent('quizfinish', {
+      detail: { score, total: ROUND_SIZE, best: bestScore, isNewBest }
+    }));
+  }
+
+  function startRound() {
+    round = buildRound();
+    index = 0;
+    score = 0;
+    renderQuestion();
+  }
+
+  quizBtn.addEventListener('click', () => {
+    if (album.open) album.close();
+    startRound();
+    quizDialog.showModal();
+  });
+})();
 </script>
 </html>
