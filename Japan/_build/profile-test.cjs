@@ -17,6 +17,7 @@ const {prefectures} = require("./content.json");
         const misses = [];
         for (const path of document.querySelectorAll("path[data-id]")) {
           path.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+          document.querySelector("dialog[open]")?.close();
           for (const marker of document.querySelectorAll("[data-city]")) {
             const {x,y,width,height} = marker.getBoundingClientRect();
             if (document.elementFromPoint(x+width/2,y+height/2)!==marker) misses.push(marker.dataset.city);
