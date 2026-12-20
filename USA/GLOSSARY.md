@@ -7,7 +7,7 @@ Domain vocabulary for the USA tourism-map game. Terms are in English, the langua
 - **State** — One of the 50 US states or Washington, D.C. (51 in total). The single clickable and hoverable unit on the map. Each State belongs to exactly one Region.
 - **Region** — One of the 4 US Census regions (Northeast, Midwest, South, West). Used only for colour grouping and legend; never hovered or clicked itself.
 - **State capital** — The city where a state's government sits. Always one of the marked cities on a selected State, flagged as the capital.
-- **Popular city** — A notable sightseeing city in a State, other than (or including) the capital, marked at its real location. A State has 2–4 Popular cities in total, capital included.
+- **Popular city** — A notable sightseeing city in a State, other than (or including) the capital, marked at its real location. A State has 2–4 Popular cities in total, capital included. Washington, D.C. is one city, so its second marker identifies Georgetown explicitly as a neighborhood.
 - **Mainland** — The contiguous main map canvas (the lower 48 states plus D.C.).
 - **Inset** — A separate framed mini-map used for outlying states that would otherwise be too small or too far away to see on the Mainland (Alaska and Hawaii).
 

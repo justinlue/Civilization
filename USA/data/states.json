@@ -1,0 +1,3418 @@
+{
+  "AK": {
+    "attractions": [
+      "Denali National Park",
+      "Mendenhall Glacier",
+      "Anchorage Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Mendenhall Glacier"
+        ],
+        "capital": true,
+        "lat": 58.3021,
+        "lon": -134.4105,
+        "name": "Juneau",
+        "specialties": [
+          "King crab"
+        ],
+        "transport": "Fly or sail into town."
+      },
+      {
+        "attractions": [
+          "Anchorage Museum"
+        ],
+        "capital": false,
+        "lat": 61.218,
+        "lon": -149.9,
+        "name": "Anchorage",
+        "specialties": [
+          "Reindeer sausage"
+        ],
+        "transport": "Bike the Tony Knowles Coastal Trail."
+      },
+      {
+        "attractions": [
+          "Museum of the North"
+        ],
+        "capital": false,
+        "lat": 64.838,
+        "lon": -147.716,
+        "name": "Fairbanks",
+        "specialties": [
+          "Birch syrup"
+        ],
+        "transport": "Arrive by Alaska Railroad."
+      }
+    ],
+    "id": "AK",
+    "landscapes": [
+      {
+        "description": "Glaciers descend into narrow fjords.",
+        "name": "Inside Passage"
+      },
+      {
+        "description": "Snow peaks rise above tundra.",
+        "name": "Alaska Range"
+      }
+    ],
+    "name": "Alaska",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Returning fish feed bears and coastal communities.",
+        "name": "Salmon"
+      },
+      {
+        "description": "North Slope crude travels by pipeline to Valdez.",
+        "name": "Oil"
+      }
+    ],
+    "specialties": [
+      "King crab",
+      "Reindeer sausage",
+      "Birch syrup"
+    ],
+    "tagline": "Sail past glaciers and ride into the interior",
+    "transport": "Fly to Juneau or ride the railroad between Anchorage and Fairbanks."
+  },
+  "AL": {
+    "attractions": [
+      "U.S. Space & Rocket Center",
+      "Rosa Parks Museum",
+      "Birmingham Civil Rights Institute"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Rosa Parks Museum"
+        ],
+        "capital": true,
+        "lat": 32.377,
+        "lon": -86.3,
+        "name": "Montgomery",
+        "specialties": [
+          "Pulled pork"
+        ],
+        "transport": "Walk Dexter Avenue."
+      },
+      {
+        "attractions": [
+          "Birmingham Civil Rights Institute"
+        ],
+        "capital": false,
+        "lat": 33.519,
+        "lon": -86.81,
+        "name": "Birmingham",
+        "specialties": [
+          "White sauce chicken"
+        ],
+        "transport": "Ride the Birmingham Xpress."
+      }
+    ],
+    "id": "AL",
+    "landscapes": [
+      {
+        "description": "Quartz sand gleams beside turquoise water.",
+        "name": "Gulf Shores"
+      },
+      {
+        "description": "A river cuts deep into Lookout Mountain.",
+        "name": "Little River Canyon"
+      }
+    ],
+    "name": "Alabama",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Red Mountain fed Birmingham furnaces.",
+        "name": "Iron ore"
+      },
+      {
+        "description": "Southern forests supply lumber.",
+        "name": "Pine"
+      }
+    ],
+    "specialties": [
+      "Pulled pork",
+      "White sauce chicken"
+    ],
+    "tagline": "Follow history south to white sands",
+    "transport": "Take I-65 from Mobile to Birmingham and branch onto I-565 for Huntsville."
+  },
+  "AR": {
+    "attractions": [
+      "Crater of Diamonds State Park",
+      "Central High School National Historic Site",
+      "Bathhouse Row"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Central High School National Historic Site"
+        ],
+        "capital": true,
+        "lat": 34.747,
+        "lon": -92.29,
+        "name": "Little Rock",
+        "specialties": [
+          "Cheese dip"
+        ],
+        "transport": "Bike the Arkansas River Trail."
+      },
+      {
+        "attractions": [
+          "Bathhouse Row"
+        ],
+        "capital": false,
+        "lat": 34.51,
+        "lon": -93.054,
+        "name": "Hot Springs",
+        "specialties": [
+          "Mineral spring water"
+        ],
+        "transport": "Walk the Grand Promenade."
+      }
+    ],
+    "id": "AR",
+    "landscapes": [
+      {
+        "description": "Bluffs flank the Buffalo River.",
+        "name": "Ozarks"
+      },
+      {
+        "description": "Parallel ridges run east to west.",
+        "name": "Ouachitas"
+      }
+    ],
+    "name": "Arkansas",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Clear crystals form in mountain veins.",
+        "name": "Quartz"
+      },
+      {
+        "description": "Local ore supplied aluminum production.",
+        "name": "Bauxite"
+      }
+    ],
+    "specialties": [
+      "Cheese dip",
+      "Mineral spring water"
+    ],
+    "tagline": "Soak in the springs and hunt for gems",
+    "transport": "Take I-30 southwest from Little Rock to US 70."
+  },
+  "AZ": {
+    "attractions": [
+      "Grand Canyon National Park",
+      "Heard Museum",
+      "Mission San Xavier del Bac"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Heard Museum"
+        ],
+        "capital": true,
+        "lat": 33.449,
+        "lon": -112.074,
+        "name": "Phoenix",
+        "specialties": [
+          "Prickly pear candy"
+        ],
+        "transport": "Ride light rail on Central Avenue."
+      },
+      {
+        "attractions": [
+          "Mission San Xavier del Bac"
+        ],
+        "capital": false,
+        "lat": 32.222,
+        "lon": -110.974,
+        "name": "Tucson",
+        "specialties": [
+          "Sonoran hot dogs"
+        ],
+        "transport": "Take the streetcar through downtown."
+      }
+    ],
+    "id": "AZ",
+    "landscapes": [
+      {
+        "description": "Giant saguaros stand over rocky slopes.",
+        "name": "Sonoran Desert"
+      },
+      {
+        "description": "Red sandstone buttes rise from open desert.",
+        "name": "Monument Valley"
+      }
+    ],
+    "name": "Arizona",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Arizona mines supply metal for wiring.",
+        "name": "Copper"
+      },
+      {
+        "description": "Copper minerals tint prized stones blue.",
+        "name": "Turquoise"
+      }
+    ],
+    "specialties": [
+      "Prickly pear candy",
+      "Sonoran hot dogs"
+    ],
+    "tagline": "Watch the canyon change color",
+    "transport": "Drive I-17 north from Phoenix to Flagstaff."
+  },
+  "CA": {
+    "attractions": [
+      "Yosemite National Park",
+      "California State Railroad Museum",
+      "Golden Gate Park"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "California State Railroad Museum"
+        ],
+        "capital": true,
+        "lat": 38.582,
+        "lon": -121.494,
+        "name": "Sacramento",
+        "specialties": [
+          "Farmers market peaches"
+        ],
+        "transport": "Ride Capitol Corridor trains."
+      },
+      {
+        "attractions": [
+          "Golden Gate Park"
+        ],
+        "capital": false,
+        "lat": 37.775,
+        "lon": -122.419,
+        "name": "San Francisco",
+        "specialties": [
+          "Sourdough bread"
+        ],
+        "transport": "Ride Muni across town."
+      },
+      {
+        "attractions": [
+          "Griffith Observatory"
+        ],
+        "capital": false,
+        "lat": 34.052,
+        "lon": -118.244,
+        "name": "Los Angeles",
+        "specialties": [
+          "French dip sandwiches"
+        ],
+        "transport": "Take Metro to Los Feliz and transfer to a bus."
+      },
+      {
+        "attractions": [
+          "Balboa Park"
+        ],
+        "capital": false,
+        "lat": 32.716,
+        "lon": -117.161,
+        "name": "San Diego",
+        "specialties": [
+          "Fish tacos"
+        ],
+        "transport": "Ride the trolley downtown."
+      }
+    ],
+    "id": "CA",
+    "landscapes": [
+      {
+        "description": "Granite walls frame spring waterfalls.",
+        "name": "Yosemite Valley"
+      },
+      {
+        "description": "Steep cliffs plunge into Pacific surf.",
+        "name": "Big Sur"
+      }
+    ],
+    "name": "California",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Sierra streams sparked the gold rush.",
+        "name": "Gold"
+      },
+      {
+        "description": "Coastal fog sustains towering forests.",
+        "name": "Redwoods"
+      }
+    ],
+    "specialties": [
+      "Farmers market peaches",
+      "Sourdough bread",
+      "French dip sandwiches"
+    ],
+    "tagline": "Chase Pacific sunsets and Sierra peaks",
+    "transport": "Use coastal rail in Southern California or drive I-5 through the Central Valley."
+  },
+  "CO": {
+    "attractions": [
+      "Mesa Verde National Park",
+      "Denver Art Museum",
+      "Garden of the Gods"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Denver Art Museum"
+        ],
+        "capital": true,
+        "lat": 39.739,
+        "lon": -104.99,
+        "name": "Denver",
+        "specialties": [
+          "Green chile"
+        ],
+        "transport": "Take the A Line from the airport."
+      },
+      {
+        "attractions": [
+          "Garden of the Gods"
+        ],
+        "capital": false,
+        "lat": 38.834,
+        "lon": -104.821,
+        "name": "Colorado Springs",
+        "specialties": [
+          "Bison burgers"
+        ],
+        "transport": "Drive west to the rock formations."
+      }
+    ],
+    "id": "CO",
+    "landscapes": [
+      {
+        "description": "Jagged peaks ring alpine lakes.",
+        "name": "San Juan Mountains"
+      },
+      {
+        "description": "Tall dunes gather below snowy peaks.",
+        "name": "Great Sand Dunes"
+      }
+    ],
+    "name": "Colorado",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Mountain mines supply steel alloys.",
+        "name": "Molybdenum"
+      },
+      {
+        "description": "Spring melt feeds major western rivers.",
+        "name": "Snowpack"
+      }
+    ],
+    "specialties": [
+      "Green chile",
+      "Bison burgers"
+    ],
+    "tagline": "Head for thin air and big views",
+    "transport": "Drive I-70 west from Denver into the Rockies."
+  },
+  "CT": {
+    "attractions": [
+      "Mystic Seaport Museum",
+      "Mark Twain House",
+      "Yale University Art Gallery"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Mark Twain House"
+        ],
+        "capital": true,
+        "lat": 41.764,
+        "lon": -72.682,
+        "name": "Hartford",
+        "specialties": [
+          "Steamed cheeseburgers"
+        ],
+        "transport": "Take the Hartford Line."
+      },
+      {
+        "attractions": [
+          "Yale University Art Gallery"
+        ],
+        "capital": false,
+        "lat": 41.308,
+        "lon": -72.928,
+        "name": "New Haven",
+        "specialties": [
+          "Clam apizza"
+        ],
+        "transport": "Walk from State Street station."
+      }
+    ],
+    "id": "CT",
+    "landscapes": [
+      {
+        "description": "Stone walls weave through wooded hills.",
+        "name": "Litchfield Hills"
+      },
+      {
+        "description": "Granite islets dot the Sound.",
+        "name": "Thimble Islands"
+      }
+    ],
+    "name": "Connecticut",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Shallow bays shelter oyster beds.",
+        "name": "Oysters"
+      },
+      {
+        "description": "Portland quarries supplied city row houses.",
+        "name": "Brownstone"
+      }
+    ],
+    "specialties": [
+      "Steamed cheeseburgers",
+      "Clam apizza"
+    ],
+    "tagline": "Follow the river to the Sound",
+    "transport": "Ride the Hartford Line inland or Amtrak along the coast."
+  },
+  "DC": {
+    "attractions": [
+      "Lincoln Memorial",
+      "Washington Monument",
+      "C&O Canal"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Washington Monument"
+        ],
+        "capital": true,
+        "lat": 38.89,
+        "lon": -77.035,
+        "name": "Washington, D.C.",
+        "specialties": [
+          "Half-smoke sausage"
+        ],
+        "transport": "Take Metro to Smithsonian."
+      },
+      {
+        "attractions": [
+          "C&O Canal"
+        ],
+        "capital": false,
+        "lat": 38.905,
+        "lon": -77.063,
+        "name": "Georgetown (neighborhood)",
+        "specialties": [
+          "Cupcakes"
+        ],
+        "transport": "Walk from Foggy Bottom or take a bus."
+      }
+    ],
+    "id": "DC",
+    "landscapes": [
+      {
+        "description": "Long lawns frame marble memorials.",
+        "name": "National Mall"
+      },
+      {
+        "description": "Wooded slopes enclose a rocky stream.",
+        "name": "Rock Creek Valley"
+      }
+    ],
+    "name": "Washington, D.C.",
+    "region": "South",
+    "resources": [
+      {
+        "description": "The river supplies city drinking water.",
+        "name": "Potomac River"
+      },
+      {
+        "description": "Tidal marshes shelter herons and turtles.",
+        "name": "Anacostia wetlands"
+      }
+    ],
+    "specialties": [
+      "Half-smoke sausage",
+      "Cupcakes"
+    ],
+    "tagline": "Walk from monuments to canal paths",
+    "transport": "Arrive at Union Station and use Metro and buses."
+  },
+  "DE": {
+    "attractions": [
+      "Cape Henlopen State Park",
+      "The Green",
+      "Delaware Art Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "The Green"
+        ],
+        "capital": true,
+        "lat": 39.158,
+        "lon": -75.524,
+        "name": "Dover",
+        "specialties": [
+          "Peach pie"
+        ],
+        "transport": "Walk the historic district."
+      },
+      {
+        "attractions": [
+          "Delaware Art Museum"
+        ],
+        "capital": false,
+        "lat": 39.745,
+        "lon": -75.546,
+        "name": "Wilmington",
+        "specialties": [
+          "Scrapple"
+        ],
+        "transport": "Arrive by Northeast Corridor rail."
+      }
+    ],
+    "id": "DE",
+    "landscapes": [
+      {
+        "description": "Rolling estates line a winding creek.",
+        "name": "Brandywine Valley"
+      },
+      {
+        "description": "Tidal flats draw migrating shorebirds.",
+        "name": "Delaware Bay"
+      }
+    ],
+    "name": "Delaware",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Their eggs nourish hungry red knots.",
+        "name": "Horseshoe crabs"
+      },
+      {
+        "description": "Marsh grass shelters juvenile fish.",
+        "name": "Salt marshes"
+      }
+    ],
+    "specialties": [
+      "Peach pie",
+      "Scrapple"
+    ],
+    "tagline": "Explore the First State by sea breeze",
+    "transport": "Drive Route 1 south from Dover to the beaches."
+  },
+  "FL": {
+    "attractions": [
+      "Everglades National Park",
+      "Florida Historic Capitol Museum",
+      "Little Havana"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Florida Historic Capitol Museum"
+        ],
+        "capital": true,
+        "lat": 30.438,
+        "lon": -84.281,
+        "name": "Tallahassee",
+        "specialties": [
+          "Fried mullet"
+        ],
+        "transport": "Reach downtown via US 27."
+      },
+      {
+        "attractions": [
+          "Little Havana"
+        ],
+        "capital": false,
+        "lat": 25.774,
+        "lon": -80.194,
+        "name": "Miami",
+        "specialties": [
+          "Cuban coffee"
+        ],
+        "transport": "Ride Metromover downtown."
+      },
+      {
+        "attractions": [
+          "Lake Eola Park"
+        ],
+        "capital": false,
+        "lat": 28.538,
+        "lon": -81.379,
+        "name": "Orlando",
+        "specialties": [
+          "Citrus ice cream"
+        ],
+        "transport": "Take SunRail to Church Street."
+      }
+    ],
+    "id": "FL",
+    "landscapes": [
+      {
+        "description": "Shallow water flows through sawgrass.",
+        "name": "Everglades"
+      },
+      {
+        "description": "Low islands arc into blue water.",
+        "name": "Florida Keys"
+      }
+    ],
+    "name": "Florida",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Central deposits supply fertilizer.",
+        "name": "Phosphate"
+      },
+      {
+        "description": "Limestone aquifers feed clear swimming holes.",
+        "name": "Springs"
+      }
+    ],
+    "specialties": [
+      "Fried mullet",
+      "Cuban coffee",
+      "Citrus ice cream"
+    ],
+    "tagline": "Trade palm shade for coral gardens",
+    "transport": "Take rail between Miami and Orlando or drive US 1 through the Keys."
+  },
+  "GA": {
+    "attractions": [
+      "Okefenokee National Wildlife Refuge",
+      "Georgia Aquarium",
+      "Forsyth Park"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Georgia Aquarium"
+        ],
+        "capital": true,
+        "lat": 33.749,
+        "lon": -84.388,
+        "name": "Atlanta",
+        "specialties": [
+          "Peach cobbler"
+        ],
+        "transport": "Take MARTA from the airport."
+      },
+      {
+        "attractions": [
+          "Forsyth Park"
+        ],
+        "capital": false,
+        "lat": 32.081,
+        "lon": -81.091,
+        "name": "Savannah",
+        "specialties": [
+          "Pecan pralines"
+        ],
+        "transport": "Walk the historic squares."
+      }
+    ],
+    "id": "GA",
+    "landscapes": [
+      {
+        "description": "Misty ridges frame the Appalachian Trail.",
+        "name": "Blue Ridge"
+      },
+      {
+        "description": "Salt creeks wind past live oaks.",
+        "name": "Golden Isles"
+      }
+    ],
+    "name": "Georgia",
+    "region": "South",
+    "resources": [
+      {
+        "description": "White clay goes into paper coatings.",
+        "name": "Kaolin"
+      },
+      {
+        "description": "Sandy soils suit this underground crop.",
+        "name": "Peanuts"
+      }
+    ],
+    "specialties": [
+      "Peach cobbler",
+      "Pecan pralines"
+    ],
+    "tagline": "From mountain trails to mossy squares",
+    "transport": "Take I-75 and I-16 from Atlanta to Savannah."
+  },
+  "HI": {
+    "attractions": [
+      "Hawaiʻi Volcanoes National Park",
+      "ʻIolani Palace",
+      "Rainbow Falls"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "ʻIolani Palace"
+        ],
+        "capital": true,
+        "lat": 21.307,
+        "lon": -157.858,
+        "name": "Honolulu",
+        "specialties": [
+          "Malasadas"
+        ],
+        "transport": "Ride TheBus to the palace."
+      },
+      {
+        "attractions": [
+          "Rainbow Falls"
+        ],
+        "capital": false,
+        "lat": 19.722,
+        "lon": -155.086,
+        "name": "Hilo",
+        "specialties": [
+          "Loco moco"
+        ],
+        "transport": "Follow Waiānuenue Avenue uphill."
+      }
+    ],
+    "id": "HI",
+    "landscapes": [
+      {
+        "description": "Fluted cliffs tower over hidden beaches.",
+        "name": "Nā Pali Coast"
+      },
+      {
+        "description": "Dark lava fields record past eruptions.",
+        "name": "Kīlauea"
+      }
+    ],
+    "name": "Hawaii",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Kona slopes support coffee trees.",
+        "name": "Volcanic soil"
+      },
+      {
+        "description": "Living reefs shelter colorful fish.",
+        "name": "Coral reefs"
+      }
+    ],
+    "specialties": [
+      "Malasadas",
+      "Loco moco"
+    ],
+    "tagline": "Meet the islands of fire and surf",
+    "transport": "Fly between Oʻahu and Hawaiʻi Island and drive from Hilo to the volcanoes."
+  },
+  "IA": {
+    "attractions": [
+      "Field of Dreams Movie Site",
+      "Pappajohn Sculpture Park",
+      "National Mississippi River Museum & Aquarium"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Pappajohn Sculpture Park"
+        ],
+        "capital": true,
+        "lat": 41.586,
+        "lon": -93.625,
+        "name": "Des Moines",
+        "specialties": [
+          "Pork tenderloin sandwiches"
+        ],
+        "transport": "Bike along the river."
+      },
+      {
+        "attractions": [
+          "National Mississippi River Museum & Aquarium"
+        ],
+        "capital": false,
+        "lat": 42.5,
+        "lon": -90.665,
+        "name": "Dubuque",
+        "specialties": [
+          "Iowa chops"
+        ],
+        "transport": "Walk the riverfront."
+      }
+    ],
+    "id": "IA",
+    "landscapes": [
+      {
+        "description": "Wind piled fine dust into steep ridges.",
+        "name": "Loess Hills"
+      },
+      {
+        "description": "Limestone bluffs frame winding valleys.",
+        "name": "Driftless Area"
+      }
+    ],
+    "name": "Iowa",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Prairie roots built deep fertile soil.",
+        "name": "Topsoil"
+      },
+      {
+        "description": "Fort Dodge deposits supply wallboard plants.",
+        "name": "Gypsum"
+      }
+    ],
+    "specialties": [
+      "Pork tenderloin sandwiches",
+      "Iowa chops"
+    ],
+    "tagline": "Find art between two great rivers",
+    "transport": "Use I-80 east to west or US 20 to Dubuque."
+  },
+  "ID": {
+    "attractions": [
+      "Craters of the Moon National Monument",
+      "Basque Block",
+      "Museum of Idaho"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Basque Block"
+        ],
+        "capital": true,
+        "lat": 43.616,
+        "lon": -116.202,
+        "name": "Boise",
+        "specialties": [
+          "Croquetas"
+        ],
+        "transport": "Cycle the Boise River Greenbelt."
+      },
+      {
+        "attractions": [
+          "Museum of Idaho"
+        ],
+        "capital": false,
+        "lat": 43.492,
+        "lon": -112.04,
+        "name": "Idaho Falls",
+        "specialties": [
+          "Loaded baked potatoes"
+        ],
+        "transport": "Walk the Snake River Greenbelt."
+      }
+    ],
+    "id": "ID",
+    "landscapes": [
+      {
+        "description": "Sharp peaks reflect in alpine lakes.",
+        "name": "Sawtooth Range"
+      },
+      {
+        "description": "Dark basalt surrounds irrigated fields.",
+        "name": "Snake River Plain"
+      }
+    ],
+    "name": "Idaho",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Light volcanic soils favor tubers.",
+        "name": "Potatoes"
+      },
+      {
+        "description": "Silver Valley mines reach deep underground.",
+        "name": "Silver"
+      }
+    ],
+    "specialties": [
+      "Croquetas",
+      "Loaded baked potatoes"
+    ],
+    "tagline": "Ride the river into mountain country",
+    "transport": "Drive I-84 east from Boise and connect to I-86."
+  },
+  "IL": {
+    "attractions": [
+      "Starved Rock State Park",
+      "Lincoln Home",
+      "Art Institute of Chicago"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Lincoln Home"
+        ],
+        "capital": true,
+        "lat": 39.8,
+        "lon": -89.644,
+        "name": "Springfield",
+        "specialties": [
+          "Horseshoe sandwich"
+        ],
+        "transport": "Arrive by Amtrak."
+      },
+      {
+        "attractions": [
+          "Art Institute of Chicago"
+        ],
+        "capital": false,
+        "lat": 41.88,
+        "lon": -87.63,
+        "name": "Chicago",
+        "specialties": [
+          "Deep-dish pizza"
+        ],
+        "transport": "Take the L around the Loop."
+      }
+    ],
+    "id": "IL",
+    "landscapes": [
+      {
+        "description": "Sandstone ledges stand above oak forests.",
+        "name": "Shawnee Hills"
+      },
+      {
+        "description": "City beaches face an open horizon.",
+        "name": "Lake Michigan"
+      }
+    ],
+    "name": "Illinois",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Deep prairie soils support cornfields.",
+        "name": "Black soil"
+      },
+      {
+        "description": "Southern mines yielded colorful mineral crystals.",
+        "name": "Fluorite"
+      }
+    ],
+    "specialties": [
+      "Horseshoe sandwich",
+      "Deep-dish pizza"
+    ],
+    "tagline": "Follow the skyline into prairie country",
+    "transport": "Take Amtrak between Chicago and Springfield."
+  },
+  "IN": {
+    "attractions": [
+      "Indianapolis Motor Speedway",
+      "Monument Circle",
+      "Indiana University campus"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Monument Circle"
+        ],
+        "capital": true,
+        "lat": 39.768,
+        "lon": -86.158,
+        "name": "Indianapolis",
+        "specialties": [
+          "Breaded pork tenderloin"
+        ],
+        "transport": "Bike the Cultural Trail."
+      },
+      {
+        "attractions": [
+          "Indiana University campus"
+        ],
+        "capital": false,
+        "lat": 39.165,
+        "lon": -86.526,
+        "name": "Bloomington",
+        "specialties": [
+          "Pizza with breadsticks"
+        ],
+        "transport": "Take a city bus to campus."
+      }
+    ],
+    "id": "IN",
+    "landscapes": [
+      {
+        "description": "Beach grass anchors high sand ridges.",
+        "name": "Indiana Dunes"
+      },
+      {
+        "description": "Forested hills glow gold each October.",
+        "name": "Brown County"
+      }
+    ],
+    "name": "Indiana",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Bedford stone faces landmark buildings.",
+        "name": "Limestone"
+      },
+      {
+        "description": "Glacial deposits nourish soybean fields.",
+        "name": "Farmland"
+      }
+    ],
+    "specialties": [
+      "Breaded pork tenderloin",
+      "Pizza with breadsticks"
+    ],
+    "tagline": "Race from the dunes to the speedway",
+    "transport": "Follow I-65 from the lakeshore toward Indianapolis."
+  },
+  "KS": {
+    "attractions": [
+      "Tallgrass Prairie National Preserve",
+      "Brown v. Board of Education National Historical Park",
+      "Keeper of the Plains"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Brown v. Board of Education National Historical Park"
+        ],
+        "capital": true,
+        "lat": 39.048,
+        "lon": -95.678,
+        "name": "Topeka",
+        "specialties": [
+          "Smoked brisket"
+        ],
+        "transport": "Drive in on I-70."
+      },
+      {
+        "attractions": [
+          "Keeper of the Plains"
+        ],
+        "capital": false,
+        "lat": 37.687,
+        "lon": -97.33,
+        "name": "Wichita",
+        "specialties": [
+          "Bierocks"
+        ],
+        "transport": "Walk the Arkansas River paths."
+      }
+    ],
+    "id": "KS",
+    "landscapes": [
+      {
+        "description": "Tall grasses ripple over rocky slopes.",
+        "name": "Flint Hills"
+      },
+      {
+        "description": "White chalk towers punctuate the plains.",
+        "name": "Monument Rocks"
+      }
+    ],
+    "name": "Kansas",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Open plains favor winter wheat.",
+        "name": "Wheat land"
+      },
+      {
+        "description": "Hutchinson mines tap an ancient seabed.",
+        "name": "Rock salt"
+      }
+    ],
+    "specialties": [
+      "Smoked brisket",
+      "Bierocks"
+    ],
+    "tagline": "Watch the prairie roll like waves",
+    "transport": "Drive I-70 and detour onto the Flint Hills Scenic Byway."
+  },
+  "KY": {
+    "attractions": [
+      "Mammoth Cave National Park",
+      "Old State Capitol",
+      "Churchill Downs"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Old State Capitol"
+        ],
+        "capital": true,
+        "lat": 38.2,
+        "lon": -84.873,
+        "name": "Frankfort",
+        "specialties": [
+          "Bourbon balls"
+        ],
+        "transport": "Follow US 60 into town."
+      },
+      {
+        "attractions": [
+          "Churchill Downs"
+        ],
+        "capital": false,
+        "lat": 38.253,
+        "lon": -85.758,
+        "name": "Louisville",
+        "specialties": [
+          "Hot Brown sandwich"
+        ],
+        "transport": "Cycle the riverfront."
+      }
+    ],
+    "id": "KY",
+    "landscapes": [
+      {
+        "description": "Horse pastures stretch across rolling hills.",
+        "name": "Bluegrass"
+      },
+      {
+        "description": "Sandstone arches span wooded ravines.",
+        "name": "Red River Gorge"
+      }
+    ],
+    "name": "Kentucky",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Groundwater dissolves vast cave passages.",
+        "name": "Limestone"
+      },
+      {
+        "description": "Appalachian seams shaped eastern towns.",
+        "name": "Coal"
+      }
+    ],
+    "specialties": [
+      "Bourbon balls",
+      "Hot Brown sandwich"
+    ],
+    "tagline": "Trot past bluegrass and limestone fences",
+    "transport": "Drive I-64 between Louisville and Frankfort."
+  },
+  "LA": {
+    "attractions": [
+      "Cane River Creole National Historical Park",
+      "Old State Capitol",
+      "Jackson Square"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Old State Capitol"
+        ],
+        "capital": true,
+        "lat": 30.451,
+        "lon": -91.187,
+        "name": "Baton Rouge",
+        "specialties": [
+          "Crawfish étouffée"
+        ],
+        "transport": "Walk the Mississippi levee."
+      },
+      {
+        "attractions": [
+          "Jackson Square"
+        ],
+        "capital": false,
+        "lat": 29.951,
+        "lon": -90.072,
+        "name": "New Orleans",
+        "specialties": [
+          "Beignets"
+        ],
+        "transport": "Ride the St. Charles streetcar."
+      }
+    ],
+    "id": "LA",
+    "landscapes": [
+      {
+        "description": "Cypress knees rise from still water.",
+        "name": "Atchafalaya Basin"
+      },
+      {
+        "description": "River sediment builds twisting fingers of land.",
+        "name": "Mississippi Delta"
+      }
+    ],
+    "name": "Louisiana",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Estuaries shelter young Gulf shrimp.",
+        "name": "Shrimp"
+      },
+      {
+        "description": "Avery Island sits atop a salt dome.",
+        "name": "Salt"
+      }
+    ],
+    "specialties": [
+      "Crawfish étouffée",
+      "Beignets"
+    ],
+    "tagline": "Catch a brass band by the bayou",
+    "transport": "Take I-10 along the southern cities."
+  },
+  "MA": {
+    "attractions": [
+      "Cape Cod National Seashore",
+      "Freedom Trail",
+      "Peabody Essex Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Freedom Trail"
+        ],
+        "capital": true,
+        "lat": 42.36,
+        "lon": -71.058,
+        "name": "Boston",
+        "specialties": [
+          "Boston cream pie"
+        ],
+        "transport": "Ride the T downtown."
+      },
+      {
+        "attractions": [
+          "Peabody Essex Museum"
+        ],
+        "capital": false,
+        "lat": 42.521,
+        "lon": -70.896,
+        "name": "Salem",
+        "specialties": [
+          "Salem Gibraltars"
+        ],
+        "transport": "Take commuter rail from Boston."
+      }
+    ],
+    "id": "MA",
+    "landscapes": [
+      {
+        "description": "Autumn reds ripple across rounded ridges.",
+        "name": "Berkshires"
+      },
+      {
+        "description": "Wind combs sand into long dunes.",
+        "name": "Cape Cod"
+      }
+    ],
+    "name": "Massachusetts",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Sandy bogs turn crimson at harvest.",
+        "name": "Cranberries"
+      },
+      {
+        "description": "New Bedford boats fish offshore banks.",
+        "name": "Scallops"
+      }
+    ],
+    "specialties": [
+      "Boston cream pie",
+      "Salem Gibraltars"
+    ],
+    "tagline": "Trace the coast from tea ships to dunes",
+    "transport": "Connect at Boston for commuter rail or Cape ferries."
+  },
+  "MD": {
+    "attractions": [
+      "Fort McHenry",
+      "Maryland State House",
+      "National Aquarium"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Maryland State House"
+        ],
+        "capital": true,
+        "lat": 38.978,
+        "lon": -76.492,
+        "name": "Annapolis",
+        "specialties": [
+          "Crab cakes"
+        ],
+        "transport": "Walk down Main Street to City Dock."
+      },
+      {
+        "attractions": [
+          "National Aquarium"
+        ],
+        "capital": false,
+        "lat": 39.29,
+        "lon": -76.612,
+        "name": "Baltimore",
+        "specialties": [
+          "Pit beef"
+        ],
+        "transport": "Take light rail downtown."
+      }
+    ],
+    "id": "MD",
+    "landscapes": [
+      {
+        "description": "Wild horses graze behind dunes.",
+        "name": "Assateague Island"
+      },
+      {
+        "description": "Broad tidal rivers meet brackish water.",
+        "name": "Chesapeake Bay"
+      }
+    ],
+    "name": "Maryland",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Submerged grasses shelter young crabs.",
+        "name": "Blue crabs"
+      },
+      {
+        "description": "Reefs filter water and house small fish.",
+        "name": "Oysters"
+      }
+    ],
+    "specialties": [
+      "Crab cakes",
+      "Pit beef"
+    ],
+    "tagline": "Crack a crab beside the Chesapeake",
+    "transport": "Ride MARC along the Baltimore–Washington corridor and drive to Annapolis."
+  },
+  "ME": {
+    "attractions": [
+      "Acadia National Park",
+      "Old Fort Western",
+      "Old Port"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Old Fort Western"
+        ],
+        "capital": true,
+        "lat": 44.311,
+        "lon": -69.78,
+        "name": "Augusta",
+        "specialties": [
+          "Blueberry pie"
+        ],
+        "transport": "Follow the Kennebec River Rail Trail."
+      },
+      {
+        "attractions": [
+          "Old Port"
+        ],
+        "capital": false,
+        "lat": 43.657,
+        "lon": -70.256,
+        "name": "Portland",
+        "specialties": [
+          "Lobster rolls"
+        ],
+        "transport": "Catch a Casco Bay ferry."
+      }
+    ],
+    "id": "ME",
+    "landscapes": [
+      {
+        "description": "Spruce islands frame sheltered harbors.",
+        "name": "Penobscot Bay"
+      },
+      {
+        "description": "Katahdin towers over forest ponds.",
+        "name": "Baxter State Park"
+      }
+    ],
+    "name": "Maine",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Cold Atlantic waters sustain a working fishery.",
+        "name": "Lobster"
+      },
+      {
+        "description": "Tall straight trunks once furnished ship masts.",
+        "name": "White pine"
+      }
+    ],
+    "specialties": [
+      "Blueberry pie",
+      "Lobster rolls"
+    ],
+    "tagline": "Wake up to foghorns and pine",
+    "transport": "Take the Downeaster to Portland and drive US 1 north."
+  },
+  "MI": {
+    "attractions": [
+      "Mackinac Island",
+      "Michigan State Capitol",
+      "Detroit Institute of Arts"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Michigan State Capitol"
+        ],
+        "capital": true,
+        "lat": 42.733,
+        "lon": -84.555,
+        "name": "Lansing",
+        "specialties": [
+          "Cherry pie"
+        ],
+        "transport": "Cycle the River Trail."
+      },
+      {
+        "attractions": [
+          "Detroit Institute of Arts"
+        ],
+        "capital": false,
+        "lat": 42.332,
+        "lon": -83.046,
+        "name": "Detroit",
+        "specialties": [
+          "Detroit-style pizza"
+        ],
+        "transport": "Take the QLINE along Woodward."
+      }
+    ],
+    "id": "MI",
+    "landscapes": [
+      {
+        "description": "Blonde sand rises high over Lake Michigan.",
+        "name": "Sleeping Bear Dunes"
+      },
+      {
+        "description": "Minerals streak cliffs in vivid bands.",
+        "name": "Pictured Rocks"
+      }
+    ],
+    "name": "Michigan",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Keweenaw mines once yielded native metal.",
+        "name": "Copper"
+      },
+      {
+        "description": "Four Great Lakes border the state.",
+        "name": "Fresh water"
+      }
+    ],
+    "specialties": [
+      "Cherry pie",
+      "Detroit-style pizza"
+    ],
+    "tagline": "Pick a shore on the Great Lakes",
+    "transport": "Drive I-75 to the Straits and ferry to the island."
+  },
+  "MN": {
+    "attractions": [
+      "Voyageurs National Park",
+      "Cathedral of Saint Paul",
+      "Mill City Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Cathedral of Saint Paul"
+        ],
+        "capital": true,
+        "lat": 44.954,
+        "lon": -93.09,
+        "name": "Saint Paul",
+        "specialties": [
+          "Wild rice soup"
+        ],
+        "transport": "Take the Green Line downtown."
+      },
+      {
+        "attractions": [
+          "Mill City Museum"
+        ],
+        "capital": false,
+        "lat": 44.978,
+        "lon": -93.265,
+        "name": "Minneapolis",
+        "specialties": [
+          "Juicy Lucy burger"
+        ],
+        "transport": "Ride the Blue Line from the airport."
+      }
+    ],
+    "id": "MN",
+    "landscapes": [
+      {
+        "description": "Basalt cliffs overlook Lake Superior.",
+        "name": "North Shore"
+      },
+      {
+        "description": "Portages link quiet forest lakes.",
+        "name": "Boundary Waters"
+      }
+    ],
+    "name": "Minnesota",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Mesabi deposits feed steel mills.",
+        "name": "Iron ore"
+      },
+      {
+        "description": "Shallow lakes support traditional Ojibwe harvests.",
+        "name": "Wild rice"
+      }
+    ],
+    "specialties": [
+      "Wild rice soup",
+      "Juicy Lucy burger"
+    ],
+    "tagline": "Paddle into the North Woods",
+    "transport": "Fly to the Twin Cities and drive I-35 to Duluth."
+  },
+  "MO": {
+    "attractions": [
+      "Lake of the Ozarks",
+      "Missouri State Capitol",
+      "Gateway Arch"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Missouri State Capitol"
+        ],
+        "capital": true,
+        "lat": 38.577,
+        "lon": -92.174,
+        "name": "Jefferson City",
+        "specialties": [
+          "Missouri pecan pie"
+        ],
+        "transport": "Arrive on the Missouri River Runner."
+      },
+      {
+        "attractions": [
+          "Gateway Arch"
+        ],
+        "capital": false,
+        "lat": 38.627,
+        "lon": -90.199,
+        "name": "St. Louis",
+        "specialties": [
+          "Toasted ravioli"
+        ],
+        "transport": "Ride MetroLink downtown."
+      },
+      {
+        "attractions": [
+          "Nelson-Atkins Museum of Art"
+        ],
+        "capital": false,
+        "lat": 39.099,
+        "lon": -94.578,
+        "name": "Kansas City",
+        "specialties": [
+          "Burnt ends"
+        ],
+        "transport": "Ride the streetcar through downtown."
+      }
+    ],
+    "id": "MO",
+    "landscapes": [
+      {
+        "description": "Clear springs emerge from limestone hills.",
+        "name": "Ozarks"
+      },
+      {
+        "description": "Vineyards climb sunny river bluffs.",
+        "name": "Missouri River Valley"
+      }
+    ],
+    "name": "Missouri",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Southeastern ores sustain mining communities.",
+        "name": "Lead"
+      },
+      {
+        "description": "White oak staves become wooden barrels.",
+        "name": "Oak"
+      }
+    ],
+    "specialties": [
+      "Missouri pecan pie",
+      "Toasted ravioli",
+      "Burnt ends"
+    ],
+    "tagline": "Hear the blues by the big rivers",
+    "transport": "Ride Amtrak across the state from St. Louis to Kansas City."
+  },
+  "MS": {
+    "attractions": [
+      "Vicksburg National Military Park",
+      "Mississippi Civil Rights Museum",
+      "Biloxi Lighthouse"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Mississippi Civil Rights Museum"
+        ],
+        "capital": true,
+        "lat": 32.299,
+        "lon": -90.185,
+        "name": "Jackson",
+        "specialties": [
+          "Fried catfish"
+        ],
+        "transport": "Arrive by Amtrak."
+      },
+      {
+        "attractions": [
+          "Biloxi Lighthouse"
+        ],
+        "capital": false,
+        "lat": 30.396,
+        "lon": -88.885,
+        "name": "Biloxi",
+        "specialties": [
+          "Shrimp po’boys"
+        ],
+        "transport": "Drive US 90 along the beach."
+      }
+    ],
+    "id": "MS",
+    "landscapes": [
+      {
+        "description": "Flat fields surround oxbow lakes.",
+        "name": "Mississippi Delta"
+      },
+      {
+        "description": "Barrier beaches shelter the sound.",
+        "name": "Gulf Islands"
+      }
+    ],
+    "name": "Mississippi",
+    "region": "South",
+    "resources": [
+      {
+        "description": "River deposits support cotton farming.",
+        "name": "Alluvial soil"
+      },
+      {
+        "description": "Southern woodlands supply pulpwood.",
+        "name": "Pine"
+      }
+    ],
+    "specialties": [
+      "Fried catfish",
+      "Shrimp po’boys"
+    ],
+    "tagline": "Follow the blues downriver",
+    "transport": "Drive US 61 through Delta towns."
+  },
+  "MT": {
+    "attractions": [
+      "Glacier National Park",
+      "Cathedral of Saint Helena",
+      "Caras Park"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Cathedral of Saint Helena"
+        ],
+        "capital": true,
+        "lat": 46.589,
+        "lon": -112.039,
+        "name": "Helena",
+        "specialties": [
+          "Huckleberry jam"
+        ],
+        "transport": "Walk Last Chance Gulch."
+      },
+      {
+        "attractions": [
+          "Caras Park"
+        ],
+        "capital": false,
+        "lat": 46.872,
+        "lon": -113.994,
+        "name": "Missoula",
+        "specialties": [
+          "Flathead cherries"
+        ],
+        "transport": "Ride Mountain Line buses."
+      }
+    ],
+    "id": "MT",
+    "landscapes": [
+      {
+        "description": "Ice carved deep valleys around turquoise lakes.",
+        "name": "Glacier country"
+      },
+      {
+        "description": "Grasslands stretch past low buttes.",
+        "name": "Eastern plains"
+      }
+    ],
+    "name": "Montana",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Butte grew around rich copper veins.",
+        "name": "Copper"
+      },
+      {
+        "description": "Stream gravels hide colorful gems.",
+        "name": "Sapphires"
+      }
+    ],
+    "specialties": [
+      "Huckleberry jam",
+      "Flathead cherries"
+    ],
+    "tagline": "Look up into Big Sky country",
+    "transport": "Follow I-90 through Missoula or take the Empire Builder to Whitefish."
+  },
+  "NC": {
+    "attractions": [
+      "Wright Brothers National Memorial",
+      "North Carolina Museum of Natural Sciences",
+      "Biltmore Estate"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "North Carolina Museum of Natural Sciences"
+        ],
+        "capital": true,
+        "lat": 35.78,
+        "lon": -78.64,
+        "name": "Raleigh",
+        "specialties": [
+          "Chopped pork barbecue"
+        ],
+        "transport": "Walk from Union Station."
+      },
+      {
+        "attractions": [
+          "Biltmore Estate"
+        ],
+        "capital": false,
+        "lat": 35.595,
+        "lon": -82.552,
+        "name": "Asheville",
+        "specialties": [
+          "Apple butter"
+        ],
+        "transport": "Drive in on I-40."
+      }
+    ],
+    "id": "NC",
+    "landscapes": [
+      {
+        "description": "Narrow islands edge wide sounds.",
+        "name": "Outer Banks"
+      },
+      {
+        "description": "Layered peaks fade into blue haze.",
+        "name": "Blue Ridge"
+      }
+    ],
+    "name": "North Carolina",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Mountain minerals supply ceramic makers.",
+        "name": "Feldspar"
+      },
+      {
+        "description": "Resin once supplied naval stores.",
+        "name": "Longleaf pine"
+      }
+    ],
+    "specialties": [
+      "Chopped pork barbecue",
+      "Apple butter"
+    ],
+    "tagline": "From smoky ridges to shifting sands",
+    "transport": "Drive I-40 west to Asheville or east toward Wilmington."
+  },
+  "ND": {
+    "attractions": [
+      "Theodore Roosevelt National Park",
+      "North Dakota Heritage Center",
+      "Plains Art Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "North Dakota Heritage Center"
+        ],
+        "capital": true,
+        "lat": 46.808,
+        "lon": -100.784,
+        "name": "Bismarck",
+        "specialties": [
+          "Knoephla soup"
+        ],
+        "transport": "Drive in on I-94."
+      },
+      {
+        "attractions": [
+          "Plains Art Museum"
+        ],
+        "capital": false,
+        "lat": 46.877,
+        "lon": -96.79,
+        "name": "Fargo",
+        "specialties": [
+          "Lefse"
+        ],
+        "transport": "Walk along Broadway."
+      }
+    ],
+    "id": "ND",
+    "landscapes": [
+      {
+        "description": "Banded buttes overlook the Little Missouri.",
+        "name": "Badlands"
+      },
+      {
+        "description": "Glacial hollows fill with seasonal ponds.",
+        "name": "Prairie potholes"
+      }
+    ],
+    "name": "North Dakota",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Bakken shale underlies the west.",
+        "name": "Oil"
+      },
+      {
+        "description": "Soft brown coal lies near the surface.",
+        "name": "Lignite"
+      }
+    ],
+    "specialties": [
+      "Knoephla soup",
+      "Lefse"
+    ],
+    "tagline": "Meet the wild side of the prairie",
+    "transport": "Take I-94 west from Fargo to Medora."
+  },
+  "NE": {
+    "attractions": [
+      "Scotts Bluff National Monument",
+      "Sunken Gardens",
+      "Old Market"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Sunken Gardens"
+        ],
+        "capital": true,
+        "lat": 40.813,
+        "lon": -96.702,
+        "name": "Lincoln",
+        "specialties": [
+          "Stuffed beef buns"
+        ],
+        "transport": "Bike the city trails."
+      },
+      {
+        "attractions": [
+          "Old Market"
+        ],
+        "capital": false,
+        "lat": 41.257,
+        "lon": -95.934,
+        "name": "Omaha",
+        "specialties": [
+          "Reuben sandwiches"
+        ],
+        "transport": "Walk from downtown to the river."
+      }
+    ],
+    "id": "NE",
+    "landscapes": [
+      {
+        "description": "Grasses hold sweeping dunes in place.",
+        "name": "Sandhills"
+      },
+      {
+        "description": "A slender spire marks the pioneer trail.",
+        "name": "Chimney Rock"
+      }
+    ],
+    "name": "Nebraska",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "The High Plains aquifer irrigates crops.",
+        "name": "Groundwater"
+      },
+      {
+        "description": "Native grasses feed grazing cattle.",
+        "name": "Grassland"
+      }
+    ],
+    "specialties": [
+      "Stuffed beef buns",
+      "Reuben sandwiches"
+    ],
+    "tagline": "Track the trails across the plains",
+    "transport": "Follow I-80 west along the Platte."
+  },
+  "NH": {
+    "attractions": [
+      "Mount Washington Cog Railway",
+      "State House",
+      "Strawbery Banke Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "State House"
+        ],
+        "capital": true,
+        "lat": 43.208,
+        "lon": -71.537,
+        "name": "Concord",
+        "specialties": [
+          "Maple candy"
+        ],
+        "transport": "Walk along Main Street."
+      },
+      {
+        "attractions": [
+          "Strawbery Banke Museum"
+        ],
+        "capital": false,
+        "lat": 43.072,
+        "lon": -70.762,
+        "name": "Portsmouth",
+        "specialties": [
+          "Fish chowder"
+        ],
+        "transport": "Explore the harbor on foot."
+      }
+    ],
+    "id": "NH",
+    "landscapes": [
+      {
+        "description": "Rocky summits rise above the tree line.",
+        "name": "White Mountains"
+      },
+      {
+        "description": "Wooded islands break up mountain reflections.",
+        "name": "Lake Winnipesaukee"
+      }
+    ],
+    "name": "New Hampshire",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Quarries cut pale stone for monuments.",
+        "name": "Granite"
+      },
+      {
+        "description": "Spring sap boils down into syrup.",
+        "name": "Sugar maple"
+      }
+    ],
+    "specialties": [
+      "Maple candy",
+      "Fish chowder"
+    ],
+    "tagline": "Climb from salt air to the clouds",
+    "transport": "Drive I-93 north through Franconia Notch."
+  },
+  "NJ": {
+    "attractions": [
+      "Cape May Lighthouse",
+      "Old Barracks Museum",
+      "Atlantic City Boardwalk"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Old Barracks Museum"
+        ],
+        "capital": true,
+        "lat": 40.22,
+        "lon": -74.76,
+        "name": "Trenton",
+        "specialties": [
+          "Pork roll"
+        ],
+        "transport": "Take NJ Transit to Trenton."
+      },
+      {
+        "attractions": [
+          "Atlantic City Boardwalk"
+        ],
+        "capital": false,
+        "lat": 39.364,
+        "lon": -74.423,
+        "name": "Atlantic City",
+        "specialties": [
+          "Salt water taffy"
+        ],
+        "transport": "Ride a jitney along Pacific Avenue."
+      }
+    ],
+    "id": "NJ",
+    "landscapes": [
+      {
+        "description": "Tea-colored streams wind under pitch pines.",
+        "name": "Pine Barrens"
+      },
+      {
+        "description": "Steep cliffs face the Hudson.",
+        "name": "Palisades"
+      }
+    ],
+    "name": "New Jersey",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Acidic coastal soils suit berry farms.",
+        "name": "Blueberries"
+      },
+      {
+        "description": "South Jersey sand fed early glassworks.",
+        "name": "Silica sand"
+      }
+    ],
+    "specialties": [
+      "Pork roll",
+      "Salt water taffy"
+    ],
+    "tagline": "From boardwalk lights to quiet pines",
+    "transport": "Use NJ Transit trains inland and the Garden State Parkway along the shore."
+  },
+  "NM": {
+    "attractions": [
+      "White Sands National Park",
+      "Georgia O’Keeffe Museum",
+      "Old Town Plaza"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Georgia O’Keeffe Museum"
+        ],
+        "capital": true,
+        "lat": 35.687,
+        "lon": -105.938,
+        "name": "Santa Fe",
+        "specialties": [
+          "Biscochitos"
+        ],
+        "transport": "Ride Rail Runner to the Railyard."
+      },
+      {
+        "attractions": [
+          "Old Town Plaza"
+        ],
+        "capital": false,
+        "lat": 35.084,
+        "lon": -106.65,
+        "name": "Albuquerque",
+        "specialties": [
+          "Green chile cheeseburgers"
+        ],
+        "transport": "Ride ART along Central Avenue."
+      }
+    ],
+    "id": "NM",
+    "landscapes": [
+      {
+        "description": "Gypsum dunes glow in late light.",
+        "name": "White Sands"
+      },
+      {
+        "description": "A deep rift valley frames dark cliffs.",
+        "name": "Rio Grande Gorge"
+      }
+    ],
+    "name": "New Mexico",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Carlsbad mines supply fertilizer.",
+        "name": "Potash"
+      },
+      {
+        "description": "Sunny irrigated valleys ripen red and green pods.",
+        "name": "Chile"
+      }
+    ],
+    "specialties": [
+      "Biscochitos",
+      "Green chile cheeseburgers"
+    ],
+    "tagline": "Follow the chile trail through high desert",
+    "transport": "Ride Rail Runner between Albuquerque and Santa Fe."
+  },
+  "NV": {
+    "attractions": [
+      "Great Basin National Park",
+      "Nevada State Museum",
+      "Neon Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Nevada State Museum"
+        ],
+        "capital": true,
+        "lat": 39.164,
+        "lon": -119.767,
+        "name": "Carson City",
+        "specialties": [
+          "Basque lamb stew"
+        ],
+        "transport": "Walk the Kit Carson Trail."
+      },
+      {
+        "attractions": [
+          "Neon Museum"
+        ],
+        "capital": false,
+        "lat": 36.17,
+        "lon": -115.14,
+        "name": "Las Vegas",
+        "specialties": [
+          "Prime rib"
+        ],
+        "transport": "Take the Deuce bus downtown."
+      }
+    ],
+    "id": "NV",
+    "landscapes": [
+      {
+        "description": "Red sandstone folds into sweeping waves.",
+        "name": "Valley of Fire"
+      },
+      {
+        "description": "Clear water reveals submerged boulders.",
+        "name": "Lake Tahoe"
+      }
+    ],
+    "name": "Nevada",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Microscopic gold occurs in Carlin rocks.",
+        "name": "Gold"
+      },
+      {
+        "description": "Silver Peak brines supply battery materials.",
+        "name": "Lithium"
+      }
+    ],
+    "specialties": [
+      "Basque lamb stew",
+      "Prime rib"
+    ],
+    "tagline": "Go beyond the neon into basin country",
+    "transport": "Drive US 95 between Las Vegas and western Nevada."
+  },
+  "NY": {
+    "attractions": [
+      "Niagara Falls",
+      "Empire State Plaza",
+      "Central Park"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Empire State Plaza"
+        ],
+        "capital": true,
+        "lat": 42.652,
+        "lon": -73.757,
+        "name": "Albany",
+        "specialties": [
+          "Mozzarella sticks with raspberry sauce"
+        ],
+        "transport": "Cross from Albany–Rensselaer station by bus."
+      },
+      {
+        "attractions": [
+          "Central Park"
+        ],
+        "capital": false,
+        "lat": 40.753,
+        "lon": -73.984,
+        "name": "New York City",
+        "specialties": [
+          "Bagels with lox"
+        ],
+        "transport": "Use the subway between boroughs."
+      },
+      {
+        "attractions": [
+          "Buffalo AKG Art Museum"
+        ],
+        "capital": false,
+        "lat": 42.886,
+        "lon": -78.878,
+        "name": "Buffalo",
+        "specialties": [
+          "Buffalo wings"
+        ],
+        "transport": "Ride Metro Rail on Main Street."
+      }
+    ],
+    "id": "NY",
+    "landscapes": [
+      {
+        "description": "Glaciers carved long narrow basins.",
+        "name": "Finger Lakes"
+      },
+      {
+        "description": "High peaks overlook mirror lakes.",
+        "name": "Adirondacks"
+      }
+    ],
+    "name": "New York",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Ancient seas left deposits below central New York.",
+        "name": "Salt"
+      },
+      {
+        "description": "Niagara currents spin giant turbines.",
+        "name": "Hydropower"
+      }
+    ],
+    "specialties": [
+      "Mozzarella sticks with raspberry sauce",
+      "Bagels with lox",
+      "Buffalo wings"
+    ],
+    "tagline": "Swap city lights for waterfall mist",
+    "transport": "Ride Amtrak north along the Hudson and west to Buffalo."
+  },
+  "OH": {
+    "attractions": [
+      "Hocking Hills State Park",
+      "Franklin Park Conservatory",
+      "Rock & Roll Hall of Fame"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Franklin Park Conservatory"
+        ],
+        "capital": true,
+        "lat": 39.961,
+        "lon": -82.999,
+        "name": "Columbus",
+        "specialties": [
+          "Buckeye candies"
+        ],
+        "transport": "Use COTA buses downtown."
+      },
+      {
+        "attractions": [
+          "Rock & Roll Hall of Fame"
+        ],
+        "capital": false,
+        "lat": 41.499,
+        "lon": -81.694,
+        "name": "Cleveland",
+        "specialties": [
+          "Polish Boy sandwich"
+        ],
+        "transport": "Ride the Red Line from the airport."
+      },
+      {
+        "attractions": [
+          "Findlay Market"
+        ],
+        "capital": false,
+        "lat": 39.103,
+        "lon": -84.512,
+        "name": "Cincinnati",
+        "specialties": [
+          "Cincinnati chili"
+        ],
+        "transport": "Ride the downtown streetcar."
+      }
+    ],
+    "id": "OH",
+    "landscapes": [
+      {
+        "description": "Ferries cross to rocky shores.",
+        "name": "Lake Erie Islands"
+      },
+      {
+        "description": "Sandstone shelters hide waterfalls.",
+        "name": "Hocking Hills"
+      }
+    ],
+    "name": "Ohio",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Local deposits built a pottery tradition.",
+        "name": "Clay"
+      },
+      {
+        "description": "Rock salt extends beneath Lake Erie.",
+        "name": "Salt"
+      }
+    ],
+    "specialties": [
+      "Buckeye candies",
+      "Polish Boy sandwich",
+      "Cincinnati chili"
+    ],
+    "tagline": "From lakefront riffs to river bends",
+    "transport": "Take I-71 through Cleveland, Columbus and Cincinnati."
+  },
+  "OK": {
+    "attractions": [
+      "Wichita Mountains Wildlife Refuge",
+      "Oklahoma City National Memorial",
+      "Philbrook Museum of Art"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Oklahoma City National Memorial"
+        ],
+        "capital": true,
+        "lat": 35.467,
+        "lon": -97.516,
+        "name": "Oklahoma City",
+        "specialties": [
+          "Onion burgers"
+        ],
+        "transport": "Ride the downtown streetcar."
+      },
+      {
+        "attractions": [
+          "Philbrook Museum of Art"
+        ],
+        "capital": false,
+        "lat": 36.154,
+        "lon": -95.993,
+        "name": "Tulsa",
+        "specialties": [
+          "Coney dogs"
+        ],
+        "transport": "Bike along the Arkansas River."
+      }
+    ],
+    "id": "OK",
+    "landscapes": [
+      {
+        "description": "Big bluestem sways around grazing bison.",
+        "name": "Tallgrass Prairie"
+      },
+      {
+        "description": "Gypsum crystals sparkle on red mesas.",
+        "name": "Gloss Mountains"
+      }
+    ],
+    "name": "Oklahoma",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Oil discoveries fueled Tulsa’s growth.",
+        "name": "Petroleum"
+      },
+      {
+        "description": "Deep basins hold gas reserves.",
+        "name": "Natural gas"
+      }
+    ],
+    "specialties": [
+      "Onion burgers",
+      "Coney dogs"
+    ],
+    "tagline": "Roll along old Route 66",
+    "transport": "Follow historic Route 66 between Tulsa and Oklahoma City."
+  },
+  "OR": {
+    "attractions": [
+      "Crater Lake National Park",
+      "Riverfront Park",
+      "Portland Japanese Garden"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Riverfront Park"
+        ],
+        "capital": true,
+        "lat": 44.943,
+        "lon": -123.035,
+        "name": "Salem",
+        "specialties": [
+          "Marionberry pie"
+        ],
+        "transport": "Take Amtrak Cascades."
+      },
+      {
+        "attractions": [
+          "Portland Japanese Garden"
+        ],
+        "capital": false,
+        "lat": 45.515,
+        "lon": -122.679,
+        "name": "Portland",
+        "specialties": [
+          "Hazelnut ice cream"
+        ],
+        "transport": "Ride MAX from the airport."
+      }
+    ],
+    "id": "OR",
+    "landscapes": [
+      {
+        "description": "Waterfalls ribbon basalt walls.",
+        "name": "Columbia River Gorge"
+      },
+      {
+        "description": "Deep blue water fills a volcanic caldera.",
+        "name": "Crater Lake"
+      }
+    ],
+    "name": "Oregon",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Rainy slopes sustain tall timber.",
+        "name": "Douglas fir"
+      },
+      {
+        "description": "Willamette Valley orchards thrive in mild winters.",
+        "name": "Hazelnuts"
+      }
+    ],
+    "specialties": [
+      "Marionberry pie",
+      "Hazelnut ice cream"
+    ],
+    "tagline": "Walk from dripping forest to windswept shore",
+    "transport": "Ride Amtrak through the Willamette Valley or drive US 101 along the coast."
+  },
+  "PA": {
+    "attractions": [
+      "Gettysburg National Military Park",
+      "Pennsylvania State Capitol",
+      "Independence Hall"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Pennsylvania State Capitol"
+        ],
+        "capital": true,
+        "lat": 40.273,
+        "lon": -76.886,
+        "name": "Harrisburg",
+        "specialties": [
+          "Soft pretzels"
+        ],
+        "transport": "Walk from the Amtrak station."
+      },
+      {
+        "attractions": [
+          "Independence Hall"
+        ],
+        "capital": false,
+        "lat": 39.952,
+        "lon": -75.164,
+        "name": "Philadelphia",
+        "specialties": [
+          "Cheesesteaks"
+        ],
+        "transport": "Take SEPTA to Old City."
+      },
+      {
+        "attractions": [
+          "Point State Park"
+        ],
+        "capital": false,
+        "lat": 40.44,
+        "lon": -79.996,
+        "name": "Pittsburgh",
+        "specialties": [
+          "Pierogies"
+        ],
+        "transport": "Ride the Duquesne Incline."
+      }
+    ],
+    "id": "PA",
+    "landscapes": [
+      {
+        "description": "Waterfalls tumble through hemlock woods.",
+        "name": "Pocono Mountains"
+      },
+      {
+        "description": "Patchwork fields roll past red barns.",
+        "name": "Lancaster County"
+      }
+    ],
+    "name": "Pennsylvania",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "Hard coal shaped northeastern mining towns.",
+        "name": "Anthracite"
+      },
+      {
+        "description": "Allegheny forests yield black cherry timber.",
+        "name": "Hardwoods"
+      }
+    ],
+    "specialties": [
+      "Soft pretzels",
+      "Cheesesteaks",
+      "Pierogies"
+    ],
+    "tagline": "Ride the rails through American history",
+    "transport": "Amtrak links Philadelphia, Harrisburg and Pittsburgh."
+  },
+  "RI": {
+    "attractions": [
+      "The Breakers",
+      "RISD Museum",
+      "Cliff Walk"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "RISD Museum"
+        ],
+        "capital": true,
+        "lat": 41.824,
+        "lon": -71.412,
+        "name": "Providence",
+        "specialties": [
+          "Hot wieners"
+        ],
+        "transport": "Walk downtown from the train station."
+      },
+      {
+        "attractions": [
+          "Cliff Walk"
+        ],
+        "capital": false,
+        "lat": 41.49,
+        "lon": -71.312,
+        "name": "Newport",
+        "specialties": [
+          "Stuffed quahogs"
+        ],
+        "transport": "Catch a bus to Bellevue Avenue."
+      }
+    ],
+    "id": "RI",
+    "landscapes": [
+      {
+        "description": "Sailboats weave between islands.",
+        "name": "Narragansett Bay"
+      },
+      {
+        "description": "Clay bluffs drop to Atlantic beaches.",
+        "name": "Block Island"
+      }
+    ],
+    "name": "Rhode Island",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "These hard clams fill local chowders.",
+        "name": "Quahogs"
+      },
+      {
+        "description": "Westerly stone appears in carved memorials.",
+        "name": "Granite"
+      }
+    ],
+    "specialties": [
+      "Hot wieners",
+      "Stuffed quahogs"
+    ],
+    "tagline": "Small state, long shoreline",
+    "transport": "Take rail to Providence and a bus south to Newport."
+  },
+  "SC": {
+    "attractions": [
+      "Congaree National Park",
+      "Riverbanks Zoo and Garden",
+      "Rainbow Row"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Riverbanks Zoo and Garden"
+        ],
+        "capital": true,
+        "lat": 34.001,
+        "lon": -81.034,
+        "name": "Columbia",
+        "specialties": [
+          "Mustard barbecue"
+        ],
+        "transport": "Walk the Three Rivers Greenway."
+      },
+      {
+        "attractions": [
+          "Rainbow Row"
+        ],
+        "capital": false,
+        "lat": 32.777,
+        "lon": -79.931,
+        "name": "Charleston",
+        "specialties": [
+          "Shrimp and grits"
+        ],
+        "transport": "Walk the historic peninsula."
+      }
+    ],
+    "id": "SC",
+    "landscapes": [
+      {
+        "description": "Grassy marshes surround tidal creeks.",
+        "name": "Lowcountry"
+      },
+      {
+        "description": "A granite face rises over forest.",
+        "name": "Table Rock"
+      }
+    ],
+    "name": "South Carolina",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Coastal grasses go into Gullah basketry.",
+        "name": "Sweetgrass"
+      },
+      {
+        "description": "Managed forests supply lumber and paper.",
+        "name": "Pine"
+      }
+    ],
+    "specialties": [
+      "Mustard barbecue",
+      "Shrimp and grits"
+    ],
+    "tagline": "Wander from waterfalls to the Lowcountry",
+    "transport": "Follow I-26 southeast from Columbia to Charleston."
+  },
+  "SD": {
+    "attractions": [
+      "Mount Rushmore National Memorial",
+      "South Dakota State Capitol",
+      "Dinosaur Park"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "South Dakota State Capitol"
+        ],
+        "capital": true,
+        "lat": 44.368,
+        "lon": -100.35,
+        "name": "Pierre",
+        "specialties": [
+          "Walleye"
+        ],
+        "transport": "Walk along the Missouri."
+      },
+      {
+        "attractions": [
+          "Dinosaur Park"
+        ],
+        "capital": false,
+        "lat": 44.081,
+        "lon": -103.231,
+        "name": "Rapid City",
+        "specialties": [
+          "Bison burgers"
+        ],
+        "transport": "Drive US 16 into the Black Hills."
+      }
+    ],
+    "id": "SD",
+    "landscapes": [
+      {
+        "description": "Erosion sculpted striped pinnacles.",
+        "name": "Badlands"
+      },
+      {
+        "description": "Pines surround pale granite towers.",
+        "name": "Black Hills"
+      }
+    ],
+    "name": "South Dakota",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Historic mines shaped the town of Lead.",
+        "name": "Gold"
+      },
+      {
+        "description": "Mixed prairie supports roaming bison.",
+        "name": "Grassland"
+      }
+    ],
+    "specialties": [
+      "Walleye",
+      "Bison burgers"
+    ],
+    "tagline": "Drive from grass seas to granite peaks",
+    "transport": "Follow I-90 west and exit for the Badlands Loop."
+  },
+  "TN": {
+    "attractions": [
+      "Great Smoky Mountains National Park",
+      "Ryman Auditorium",
+      "Sun Studio"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Ryman Auditorium"
+        ],
+        "capital": true,
+        "lat": 36.162,
+        "lon": -86.781,
+        "name": "Nashville",
+        "specialties": [
+          "Hot chicken"
+        ],
+        "transport": "Explore Broadway on foot."
+      },
+      {
+        "attractions": [
+          "Sun Studio"
+        ],
+        "capital": false,
+        "lat": 35.149,
+        "lon": -90.049,
+        "name": "Memphis",
+        "specialties": [
+          "Dry-rub ribs"
+        ],
+        "transport": "Walk along Main Street."
+      }
+    ],
+    "id": "TN",
+    "landscapes": [
+      {
+        "description": "Clouds drift among wooded peaks.",
+        "name": "Smokies"
+      },
+      {
+        "description": "Waterfalls plunge over sandstone shelves.",
+        "name": "Cumberland Plateau"
+      }
+    ],
+    "name": "Tennessee",
+    "region": "South",
+    "resources": [
+      {
+        "description": "East Tennessee mines tap zinc ore.",
+        "name": "Zinc"
+      },
+      {
+        "description": "Hickory adds smoke to local barbecue.",
+        "name": "Hardwoods"
+      }
+    ],
+    "specialties": [
+      "Hot chicken",
+      "Dry-rub ribs"
+    ],
+    "tagline": "Cross the state on a musical road trip",
+    "transport": "I-40 links Memphis, Nashville and Knoxville."
+  },
+  "TX": {
+    "attractions": [
+      "Big Bend National Park",
+      "Barton Springs Pool",
+      "Space Center Houston"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Barton Springs Pool"
+        ],
+        "capital": true,
+        "lat": 30.267,
+        "lon": -97.743,
+        "name": "Austin",
+        "specialties": [
+          "Breakfast tacos"
+        ],
+        "transport": "Cycle the lakeside trail."
+      },
+      {
+        "attractions": [
+          "Space Center Houston"
+        ],
+        "capital": false,
+        "lat": 29.76,
+        "lon": -95.37,
+        "name": "Houston",
+        "specialties": [
+          "Viet-Cajun crawfish"
+        ],
+        "transport": "Drive southeast to the space center."
+      },
+      {
+        "attractions": [
+          "The Alamo"
+        ],
+        "capital": false,
+        "lat": 29.425,
+        "lon": -98.494,
+        "name": "San Antonio",
+        "specialties": [
+          "Puffy tacos"
+        ],
+        "transport": "Stroll the River Walk."
+      },
+      {
+        "attractions": [
+          "Dallas Museum of Art"
+        ],
+        "capital": false,
+        "lat": 32.777,
+        "lon": -96.797,
+        "name": "Dallas",
+        "specialties": [
+          "Barbecue brisket"
+        ],
+        "transport": "Ride DART light rail downtown."
+      }
+    ],
+    "id": "TX",
+    "landscapes": [
+      {
+        "description": "Spring bluebonnets carpet limestone slopes.",
+        "name": "Hill Country"
+      },
+      {
+        "description": "The Rio Grande cuts steep canyons.",
+        "name": "Big Bend"
+      }
+    ],
+    "name": "Texas",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Permian Basin wells dot West Texas.",
+        "name": "Oil"
+      },
+      {
+        "description": "Panhandle breezes drive turbines.",
+        "name": "Wind"
+      }
+    ],
+    "specialties": [
+      "Breakfast tacos",
+      "Viet-Cajun crawfish",
+      "Puffy tacos"
+    ],
+    "tagline": "Leave room for another taco",
+    "transport": "Follow I-35 between Dallas, Austin and San Antonio."
+  },
+  "UT": {
+    "attractions": [
+      "Zion National Park",
+      "Temple Square",
+      "Moab Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Temple Square"
+        ],
+        "capital": true,
+        "lat": 40.761,
+        "lon": -111.891,
+        "name": "Salt Lake City",
+        "specialties": [
+          "Fry sauce"
+        ],
+        "transport": "Take TRAX downtown."
+      },
+      {
+        "attractions": [
+          "Moab Museum"
+        ],
+        "capital": false,
+        "lat": 38.573,
+        "lon": -109.55,
+        "name": "Moab",
+        "specialties": [
+          "Utah peach shakes"
+        ],
+        "transport": "Drive US 191 to Arches."
+      }
+    ],
+    "id": "UT",
+    "landscapes": [
+      {
+        "description": "Orange hoodoos crowd natural amphitheaters.",
+        "name": "Bryce Canyon"
+      },
+      {
+        "description": "A white crust stretches to distant mountains.",
+        "name": "Bonneville Salt Flats"
+      }
+    ],
+    "name": "Utah",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Lake brine leaves crystals in evaporation ponds.",
+        "name": "Salt"
+      },
+      {
+        "description": "Bingham Canyon exposes layers of copper ore.",
+        "name": "Copper"
+      }
+    ],
+    "specialties": [
+      "Fry sauce",
+      "Utah peach shakes"
+    ],
+    "tagline": "Count the arches under desert skies",
+    "transport": "Drive I-15 south for Zion or US 191 for Moab."
+  },
+  "VA": {
+    "attractions": [
+      "Colonial Williamsburg",
+      "Virginia Museum of Fine Arts",
+      "Virginia Beach Boardwalk"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Virginia Museum of Fine Arts"
+        ],
+        "capital": true,
+        "lat": 37.54,
+        "lon": -77.436,
+        "name": "Richmond",
+        "specialties": [
+          "Pimento cheese"
+        ],
+        "transport": "Bike the Capital Trail."
+      },
+      {
+        "attractions": [
+          "Virginia Beach Boardwalk"
+        ],
+        "capital": false,
+        "lat": 36.851,
+        "lon": -75.98,
+        "name": "Virginia Beach",
+        "specialties": [
+          "She-crab soup"
+        ],
+        "transport": "Cycle the oceanfront path."
+      }
+    ],
+    "id": "VA",
+    "landscapes": [
+      {
+        "description": "Skyline Drive traces the Blue Ridge.",
+        "name": "Shenandoah"
+      },
+      {
+        "description": "Barrier islands shelter quiet lagoons.",
+        "name": "Eastern Shore"
+      }
+    ],
+    "name": "Virginia",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Tidal rivers yield distinct flavors.",
+        "name": "Oysters"
+      },
+      {
+        "description": "Oak forests cover mountain slopes.",
+        "name": "Hardwood"
+      }
+    ],
+    "specialties": [
+      "Pimento cheese",
+      "She-crab soup"
+    ],
+    "tagline": "Follow a ridge to the Atlantic",
+    "transport": "Ride Amtrak to Richmond or drive I-64 toward the coast."
+  },
+  "VT": {
+    "attractions": [
+      "Shelburne Museum",
+      "Vermont State House",
+      "Church Street Marketplace"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Vermont State House"
+        ],
+        "capital": true,
+        "lat": 44.26,
+        "lon": -72.576,
+        "name": "Montpelier",
+        "specialties": [
+          "Maple creemees"
+        ],
+        "transport": "Walk the compact downtown."
+      },
+      {
+        "attractions": [
+          "Church Street Marketplace"
+        ],
+        "capital": false,
+        "lat": 44.476,
+        "lon": -73.212,
+        "name": "Burlington",
+        "specialties": [
+          "Cheddar cheese"
+        ],
+        "transport": "Cycle the lakeside path."
+      }
+    ],
+    "id": "VT",
+    "landscapes": [
+      {
+        "description": "Pastures sweep toward the lake.",
+        "name": "Champlain Valley"
+      },
+      {
+        "description": "Maple forests flare orange in fall.",
+        "name": "Green Mountains"
+      }
+    ],
+    "name": "Vermont",
+    "region": "Northeast",
+    "resources": [
+      {
+        "description": "White stone from Vermont lines civic buildings.",
+        "name": "Marble"
+      },
+      {
+        "description": "Late winter thaws start the sugar season.",
+        "name": "Maple sap"
+      }
+    ],
+    "specialties": [
+      "Maple creemees",
+      "Cheddar cheese"
+    ],
+    "tagline": "Chase the color down country lanes",
+    "transport": "Drive Route 100 through the Green Mountains."
+  },
+  "WA": {
+    "attractions": [
+      "Mount Rainier National Park",
+      "Washington State Capitol",
+      "Pike Place Market"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Washington State Capitol"
+        ],
+        "capital": true,
+        "lat": 47.038,
+        "lon": -122.901,
+        "name": "Olympia",
+        "specialties": [
+          "Olympia oysters"
+        ],
+        "transport": "Walk around Capitol Lake."
+      },
+      {
+        "attractions": [
+          "Pike Place Market"
+        ],
+        "capital": false,
+        "lat": 47.606,
+        "lon": -122.332,
+        "name": "Seattle",
+        "specialties": [
+          "Smoked salmon"
+        ],
+        "transport": "Take Link light rail downtown."
+      },
+      {
+        "attractions": [
+          "Riverfront Park"
+        ],
+        "capital": false,
+        "lat": 47.658,
+        "lon": -117.426,
+        "name": "Spokane",
+        "specialties": [
+          "Huckleberry shakes"
+        ],
+        "transport": "Bike the Centennial Trail."
+      }
+    ],
+    "id": "WA",
+    "landscapes": [
+      {
+        "description": "Moss hangs from rain forest branches.",
+        "name": "Olympic Peninsula"
+      },
+      {
+        "description": "Green wheat fields ripple over soft hills.",
+        "name": "Palouse"
+      }
+    ],
+    "name": "Washington",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Columbia River dams generate electricity.",
+        "name": "Hydropower"
+      },
+      {
+        "description": "Sunny inland valleys support orchards.",
+        "name": "Apples"
+      }
+    ],
+    "specialties": [
+      "Olympia oysters",
+      "Smoked salmon",
+      "Huckleberry shakes"
+    ],
+    "tagline": "Hop a ferry in the shadow of volcanoes",
+    "transport": "Ride Amtrak Cascades along Puget Sound or drive I-90 to Spokane."
+  },
+  "WI": {
+    "attractions": [
+      "Apostle Islands National Lakeshore",
+      "Capitol Square",
+      "Milwaukee Art Museum"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Capitol Square"
+        ],
+        "capital": true,
+        "lat": 43.074,
+        "lon": -89.384,
+        "name": "Madison",
+        "specialties": [
+          "Cheese curds"
+        ],
+        "transport": "Bike the Lake Loop."
+      },
+      {
+        "attractions": [
+          "Milwaukee Art Museum"
+        ],
+        "capital": false,
+        "lat": 43.039,
+        "lon": -87.906,
+        "name": "Milwaukee",
+        "specialties": [
+          "Frozen custard"
+        ],
+        "transport": "Ride the Hop downtown."
+      }
+    ],
+    "id": "WI",
+    "landscapes": [
+      {
+        "description": "Rocky coves shelter fishing villages.",
+        "name": "Door Peninsula"
+      },
+      {
+        "description": "Cold streams cut through green ridges.",
+        "name": "Driftless valleys"
+      }
+    ],
+    "name": "Wisconsin",
+    "region": "Midwest",
+    "resources": [
+      {
+        "description": "Sandy wetlands support tart red berries.",
+        "name": "Cranberries"
+      },
+      {
+        "description": "Northern forests supply paper mills.",
+        "name": "Timber"
+      }
+    ],
+    "specialties": [
+      "Cheese curds",
+      "Frozen custard"
+    ],
+    "tagline": "Taste your way along the lakes",
+    "transport": "Take I-94 from Milwaukee to Madison."
+  },
+  "WV": {
+    "attractions": [
+      "New River Gorge Bridge",
+      "West Virginia State Museum",
+      "John Brown’s Fort"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "West Virginia State Museum"
+        ],
+        "capital": true,
+        "lat": 38.35,
+        "lon": -81.632,
+        "name": "Charleston",
+        "specialties": [
+          "Pepperoni rolls"
+        ],
+        "transport": "Follow Kanawha Boulevard."
+      },
+      {
+        "attractions": [
+          "John Brown’s Fort"
+        ],
+        "capital": false,
+        "lat": 39.325,
+        "lon": -77.733,
+        "name": "Harpers Ferry",
+        "specialties": [
+          "Apple cider"
+        ],
+        "transport": "Take Amtrak into the historic district."
+      }
+    ],
+    "id": "WV",
+    "landscapes": [
+      {
+        "description": "Sandstone cliffs rise over rapids.",
+        "name": "New River Gorge"
+      },
+      {
+        "description": "Wind shapes spruce along exposed ridges.",
+        "name": "Dolly Sods"
+      }
+    ],
+    "name": "West Virginia",
+    "region": "South",
+    "resources": [
+      {
+        "description": "Mountain seams shaped mining valleys.",
+        "name": "Coal"
+      },
+      {
+        "description": "Marcellus shale lies below the hills.",
+        "name": "Natural gas"
+      }
+    ],
+    "specialties": [
+      "Pepperoni rolls",
+      "Apple cider"
+    ],
+    "tagline": "Take the winding road to the gorge",
+    "transport": "Follow US 19 across the gorge or ride Amtrak to Hinton."
+  },
+  "WY": {
+    "attractions": [
+      "Yellowstone National Park",
+      "Cheyenne Depot Museum",
+      "Town Square"
+    ],
+    "cities": [
+      {
+        "attractions": [
+          "Cheyenne Depot Museum"
+        ],
+        "capital": true,
+        "lat": 41.14,
+        "lon": -104.82,
+        "name": "Cheyenne",
+        "specialties": [
+          "Bison steak"
+        ],
+        "transport": "Drive in on I-25."
+      },
+      {
+        "attractions": [
+          "Town Square"
+        ],
+        "capital": false,
+        "lat": 43.48,
+        "lon": -110.762,
+        "name": "Jackson",
+        "specialties": [
+          "Elk chili"
+        ],
+        "transport": "Ride a START bus."
+      }
+    ],
+    "id": "WY",
+    "landscapes": [
+      {
+        "description": "Sharp peaks tower above flat valley floors.",
+        "name": "Teton Range"
+      },
+      {
+        "description": "Colorful hot springs steam beside geysers.",
+        "name": "Yellowstone"
+      }
+    ],
+    "name": "Wyoming",
+    "region": "West",
+    "resources": [
+      {
+        "description": "Green River deposits supply soda ash for glass.",
+        "name": "Trona"
+      },
+      {
+        "description": "Thick beds underlie the Powder River Basin.",
+        "name": "Coal"
+      }
+    ],
+    "specialties": [
+      "Bison steak",
+      "Elk chili"
+    ],
+    "tagline": "Watch the earth steam under wide skies",
+    "transport": "Fly into Jackson for Grand Teton or drive I-25 north from Cheyenne."
+  }
+}
