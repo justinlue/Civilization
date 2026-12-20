@@ -16,6 +16,10 @@ Domain vocabulary for the Japan tourism-map game. Terms are in Japanese where th
 - **Attraction (名所)** — A famous sightseeing spot of a Prefecture or city.
 - **Specialty (名物 / 特産)** — A local food, craft or product a Prefecture or city is known for.
 - **Transport note (交通)** — A short, practical summary of how to reach and get around: shinkansen lines, airports, main rail lines.
+- **Landscape (景観)** — A memorable view or scenery a Prefecture is known for.
+- **Natural resource (自然の恵み)** — A notable natural feature or resource a Prefecture is known for.
+- **Profile submenu** — The set of selectable entries shown inside a Prefecture profile.
+- **Submenu entry** — One selectable category in the Profile submenu (e.g. Attractions, Specialties, Transport, Landscapes, Natural resources). Each Submenu entry pairs an illustration and a description with its content.
 
 ## Game
 
