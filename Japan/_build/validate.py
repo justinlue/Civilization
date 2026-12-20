@@ -94,6 +94,12 @@ def validate(prefs, views):
         check(isinstance(descs, dict), f'{pid}: invalid entryDescriptions')
         for key in ENTRY_DESCRIPTION_KEYS:
             check(text(descs.get(key)), f'{pid}: invalid entryDescriptions.{key}')
+        landscapes = p.get('landscapes')
+        check(isinstance(landscapes, dict), f'{pid}: invalid landscapes')
+        check(text(landscapes.get('description')), f'{pid}: invalid landscapes.description')
+        landscape_items = landscapes.get('items')
+        check(isinstance(landscape_items, list) and 2 <= len(landscape_items) <= 3
+              and all(map(text, landscape_items)), f'{pid}: invalid landscapes.items')
         cities = p.get('cities', [])
         check(2 <= len(cities) <= 4, f'{pid}: expected 2–4 cities')
         check(sum(c.get('capital') is True for c in cities) == 1, f'{pid}: expected one capital')

@@ -6,9 +6,10 @@ const path = require("node:path");
 const {prefectures} = require("./content.json");
 
 const EXPECTED_TABS = [
-  {name: "Attractions", key: "attractions", getItems: p => p.spots},
-  {name: "Specialties", key: "specialties", getItems: p => p.foods},
-  {name: "Transport", key: "transport", getItems: p => [p.access]},
+  {name: "Attractions", key: "attractions", getDesc: p => p.entryDescriptions.attractions, getItems: p => p.spots},
+  {name: "Specialties", key: "specialties", getDesc: p => p.entryDescriptions.specialties, getItems: p => p.foods},
+  {name: "Transport", key: "transport", getDesc: p => p.entryDescriptions.transport, getItems: p => [p.access]},
+  {name: "Landscapes", key: "landscapes", getDesc: p => p.landscapes.description, getItems: p => p.landscapes.items},
 ];
 
 async function assertInlineSvg(panel, label) {
@@ -16,8 +17,8 @@ async function assertInlineSvg(panel, label) {
   assert.equal(await svg.count(), 1, `${label}: expected exactly one inline SVG illustration`);
   assert.equal(await svg.first().isVisible(), true, `${label}: SVG illustration should be visible`);
   const html = await svg.first().evaluate(el => el.outerHTML);
-  assert.equal(/<img\b|data:|href\s*=\s*["']https?:/i.test(html), false,
-    `${label}: SVG must not reference external or raster/base64 assets`);
+  assert.equal(/<img\b|data:|href\s*=\s*["']https?:|url\(/i.test(html), false,
+    `${label}: SVG must not reference external, raster/base64, or url() assets`);
   assert.equal(await panel.locator("img").count(), 0, `${label}: panel must not contain <img>`);
   return html;
 }
@@ -35,7 +36,7 @@ async function assertInlineSvg(panel, label) {
     const profile = page.locator("#profile");
     const reset = page.getByRole("button",{name:"Reset view"});
     const back = page.getByRole("button",{name:"Back to map"});
-    const seenArt = {attractions: new Set(), specialties: new Set(), transport: new Set()};
+    const seenArt = Object.fromEntries(EXPECTED_TABS.map(t => [t.key, new Set()]));
 
     for (const pref of prefectures) {
       const view = pref.id==="okinawa" ? "okinawa" : "main";
@@ -53,7 +54,7 @@ async function assertInlineSvg(panel, label) {
       const tablist = profile.getByRole("tablist");
       assert.equal(await tablist.isVisible(), true, `${pref.id}: submenu tablist should be visible`);
       const tabs = tablist.getByRole("tab");
-      assert.equal(await tabs.count(), EXPECTED_TABS.length, `${pref.id}: expected 3 submenu tabs`);
+      assert.equal(await tabs.count(), EXPECTED_TABS.length, `${pref.id}: expected ${EXPECTED_TABS.length} submenu tabs`);
       assert.equal(await tablist.getByRole("tab",{name:"Attractions"}).getAttribute("aria-selected"), "true",
         `${pref.id}: should default to Attractions tab`);
 
@@ -73,11 +74,13 @@ async function assertInlineSvg(panel, label) {
           `${pref.id}: tabpanel aria-labelledby should match active tab id`);
 
         const svgHtml = await assertInlineSvg(panel, `${pref.id}/${tabSpec.key}`);
+        assert.equal(await panel.locator(`svg[data-art="${tabSpec.key}"]`).count(), 1,
+          `${pref.id}/${tabSpec.key}: expected SVG with data-art="${tabSpec.key}"`);
         seenArt[tabSpec.key].add(svgHtml);
         prefArt.add(svgHtml);
 
         const panelText = await panel.innerText();
-        const desc = pref.entryDescriptions[tabSpec.key];
+        const desc = tabSpec.getDesc(pref);
         assert.ok(panelText.includes(desc), `${pref.id}/${tabSpec.key}: missing entry description`);
         for (const item of tabSpec.getItems(pref)) {
           assert.ok(panelText.includes(item), `${pref.id}/${tabSpec.key}: missing ${item}`);
