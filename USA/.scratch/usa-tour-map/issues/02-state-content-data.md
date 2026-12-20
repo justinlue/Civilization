@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] All 51 States are present with complete profile content including Landscapes and Natural resources descriptions
-- [ ] Every State has 2–4 Popular cities with real coordinates and exactly one State capital
-- [ ] Validator passes for ids, counts, coordinates and placeholder-free text
-- [ ] Insets and Mainland city locations project into the correct views
+- [x] All 51 States are present with complete profile content including Landscapes and Natural resources descriptions
+- [x] Every State has 2–4 Popular cities with real coordinates and exactly one State capital
+- [x] Validator passes for ids, counts, coordinates and placeholder-free text
+- [x] Insets and Mainland city locations project into the correct views
+
+## Comments
+
+Content validation passed for 51 profiles and 113 stops. Washington, D.C. uses Georgetown as its second stop and explicitly labels it as a neighborhood. See 046d4a0.

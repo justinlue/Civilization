@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] All 51 State profiles render with State capital and Popular city markers at correct locations and distinct capital styling
-- [ ] City markers open compact city cards with their own content
-- [ ] Profile submenu entries render illustration and description for every entry, defaulting to Attractions
-- [ ] Phone bottom sheet renders the profile and submenu correctly; profile tests pass
+- [x] All 51 State profiles render with State capital and Popular city markers at correct locations and distinct capital styling
+- [x] City markers open compact city cards with their own content
+- [x] Profile submenu entries render illustration and description for every entry, defaulting to Attractions
+- [x] Phone bottom sheet renders the profile and submenu correctly; profile tests pass
+
+## Comments
+
+Offline Chrome tests checked 51 profiles, 255 distinct illustrations and every city card. Phone tests covered marker taps and the bottom sheet. See abc863e and 8b1723c.

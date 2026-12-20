@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Original mascot reacts with speech bubbles to the core player actions
-- [ ] Sparkle/speed-line effects and palette are present and respect reduced motion
-- [ ] Synthesized sounds play after first gesture; mute toggle works and persists
-- [ ] Animation and audio browser tests pass
+- [x] Original mascot reacts with speech bubbles to the core player actions
+- [x] Sparkle/speed-line effects and palette are present and respect reduced motion
+- [x] Synthesized sounds play after first gesture; mute toggle works and persists
+- [x] Animation and audio browser tests pass
+
+## Comments
+
+Offline Chrome tests covered mascot reactions, reduced motion, audio and mute persistence. Simulated `tour:answer` events exercised correct and wrong answers. Ticket 06 covers the quiz itself. See 992de58 and 8b1723c.

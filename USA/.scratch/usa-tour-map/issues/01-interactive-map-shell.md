@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The map shows 50 States plus D.C. across Mainland, Alaska and Hawaii inset views, with the 4-region legend
-- [ ] Hover highlight/tooltip, click select/fly-to, zoom, pan, double-click and reset controls work
-- [ ] Insets are interactive like the Mainland
-- [ ] Geometry validation and offline map tests pass with zero network requests and under the ~4 MB budget
+- [x] The map shows 50 States plus D.C. across Mainland, Alaska and Hawaii inset views, with the 4-region legend
+- [x] Hover highlight/tooltip, click select/fly-to, zoom, pan, double-click and reset controls work
+- [x] Insets are interactive like the Mainland
+- [x] Geometry validation and offline map tests pass with zero network requests and under the ~4 MB budget
+
+## Comments
+
+Geometry validation and offline Chrome map tests passed for all 51 destinations, including the Alaska and Hawaii insets. The rebuilt page is 689,701 bytes. See 628707f and 8b1723c.

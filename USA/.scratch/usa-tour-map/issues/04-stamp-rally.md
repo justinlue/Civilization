@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] First visit to a State awards its Stamp; progress shows `n / 51` and persists across reloads
-- [ ] Reset requires confirmation and clears progress
-- [ ] 51/51 shows a celebration and completion certificate
-- [ ] Stamp browser tests pass
+- [x] First visit to a State awards its Stamp; progress shows `n / 51` and persists across reloads
+- [x] Reset requires confirmation and clears progress
+- [x] 51/51 shows a celebration and completion certificate
+- [x] Stamp browser tests pass
+
+## Comments
+
+Offline Chrome tests verified first visits, persistence across reloads, confirmed reset and the certificate at 51/51. See 9079bb9 and 8b1723c.
