@@ -2,7 +2,7 @@
 
 **日本めぐり 47** (`Japan/index.html`): a single self-contained offline HTML game with a zoomable,
 pannable vector map of Japan's 47 prefectures (Mainland, Okinawa/Amami, and Ogasawara insets),
-155 cities, a data-driven **Profile submenu** with 5 categories (`Attractions`, `Specialties`,
+155 cities, a data-driven **Profile submenu** with 5 submenu entries (`Attractions`, `Specialties`,
 `Transport`, `Landscapes`, `Natural resources`) and per-prefecture inline SVG illustrations, a
 persistent `n / 47` Stamp rally with a 「日本一周 制覇」 certificate, an inline-SVG mascot (こはる)
 with CSS FX and mutable WebAudio SFX, the 旅の達人 10-question quiz, and full keyboard/touch/phone
