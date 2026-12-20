@@ -1,0 +1,143 @@
+<style>
+#mascot{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;pointer-events:none}
+#mascot svg{width:62px;flex:none}
+#mascot span{position:relative;padding:6px 12px;border:2px solid;border-radius:16px;background:#fff0ae;font:bold 14px/1.15 system-ui;text-align:center}
+#mascot span:before{content:"";position:absolute;left:-6px;top:calc(50% - 5px);width:8px;height:8px;transform:rotate(45deg);background:inherit;border:solid;border-width:0 0 2px 2px}
+@media(max-width:760px){
+ #hud #brand{display:none}
+ #hud #mascot{flex:1;justify-content:start;gap:5px}
+ #hud #mascot svg{width:clamp(36px,11vw,58px)}
+ #hud #mascot span{font-size:clamp(10px,3vw,14px);padding:4px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ #mascot.pop svg{animation:pip-hop .55s ease-out}
+ #mascot.pop:before,#mascot.pop:after{position:absolute;content:"";inset:0;animation:pip-flash .68s ease-out both}
+ #mascot.pop:before{background:repeating-conic-gradient(var(--coral) 0deg 2deg,transparent 3deg 12deg);mask:radial-gradient(ellipse,transparent 45%,black 65%,transparent 72%)}
+ #mascot.pop:after{content:"✦";color:var(--gold);font-size:23px;text-shadow:0 1px var(--ink),32px 30px #ffb100,66px 3px var(--coral);inset:-4px auto auto 0}
+ @keyframes pip-hop{30%{transform:translateY(-4px) rotate(-10deg)}65%{transform:rotate(6deg)}}
+ @keyframes pip-flash{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+}
+#mute{display:grid;place-items:center;background:var(--gold);border:2px solid;border-radius:50%;width:40px;height:40px;flex:none;box-shadow:0 2px}
+#mute[aria-pressed=true]{background:#eee}
+#mute[aria-pressed=true] .waves,#mute[aria-pressed=false] .cross{display:none}
+</style>
+<button id="mute" aria-label="Mute sound">
+ <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+  <path fill="currentColor" d="M1 8H6L13 2V22L6 16H1Z"/>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+   <path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+   <path class="cross" d="M16 9L22 15M16 15L22 9"/>
+  </g>
+ </svg>
+</button>
+<div id="mascot">
+ <svg viewBox="0 0 100 100" role="img" aria-label="Pip the eagle" fill="#fffdf4" stroke="#153656" stroke-width="3.5" stroke-linejoin="round">
+  <path fill="#ef574e" d="M25 73 4 66l6 13-7 8 25-2q24 23 48-3L67 70Z"/>
+  <path fill="#bde5f7" d="M17 39Q9 51 14 59L7 68l11 1-4 9 11-2q22 18 50 0l10 2-3-9 10-1-6-11q5-19-15-33Z"/>
+  <path stroke="none" d="M20 41Q13 75 46 78Q85 79 83 42Z"/>
+  <path fill="#2088aa" d="M15 41Q10 7 44 6Q78 3 83 32Z"/>
+  <path fill="#ef574e" d="M35 37Q32 14 47 6Q75 3 82 33Z"/>
+  <path fill="#ffcb45" stroke-width="2" d="m56 9 4 6 8 1-6 5 2 7-8-4-7 4 1-7-6-5 8-1Z"/>
+  <path fill="#2870a1" d="M14 40Q84 20 97 35Q94 44 50 43Z"/>
+  <g stroke="none">
+   <path fill="#ff9987" d="M19 64a8 4 0 1 0 16 0a8 4 0 1 0-16 0M67 64a8 4 0 1 0 16 0a8 4 0 1 0-16 0"/>
+   <g fill="#153656"><ellipse cx="35" cy="55" rx="7" ry="10"/><ellipse cx="68" cy="55" rx="7" ry="10"/></g>
+   <circle cx="37" cy="51" r="3"/><circle cx="70" cy="51" r="3"/>
+  </g>
+  <path fill="#ffa23c" d="M43 64Q53 84 62 62Z"/>
+  <path fill="#ffcb45" d="M40 61Q50 49 64 62L52 67Z"/>
+ </svg>
+ <span>Where to first?</span>
+</div>
+<script>
+(() => {
+  const hud = document.getElementById('hud');
+  const mascot = document.getElementById('mascot');
+  const bubble = mascot.querySelector('span');
+  hud.insertBefore(mascot,document.getElementById('rally'));
+  const mute = document.getElementById('mute');
+  hud.append(mute);
+  let audio, volume, muted = false;
+  try { muted = localStorage.getItem('usa-tour.muted') === 'true'; } catch {}
+  function updateMute() {
+    mute.setAttribute('aria-pressed',String(muted));
+    mute.title = muted ? 'Turn sound on' : 'Mute sound';
+    if (volume) volume.gain.value = muted ? 0 : .08;
+  }
+  updateMute();
+  function unlock(event) {
+    if (muted || !event.isTrusted || !window.AudioContext) return;
+    if (!audio) {
+      audio = new AudioContext();
+      volume = audio.createGain();
+      volume.connect(audio.destination);
+      updateMute();
+    }
+    if (audio.state === 'suspended') audio.resume();
+  }
+  for (const event of ['keydown','pointerdown','click']) window.addEventListener(event,unlock,true);
+  mute.onclick = event =>{
+    muted = !muted;
+    updateMute();
+    unlock(event);
+    try { localStorage.setItem('usa-tour.muted',String(muted)); } catch {}
+  };
+  function play(notes,duration=.09,delay=0) {
+    if (!audio || muted) return;
+    const now = audio.currentTime+delay;
+    notes.forEach((pitch,i)=>{
+      const tone = audio.createOscillator(), envelope = audio.createGain();
+      const start = now+i*duration;
+      tone.frequency.value = pitch;
+      envelope.gain.setValueAtTime(0,start);
+      envelope.gain.linearRampToValueAtTime(1,start+.006);
+      envelope.gain.exponentialRampToValueAtTime(.001,start+duration);
+      tone.connect(envelope).connect(volume);
+      tone.start(start);
+      tone.stop(start+duration);
+    });
+  }
+  let idle = bubble.textContent;
+  let holdUntil = 0;
+  function react(text) {
+    bubble.textContent = idle = text;
+    mascot.classList.remove('pop');
+    void mascot.offsetWidth;
+    mascot.classList.add('pop');
+    holdUntil = performance.now()+1100;
+  }
+  window.addEventListener('tour:hover',({detail:{name}})=>{
+    if (name) play([880],.04);
+    if (performance.now() >= holdUntil) bubble.textContent = name ? 'Explore '+name+'?' : idle;
+  });
+  window.addEventListener('tour:reset',()=>{
+    holdUntil = 0;
+    bubble.textContent = idle = 'Where to next?';
+  });
+  // The rally forwards the selection detail synchronously for a new stamp.
+  const awards = new WeakSet();
+  window.addEventListener('tour:select',({detail})=>{
+    if (!awards.has(detail)) react('Welcome back to '+detail.name+'!');
+  });
+  window.addEventListener('tour:stamp',({detail})=>{
+    awards.add(detail);
+    react(detail.name+' stamp secured!');
+    play([262,523,784]);
+  });
+  window.addEventListener('tour:answer',({detail:{correct}})=>{
+    react(correct ? 'Correct! High five!' : 'So close! Try again.');
+    play(correct ? [659,988] : [330,220]);
+  });
+  window.addEventListener('tour:complete',()=>{
+    play([523,659,784,1047,784,1047],.14,.27);
+    const slot = document.getElementById('certificate-guide');
+    if (slot) {
+      slot.append(mascot);
+      slot.closest('dialog').addEventListener('close',()=>{
+        hud.insertBefore(mascot,document.getElementById('rally'));
+      },{once:true});
+    }
+    react('All 51 stamps! We did it!');
+  });
+})();
+</script>
