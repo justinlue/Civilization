@@ -77,6 +77,8 @@ ISLANDS = {
     ('kagoshima', 'yakushima'): 'okinawa',
 }
 
+ENTRY_DESCRIPTION_KEYS = ('attractions', 'specialties', 'transport')
+
 
 def validate(prefs, views):
     geo_ids = {pid for view in views.values() for pid in view['prefs']}
@@ -88,6 +90,17 @@ def validate(prefs, views):
         profile(p, pid, 2)
         check(text(p.get('tagline')), f'{pid}: invalid tagline')
         check(p.get('region') in REGIONS, f'{pid}: invalid region')
+        descs = p.get('entryDescriptions')
+        check(isinstance(descs, dict), f'{pid}: invalid entryDescriptions')
+        for key in ENTRY_DESCRIPTION_KEYS:
+            check(text(descs.get(key)), f'{pid}: invalid entryDescriptions.{key}')
+        for field in ('landscapes', 'naturalResources'):
+            entry = p.get(field)
+            check(isinstance(entry, dict), f'{pid}: invalid {field}')
+            check(text(entry.get('description')), f'{pid}: invalid {field}.description')
+            items = entry.get('items')
+            check(isinstance(items, list) and 2 <= len(items) <= 3 and all(map(text, items)),
+                  f'{pid}: invalid {field}.items')
         cities = p.get('cities', [])
         check(2 <= len(cities) <= 4, f'{pid}: expected 2–4 cities')
         check(sum(c.get('capital') is True for c in cities) == 1, f'{pid}: expected one capital')

@@ -1,13 +1,22 @@
 /**
- * End-to-end verification of all 36 user stories in spec.md against the built Japan/index.html.
+ * End-to-end verification of all 36 user stories in spec.md and all 16 user stories in
+ * submenu-spec.md against the built Japan/index.html.
  * Runs offline against system Chrome via Playwright with zero network requests.
  */
 const fs = require("node:fs");
 const path = require("node:path");
+const { execFileSync, spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 const { point, visit } = require("./pointer.cjs");
+const {
+  SUBMENU_ENTRIES,
+  PLACEHOLDER_RE,
+  assertInlineSubmenuSvg,
+  readSubmenuState,
+  assertReducedMotionDurations,
+} = require("./submenu-test-helpers.cjs");
 const mapgeo = require("./mapgeo.json");
 const content = require("./content.json");
 
@@ -84,7 +93,65 @@ function verifyStaticDeliverable() {
   assert.deepEqual(extractJson("content"), content,
     "Embedded #content JSON must match content.json");
 
+  // Submenu US 5 & 16: all 47 prefectures carry non-empty, placeholder-free entryDescriptions, landscapes, and naturalResources,
+  // with zero exact overlaps between spots and landscapes.items
+  const assertCleanText = (val, label) => {
+    assert.ok(typeof val === "string" && val.trim().length > 0, `${label} must be non-empty`);
+    assert.equal(PLACEHOLDER_RE.test(val), false, `${label} contains placeholder text: "${val}"`);
+  };
+  const embeddedContent = extractJson("content");
+  assert.equal(embeddedContent.prefectures.length, 47, "Expected 47 prefectures in content.json");
+  for (const p of embeddedContent.prefectures) {
+    assertCleanText(p.tagline, `${p.id}.tagline`);
+    assertCleanText(p.access, `${p.id}.access`);
+    for (const s of p.spots) assertCleanText(s, `${p.id}.spots`);
+    for (const f of p.foods) assertCleanText(f, `${p.id}.foods`);
+    for (const key of ["attractions", "specialties", "transport"]) {
+      assertCleanText(p.entryDescriptions?.[key], `${p.id}.entryDescriptions.${key}`);
+    }
+    for (const field of ["landscapes", "naturalResources"]) {
+      assertCleanText(p[field]?.description, `${p.id}.${field}.description`);
+      assert.ok(Array.isArray(p[field].items) && p[field].items.length >= 2 && p[field].items.length <= 3,
+        `${p.id} ${field}.items must contain 2-3 items`);
+      for (const item of p[field].items) {
+        assertCleanText(item, `${p.id}.${field}.items`);
+      }
+    }
+    const spotSet = new Set(p.spots);
+    for (const item of p.landscapes.items) {
+      assert.equal(spotSet.has(item), false,
+        `${p.id}: landscape "${item}" duplicates an Attractions spot`);
+    }
+  }
+
   return stat.size;
+}
+
+function findPythonInterpreter() {
+  const candidates = [];
+  if (process.env.PYTHON) candidates.push(process.env.PYTHON);
+  candidates.push("python3", "python", "py");
+  if (process.env.PYENV_ROOT) {
+    const versionsDir = path.join(process.env.PYENV_ROOT, "versions");
+    if (fs.existsSync(versionsDir)) {
+      for (const entry of fs.readdirSync(versionsDir).sort().reverse()) {
+        const exe = path.join(versionsDir, entry, "python.exe");
+        if (fs.existsSync(exe)) candidates.push(exe);
+      }
+    }
+  }
+  for (const cmd of candidates) {
+    const check = spawnSync(cmd, ["-I", "-B", "--version"], { encoding: "utf8" });
+    if (check.status === 0) return cmd;
+  }
+  throw new Error("Could not find a working Python interpreter to run _build/validate_test.py (set PYTHON env var).");
+}
+
+function verifyValidatorContract() {
+  // Submenu US 16: validator rejects missing, empty, or placeholder entryDescriptions/landscapes/naturalResources
+  const python = findPythonInterpreter();
+  const testPath = path.join(__dirname, "validate_test.py");
+  execFileSync(python, ["-I", "-B", testPath], { stdio: "pipe", encoding: "utf8" });
 }
 
 async function installAudioSpy(page) {
@@ -280,7 +347,7 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
   const rallyBtn = page.getByRole("button", { name: /Stamp rally/ });
   const dialog = page.getByRole("dialog");
 
-  // Stories 20 & 21: Inset interaction for Ogasawara (tokyo), Amami (kagoshima), Okinawa (okinawa)
+  // Stories 20 & 21 + Submenu US 10: Inset interaction & compact city cards (no submenu)
   for (const [view, id, cityId] of [
     ["ogasawara", "tokyo", "ogasawara"],
     ["okinawa", "kagoshima", "amami"],
@@ -290,12 +357,16 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
     const cityPin = page.locator(`#${view} [data-city="${cityId}"]`);
     assert.ok(await cityPin.isVisible(), `Expected inset city pin ${cityId} in #${view}`);
     await cityPin.click();
+    assert.equal(await profile.getByRole("tablist").count(), 0,
+      `City card ${cityId} must stay compact without a submenu`);
     const city = content.prefectures.find(p => p.id === id).cities.find(c => c.id === cityId);
     const cardText = await profile.innerText();
     for (const f of [city.kanji, city.kana, city.romaji, ...city.spots, ...city.foods, city.access]) {
       assert.ok(cardText.includes(f), `City card for ${cityId} missing ${f}`);
     }
     await profile.getByRole("button", { name: "Back to profile" }).click();
+    assert.equal(await profile.getByRole("tablist").isVisible(), true,
+      `Returning from ${cityId} city card must restore profile submenu`);
     await reset.click();
   }
   assert.match(await rallyBtn.innerText(), /3 \/ 47/);
@@ -312,8 +383,11 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
   await page.reload();
   assert.match(await rallyBtn.innerText(), /0 \/ 47/, "Reset must persist across reload");
 
-  // Stories 14–19, 22, 25: Tour all 47 prefectures, verify complete content & city markers, earn 47/47 certificate
+  // Stories 14–19, 22, 25 + Submenu US 1–5, 9–13:
+  // Tour all 47 prefectures, verify all 5 submenu entries + 235 distinct inline SVGs + city markers, earn 47/47 certificate
   let totalCitiesVerified = 0;
+  const seenArt = Object.fromEntries(SUBMENU_ENTRIES.map(e => [e.key, new Set()]));
+  const expectedTabNames = SUBMENU_ENTRIES.map(e => e.name);
   for (let i = 0; i < content.prefectures.length; i++) {
     const pref = content.prefectures[i];
     const view = pref.id === "okinawa" ? "okinawa" : "main";
@@ -329,10 +403,59 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
       assert.match(await page.locator("#mascot").getByRole("status").innerText(), /47 \/ 47.*日本一周 制覇/);
       await dialog.getByRole("button", { name: "Back to map" }).click();
     }
-    const text = await profile.innerText();
-    for (const field of [pref.kanji, pref.kana, pref.romaji, pref.tagline, ...pref.spots, ...pref.foods, pref.access]) {
-      assert.ok(text.includes(field), `${pref.id} profile missing "${field}"`);
+    const headerText = await profile.innerText();
+    for (const field of [pref.kanji, pref.kana, pref.romaji, pref.tagline]) {
+      assert.ok(headerText.includes(field), `${pref.id} profile missing "${field}"`);
     }
+
+    // Submenu US 1, 11, 12, 13: English-chrome tablist & ARIA wiring; fresh load opens on Attractions
+    const tablist = profile.getByRole("tablist");
+    assert.equal(await tablist.isVisible(), true, `${pref.id}: submenu tablist must be visible`);
+    if (i === 0) {
+      assert.equal(await tablist.getAttribute("aria-label"), "Profile submenu");
+      assert.equal(await tablist.getAttribute("aria-orientation"), "horizontal");
+      const firstSelected = await tablist.getByRole("tab", { name: "Attractions" }).getAttribute("aria-selected");
+      const firstTabindex = await tablist.getByRole("tab", { name: "Attractions" }).getAttribute("tabindex");
+      assert.equal(firstSelected, "true", "Fresh load must default to Attractions");
+      assert.equal(firstTabindex, "0", "Default active tab must have tabindex=0");
+    }
+    const tabs = tablist.getByRole("tab");
+    assert.deepEqual(
+      (await tabs.allInnerTexts()).map(t => t.trim()),
+      expectedTabNames,
+      `${pref.id}: expected 5 English-chrome submenu tabs`
+    );
+
+    const prefArt = new Set();
+    for (const entry of SUBMENU_ENTRIES) {
+      const tab = tablist.getByRole("tab", { name: entry.name, exact: true });
+      if (entry.key !== "attractions") await tab.click();
+      assert.equal(await tab.getAttribute("aria-selected"), "true", `${pref.id}/${entry.key}: tab must be selected`);
+      assert.equal(await tab.getAttribute("tabindex"), "0", `${pref.id}/${entry.key}: active tab must have tabindex=0`);
+      const panel = profile.getByRole("tabpanel");
+      assert.equal(await panel.count(), 1, `${pref.id}/${entry.key}: expected single tabpanel`);
+      assert.equal(await tab.getAttribute("aria-controls"), await panel.getAttribute("id"),
+        `${pref.id}/${entry.key}: tab aria-controls must match active panel id`);
+      assert.equal(await panel.getAttribute("aria-labelledby"), await tab.getAttribute("id"),
+        `${pref.id}/${entry.key}: panel aria-labelledby must match active tab id`);
+      assert.equal(await panel.getAttribute("tabindex"), "0",
+        `${pref.id}/${entry.key}: active tabpanel must be focusable`);
+
+      const svgHtml = await assertInlineSubmenuSvg(panel, `${pref.id}/${entry.key}`);
+      seenArt[entry.key].add(svgHtml);
+      prefArt.add(svgHtml);
+
+      const panelText = await panel.innerText();
+      const desc = entry.getDescription(pref);
+      assert.ok(panelText.includes(desc), `${pref.id}/${entry.key}: missing description "${desc}"`);
+      for (const item of entry.getItems(pref)) {
+        assert.ok(panelText.includes(item), `${pref.id}/${entry.key}: missing "${item}"`);
+      }
+    }
+    assert.equal(prefArt.size, SUBMENU_ENTRIES.length,
+      `${pref.id}: all 5 submenu entries must render distinct inline SVG illustrations`);
+    await tablist.getByRole("tab", { name: "Attractions", exact: true }).click();
+
     const pinCount = await page.locator(".map [data-city]").count();
     assert.equal(pinCount, pref.cities.length, `${pref.id} city marker count mismatch`);
     const fillColors = await page.locator(".map [data-city]").evaluateAll(
@@ -343,6 +466,74 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
     await reset.click();
   }
   assert.equal(totalCitiesVerified, 155, "All 155 cities across 47 prefectures must be verified");
+  for (const entry of SUBMENU_ENTRIES) {
+    assert.equal(seenArt[entry.key].size, content.prefectures.length,
+      `${entry.key}: expected 47 distinct inline SVG illustrations across prefectures`);
+  }
+
+  // Submenu US 6, 7, 13, 14: keyboard nav, roving tabindex, visible focus, reduced motion, selection persistence
+  await visit(page, "main", "hokkaido");
+  await assertReducedMotionDurations(profile);
+
+  const readState = () => readSubmenuState(profile);
+
+  await profile.getByRole("tab", { name: "Attractions", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  let subState = await readState();
+  assert.equal(subState.focusedKey, "specialties", "ArrowRight must move focus to Specialties");
+  assert.equal(subState.focusVisible, true, "Focused submenu tab must match :focus-visible");
+  assert.ok(subState.outlineStyle !== "none" && subState.outlineWidth >= 2, "Focused tab must show visible outline");
+  assert.equal(subState.tabs.find(t => t.key === "specialties").tabindex, "0");
+  assert.equal(subState.tabs.find(t => t.key === "attractions").selected, "true",
+    "ArrowRight must use manual activation without changing active selection");
+
+  await page.keyboard.press("End");
+  subState = await readState();
+  assert.equal(subState.focusedKey, "naturalResources", "End must jump focus to last tab");
+  await page.keyboard.press("Enter");
+  subState = await readState();
+  assert.equal(subState.panelLabelledBy, "tab-naturalResources", "Enter must activate Natural resources");
+  assert.equal(subState.tabs.find(t => t.key === "naturalResources").selected, "true");
+
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press(" ");
+  subState = await readState();
+  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Space must activate Landscapes");
+  assert.equal(subState.tabs.find(t => t.key === "landscapes").selected, "true");
+
+  await page.keyboard.press("Tab");
+  subState = await readState();
+  assert.equal(subState.focusedRole, "tabpanel", "Tab from tablist must focus active tabpanel");
+  assert.equal(subState.focusVisible, true, "Focused tabpanel must match :focus-visible");
+
+  // Persistence across prefectures (keyboard switch, inset click, city card round-trip, Escape close/reopen)
+  const hokkaidoLandscapesText = subState.panelText;
+  const aomori = content.prefectures.find(p => p.id === "aomori");
+  await page.getByLabel("青森県", { exact: true }).focus();
+  await page.keyboard.press("Enter");
+  subState = await readState();
+  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Selected submenu tab must persist across prefectures");
+  assert.notEqual(subState.panelText, hokkaidoLandscapesText, "Panel content must update for青森県");
+  assert.ok(subState.panelText.includes(aomori.landscapes.description));
+
+  await visit(page, "okinawa", "okinawa");
+  const okinawa = content.prefectures.find(p => p.id === "okinawa");
+  subState = await readState();
+  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Selected submenu tab must persist on inset prefecture");
+  assert.ok(subState.panelText.includes(okinawa.landscapes.description));
+
+  await page.locator('#okinawa [data-city="naha"]').click();
+  assert.equal(await profile.getByRole("tablist").count(), 0, "City card must not render submenu");
+  await profile.getByRole("button", { name: "Back to profile" }).click();
+  assert.equal((await readState()).panelLabelledBy, "tab-landscapes",
+    "Selected submenu tab must persist after returning from city card");
+
+  await page.keyboard.press("Escape");
+  assert.ok(await profile.isHidden());
+  await visit(page, "main", "hokkaido");
+  assert.equal((await readState()).panelLabelledBy, "tab-landscapes",
+    "Selected submenu tab must persist after closing and reopening profile");
+  await reset.click();
 
   // Stories 27, 29, 30, 31, 32: Full integrated 旅の達人 Quiz round + mascot + SFX + best score persistence
   const quizBtn = page.getByRole("button", { name: /旅の達人/ });
@@ -457,7 +648,7 @@ async function verifyKeyboardTouchAndResponsive(browser) {
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ x: mx, y: my - 95, id: 1 }, { x: mx, y: my + 95, id: 2 }] });
   assert.ok((await hokkaido.boundingBox()).width > beforePinch.width * 1.8, "Pinch-out must zoom in");
 
-  // Story 33 & 34: Keyboard 0 resets, Tab/Enter selects, bottom sheet opens at peek & expands
+  // Story 33 & 34 + Submenu US 8: Keyboard 0 resets, Tab/Enter selects, bottom sheet opens at peek & expands with submenu
   await page.keyboard.press("0");
   await hokkaido.focus();
   await page.keyboard.press("Enter");
@@ -465,9 +656,26 @@ async function verifyKeyboardTouchAndResponsive(browser) {
   assert.ok(await profile.isVisible());
   const peek = await profile.boundingBox();
   assert.ok(peek.y >= 470 && peek.y <= 495, `Expected phone bottom sheet peek at ~57dvh, got y=${peek.y}`);
+  const hokkaidoData = content.prefectures.find(p => p.id === "hokkaido");
+  assert.equal(await profile.getByRole("tab", { name: "Attractions", exact: true }).getAttribute("aria-selected"), "true");
+  assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false,
+    "Phone bottom sheet must not overflow horizontally on initial submenu view");
+  await profile.getByRole("tab", { name: "Specialties", exact: true }).tap();
+  assert.equal(await profile.getByRole("tab", { name: "Specialties", exact: true }).getAttribute("aria-selected"), "true");
+  assert.ok((await profile.getByRole("tabpanel").innerText()).includes(hokkaidoData.entryDescriptions.specialties));
+  assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false,
+    "Phone bottom sheet must not overflow horizontally after tapping submenu tab");
+
   const handle = profile.getByRole("button", { name: /profile sheet/i });
   await handle.click();
   assert.ok((await profile.boundingBox()).y < 220, "Tapping bottom-sheet handle must expand it");
+  await profile.getByRole("tab", { name: "Natural resources", exact: true }).tap();
+  assert.equal(await profile.getByRole("tab", { name: "Natural resources", exact: true }).getAttribute("aria-selected"), "true");
+  assert.ok((await profile.getByRole("tabpanel").innerText()).includes(hokkaidoData.naturalResources.description));
+  assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false,
+    "Expanded phone bottom sheet must not overflow horizontally with submenu");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false,
+    "Phone document must not overflow horizontally with expanded submenu");
   await page.keyboard.press("Escape");
   assert.ok(await profile.isHidden(), "Escape must close profile and reset view");
 
@@ -484,12 +692,13 @@ async function verifyKeyboardTouchAndResponsive(browser) {
 
 (async () => {
   const bytes = verifyStaticDeliverable();
+  verifyValidatorContract();
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     await verifyCoreMapFxAndAudio(browser);
     await verifyFull47TourInsetsAndQuiz(browser);
     await verifyKeyboardTouchAndResponsive(browser);
-    console.log(`verify-all: PASS (36/36 user stories verified, ${bytes} bytes)`);
+    console.log(`verify-all: PASS (36/36 spec + 16/16 submenu user stories verified, ${bytes} bytes)`);
   } finally {
     await browser.close();
   }

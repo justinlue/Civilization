@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] All 47 Prefectures have a Landscapes entry with a description and 2–3 named landscapes
-- [ ] Each Landscapes entry displays an original inline-SVG illustration and renders in the Profile submenu
-- [ ] Validator fails on any missing, empty or placeholder Landscapes content
-- [ ] Profile tests pass with zero external assets and no visible regression to other entries
+- [x] All 47 Prefectures have a Landscapes entry with a description and 2–3 named landscapes
+- [x] Each Landscapes entry displays an original inline-SVG illustration and renders in the Profile submenu
+- [x] Validator fails on any missing, empty or placeholder Landscapes content
+- [x] Profile tests pass with zero external assets and no visible regression to other entries
+
+## Comments
+
+Added factual `landscapes` entries (description + 3 named landscapes) for all 47 prefectures, inline SVG template with per-prefecture motif and palette, validator checks and unit tests, and `profile-test.cjs` coverage. Review fixes replaced the 7 `spots`↔`landscapes.items` overlaps with distinct factual landscapes and consolidated validation helpers. See `d64b405` and `86810e5`.

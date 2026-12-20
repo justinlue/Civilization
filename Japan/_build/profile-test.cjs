@@ -4,25 +4,78 @@ const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
 const path = require("node:path");
 const {prefectures} = require("./content.json");
+const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helpers.cjs");
 
 (async () => {
   const browser = await chromium.launch({channel:"chrome"});
   try {
     const page = await browser.newPage({offline:true,reducedMotion:"reduce"});
     page.setDefaultTimeout(1500);
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("request", r => { if (!r.url().startsWith("file:")) errors.push(r.url()); });
     await page.clock.install();
     await page.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
     const profile = page.locator("#profile");
     const reset = page.getByRole("button",{name:"Reset view"});
     const back = page.getByRole("button",{name:"Back to map"});
+    const seenArt = Object.fromEntries(SUBMENU_ENTRIES.map(t => [t.key, new Set()]));
+
     for (const pref of prefectures) {
       const view = pref.id==="okinawa" ? "okinawa" : "main";
       await visit(page,view,pref.id);
       if (await back.isVisible()) await back.click();
-      const text = await profile.innerText();
-      for (const field of [pref.kanji,pref.romaji,pref.tagline,...pref.spots,...pref.foods,pref.access,...pref.cities.map(c=>c.kanji)]) {
-        assert.ok(text.includes(field),field);
+
+      // Default header and cities remain visible
+      const initialText = await profile.innerText();
+      for (const field of [pref.kanji,pref.romaji,pref.tagline,...pref.cities.map(c=>c.kanji)]) {
+        assert.ok(initialText.includes(field), `${pref.id}: missing ${field}`);
       }
+      assert.ok(initialText.includes("Popular cities"), `${pref.id}: Popular cities should stay visible`);
+
+      // Submenu structure & default Attractions entry
+      const tablist = profile.getByRole("tablist");
+      assert.equal(await tablist.isVisible(), true, `${pref.id}: submenu tablist should be visible`);
+      const tabs = tablist.getByRole("tab");
+      assert.equal(await tabs.count(), SUBMENU_ENTRIES.length, `${pref.id}: expected ${SUBMENU_ENTRIES.length} submenu tabs`);
+      assert.equal(await tablist.getByRole("tab",{name:"Attractions"}).getAttribute("aria-selected"), "true",
+        `${pref.id}: should default to Attractions tab`);
+
+      // Verify each entry switches cleanly and shows SVG + description + existing content
+      const prefArt = new Set();
+      for (const tabSpec of SUBMENU_ENTRIES) {
+        const tab = tablist.getByRole("tab",{name:tabSpec.name});
+        if (tabSpec.key !== "attractions") await tab.click();
+        assert.equal(await tab.getAttribute("aria-selected"), "true",
+          `${pref.id}: ${tabSpec.name} tab should be selected`);
+        const panel = profile.getByRole("tabpanel");
+        assert.equal(await panel.count(), 1, `${pref.id}: exactly one tabpanel should render`);
+        const panelId = await panel.getAttribute("id");
+        assert.equal(await tab.getAttribute("aria-controls"), panelId,
+          `${pref.id}: tab aria-controls should match active tabpanel id`);
+        assert.equal(await panel.getAttribute("aria-labelledby"), await tab.getAttribute("id"),
+          `${pref.id}: tabpanel aria-labelledby should match active tab id`);
+
+        const svgHtml = await assertInlineSubmenuSvg(panel, `${pref.id}/${tabSpec.key}`, tabSpec.key);
+        const motif = await panel.locator("svg [data-motif]").getAttribute("data-motif");
+        assert.ok(motif && motif.length > 0, `${pref.id}/${tabSpec.key}: SVG must include a per-prefecture motif`);
+        seenArt[tabSpec.key].add(svgHtml);
+        prefArt.add(svgHtml);
+
+        const panelText = await panel.innerText();
+        const desc = tabSpec.getDescription(pref);
+        assert.ok(panelText.includes(desc), `${pref.id}/${tabSpec.key}: missing entry description`);
+        for (const item of tabSpec.getItems(pref)) {
+          assert.ok(panelText.includes(item), `${pref.id}/${tabSpec.key}: missing ${item}`);
+        }
+      }
+      assert.equal(prefArt.size, SUBMENU_ENTRIES.length,
+        `${pref.id}: each submenu entry should have a distinct illustration`);
+
+      // Switch back to Attractions before testing city cards
+      await tablist.getByRole("tab",{name:"Attractions"}).click();
+
+      // City markers & compact city cards (no submenu)
       assert.equal(await page.locator(".map [data-city]").count(),pref.cities.length);
       const markers = await page.locator(".map [data-city]").evaluateAll(nodes=>nodes.map(node=>{
         const {x,y} = node.getBoundingClientRect();
@@ -35,15 +88,27 @@ const {prefectures} = require("./content.json");
       for (const city of pref.cities) {
         const marker = page.locator("#"+city.view+" [data-city="+city.id+"]");
         await marker.click();
+        assert.equal(await profile.getByRole("tablist").count(), 0,
+          `${pref.id}/${city.id}: city card must stay compact without submenu`);
         const card = await profile.innerText();
         for (const field of [city.kanji,city.romaji,...city.spots,...city.foods,city.access]) {
           assert.ok(card.includes(field),field);
         }
         await profile.getByRole("button",{name:"Back to profile"}).click();
         assert.ok((await profile.innerText()).includes(pref.tagline));
+        assert.equal(await profile.getByRole("tablist").isVisible(), true,
+          `${pref.id}: returning from city card should restore submenu`);
       }
       await reset.click();
     }
+
+    // Every prefecture x entry should have a distinct SVG illustration
+    for (const tabSpec of SUBMENU_ENTRIES) {
+      assert.equal(seenArt[tabSpec.key].size, prefectures.length,
+        `${tabSpec.key}: expected 47 distinct prefecture illustrations`);
+    }
+
+    // Desktop & phone layout checks: markers unobstructed + no submenu horizontal overflow
     for (const [width,height] of [[1024,768],[390,844]]) {
       await page.setViewportSize({width,height});
       const places = await page.locator("path[data-id]").evaluateAll(paths=>
@@ -53,10 +118,38 @@ const {prefectures} = require("./content.json");
         const covered = await page.locator("[data-city]").evaluateAll(markers=>markers.filter(marker=>{
           const {x,y,width,height} = marker.getBoundingClientRect();
           return document.elementFromPoint(x+width/2,y+height/2)!==marker;
-        }).map(marker=>marker.dataset.city));
-        assert.deepEqual(covered,[],id);
+        }).map(marker=>{
+          const {x,y,width,height} = marker.getBoundingClientRect();
+          const top = document.elementFromPoint(x+width/2,y+height/2);
+          return `${marker.dataset.city}@${width.toFixed(0)}x${height.toFixed(0)}(${Math.round(x)},${Math.round(y)}):${top?top.tagName+'#'+top.id+'.'+top.getAttribute('class'):'null'}`;
+        }));
+        assert.deepEqual(covered,[],`${id}@${width}x${height}`);
+        const overflow = await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1);
+        assert.equal(overflow, false, `${id} at ${width}x${height}: profile should not overflow horizontally`);
+        await reset.click();
+      }
+      // Verify phone bottom sheet works with submenu switching in peek and expanded states
+      if (width === 390) {
+        await visit(page, "main", "hokkaido");
+        const handle = profile.getByRole("button", {name:/profile sheet/i});
+        assert.equal(await handle.isVisible(), true);
+        await profile.getByRole("tab", {name:"Specialties"}).click();
+        assert.equal(await profile.getByRole("tab", {name:"Specialties"}).getAttribute("aria-selected"), "true");
+        assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
+        await handle.click();
+        assert.equal(await handle.getAttribute("aria-expanded"), "true");
+        await profile.getByRole("tab", {name:"Transport"}).click();
+        assert.equal(await profile.getByRole("tab", {name:"Transport"}).getAttribute("aria-selected"), "true");
+        assert.equal(await profile.getByRole("tabpanel").isVisible(), true);
+        assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
+        await profile.getByRole("tab", {name:"Natural resources"}).click();
+        assert.equal(await profile.getByRole("tab", {name:"Natural resources"}).getAttribute("aria-selected"), "true");
+        assert.equal(await profile.getByRole("tabpanel").isVisible(), true);
+        assert.equal(await profile.evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
         await reset.click();
       }
     }
+
+    assert.deepEqual(errors, [], `Unexpected runtime or network errors: ${errors.join(", ")}`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
