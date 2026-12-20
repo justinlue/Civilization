@@ -357,6 +357,324 @@ async function dispatchTouch(cdp, type, touchPoints) {
     );
     await motionPage.close();
 
+    // Slice 7 (Ticket 12): Submenu ARIA tablist/tab/tabpanel semantics & visible focus
+    const subPage = await browser.newPage({offline:true,reducedMotion:"reduce",viewport:{width:1280,height:800}});
+    subPage.setDefaultTimeout(2000);
+    subPage.on("pageerror", e => errors.push(e.message));
+    subPage.on("request", r => { if (!r.url().startsWith("file:")) errors.push(r.url()); });
+    await subPage.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
+
+    const subHokkaido = subPage.getByLabel("北海道",{exact:true});
+    await subHokkaido.focus();
+    await subPage.keyboard.press("Enter");
+    const subProfile = subPage.locator("#profile");
+    assert.ok(await subProfile.isVisible());
+
+    const tablist = subProfile.locator('.submenu-tabs[role="tablist"]');
+    assert.equal(await tablist.count(), 1, "Profile must expose a single submenu tablist");
+    assert.equal(await tablist.getAttribute("aria-label"), "Profile categories");
+    assert.equal(await tablist.getAttribute("aria-orientation"), "horizontal");
+
+    const initMeta = await subProfile.evaluate(() => {
+      const tabs = [...document.querySelectorAll('.submenu-tabs [role="tab"]')].map(el => ({
+        id: el.id,
+        key: el.dataset.submenuTab,
+        type: el.getAttribute("type"),
+        selected: el.getAttribute("aria-selected"),
+        controls: el.getAttribute("aria-controls"),
+        tabindex: el.getAttribute("tabindex"),
+        label: (el.getAttribute("aria-label") || el.textContent || "").trim(),
+      }));
+      const panel = document.querySelector('.submenu-panel[role="tabpanel"]');
+      const labelId = panel?.getAttribute("aria-labelledby");
+      return {
+        tabs,
+        panel: panel ? {
+          id: panel.id,
+          labelledby: labelId,
+          tabindex: panel.getAttribute("tabindex"),
+          labelText: labelId ? (document.getElementById(labelId)?.textContent || "").trim() : "",
+          contentText: panel.querySelector(".submenu-content")?.textContent?.trim() || "",
+        } : null,
+      };
+    });
+    assert.ok(initMeta.tabs.length >= 2, "Submenu must have multiple entries");
+    assert.equal(initMeta.tabs[0].key, "attractions", "Fresh load must default to Attractions");
+    assert.equal(initMeta.tabs[0].selected, "true");
+    assert.equal(initMeta.tabs[0].tabindex, "0");
+    assert.equal(initMeta.tabs[0].id, "tab-attractions");
+    assert.equal(initMeta.tabs[0].controls, "panel-attractions");
+    for (const [idx, t] of initMeta.tabs.entries()) {
+      assert.equal(t.type, "button", `Tab ${t.key} must be type="button"`);
+      assert.equal(t.id, `tab-${t.key}`);
+      assert.equal(t.controls, `panel-${t.key}`);
+      assert.ok(t.label.length > 0, `Tab ${t.key} must have an accessible name`);
+      if (idx > 0) {
+        assert.equal(t.selected, "false", `Inactive tab ${t.key} must have aria-selected="false"`);
+        assert.equal(t.tabindex, "-1", `Inactive tab ${t.key} must have tabindex="-1"`);
+      }
+    }
+    assert.ok(initMeta.panel, "Profile must expose a submenu tabpanel");
+    assert.equal(initMeta.panel.id, initMeta.tabs[0].controls);
+    assert.equal(initMeta.panel.labelledby, initMeta.tabs[0].id);
+    assert.equal(initMeta.panel.tabindex, "0", "Active tabpanel must be focusable (tabindex=0)");
+    assert.ok(initMeta.panel.labelText.length > 0, "Tabpanel must have accessible name via aria-labelledby");
+
+    // Slice 8 (Ticket 12): Manual-activation keyboard navigation & roving tabindex
+    const tabKeys = initMeta.tabs.map(t => t.key);
+    const lastIdx = tabKeys.length - 1;
+    const readTabState = () => subProfile.evaluate(() => {
+      const active = document.activeElement;
+      const tabs = [...document.querySelectorAll('.submenu-tabs [role="tab"]')].map(el => ({
+        key: el.dataset.submenuTab,
+        selected: el.getAttribute("aria-selected"),
+        tabindex: el.getAttribute("tabindex"),
+      }));
+      const panel = document.querySelector('.submenu-panel[role="tabpanel"]');
+      const focusStyle = active ? {
+        outlineStyle: getComputedStyle(active).outlineStyle,
+        outlineWidth: parseFloat(getComputedStyle(active).outlineWidth) || 0,
+        outlineColor: getComputedStyle(active).outlineColor,
+        matchesFocusVisible: active.matches(":focus-visible"),
+      } : null;
+      return {
+        focusedKey: active?.dataset?.submenuTab || null,
+        focusedRole: active?.getAttribute("role") || null,
+        focusStyle,
+        tabs,
+        panelId: panel?.id || null,
+        panelLabelledBy: panel?.getAttribute("aria-labelledby") || null,
+        panelContent: panel?.querySelector(".submenu-content")?.textContent?.trim() || "",
+      };
+    });
+
+    await subProfile.locator(`[data-submenu-tab="${tabKeys[0]}"]`).focus();
+    // ArrowRight moves focus & roving tabindex without changing active selection
+    await subPage.keyboard.press("ArrowRight");
+    let st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[1], "ArrowRight should move focus to next tab");
+    assert.equal(st.focusStyle.matchesFocusVisible, true, "Focused tab must match :focus-visible");
+    assert.ok(st.focusStyle.outlineStyle !== "none" && st.focusStyle.outlineWidth >= 2,
+      `Focused tab must show visible outline, got ${JSON.stringify(st.focusStyle)}`);
+    assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === 1 ? "0" : "-1"));
+    assert.deepEqual(st.tabs.map(t => t.selected), tabKeys.map((_, i) => i === 0 ? "true" : "false"),
+      "ArrowRight must NOT prematurely activate the focused tab");
+    assert.equal(st.panelLabelledBy, `tab-${tabKeys[0]}`);
+
+    // ArrowLeft wraps from index 0 to last tab
+    await subPage.keyboard.press("ArrowLeft");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[0], "ArrowLeft should return to first tab");
+    await subPage.keyboard.press("ArrowLeft");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[lastIdx], "ArrowLeft from first tab should wrap to last tab");
+    assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === lastIdx ? "0" : "-1"));
+    assert.deepEqual(st.tabs.map(t => t.selected), tabKeys.map((_, i) => i === 0 ? "true" : "false"));
+
+    // Home jumps focus to first tab; End jumps focus to last tab without changing selection
+    await subPage.keyboard.press("Home");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[0], "Home should move focus to first tab");
+    await subPage.keyboard.press("End");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[lastIdx], "End should move focus to last tab");
+    assert.equal(st.panelLabelledBy, `tab-${tabKeys[0]}`);
+
+    // Tab leaves tablist -> focusout resets roving tabindex to active tab; panel receives visible focus
+    await subPage.keyboard.press("Tab");
+    st = await readTabState();
+    assert.equal(st.focusedRole, "tabpanel", "Tab from submenu tablist should move focus to active tabpanel");
+    assert.equal(st.focusStyle.matchesFocusVisible, true, "Focused tabpanel must match :focus-visible");
+    assert.ok(st.focusStyle.outlineStyle !== "none" && st.focusStyle.outlineWidth >= 2,
+      `Focused tabpanel must show visible outline, got ${JSON.stringify(st.focusStyle)}`);
+    assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === 0 ? "0" : "-1"),
+      "focusout from tablist must restore tabindex=0 to the active tab");
+
+    // Shift+Tab returns to active tab (index 0); ArrowRight + Enter activates tab 1
+    await subPage.keyboard.press("Shift+Tab");
+    assert.equal((await readTabState()).focusedKey, tabKeys[0]);
+    await subPage.keyboard.press("ArrowRight");
+    await subPage.keyboard.press("Enter");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[1], "Enter must keep focus on the newly selected tab");
+    assert.equal(st.focusStyle.matchesFocusVisible, true, "Selected tab must retain :focus-visible after Enter");
+    assert.deepEqual(st.tabs.map(t => t.selected), tabKeys.map((_, i) => i === 1 ? "true" : "false"));
+    assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === 1 ? "0" : "-1"));
+    assert.equal(st.panelId, `panel-${tabKeys[1]}`);
+    assert.equal(st.panelLabelledBy, `tab-${tabKeys[1]}`);
+    assert.notEqual(st.panelContent, initMeta.panel.contentText, "Activating tab 1 must change panel content");
+    const tab1Content = st.panelContent;
+
+    // ArrowRight + Space activates next tab (wraps dynamically if count === 2)
+    const nextIdx = 2 % tabKeys.length;
+    await subPage.keyboard.press("ArrowRight");
+    await subPage.keyboard.press(" ");
+    st = await readTabState();
+    assert.equal(st.focusedKey, tabKeys[nextIdx], "Space must keep focus on the newly selected tab");
+    assert.equal(st.focusStyle.matchesFocusVisible, true, "Selected tab must retain :focus-visible after Space");
+    assert.deepEqual(st.tabs.map(t => t.selected), tabKeys.map((_, i) => i === nextIdx ? "true" : "false"));
+    assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === nextIdx ? "0" : "-1"));
+    assert.equal(st.panelId, `panel-${tabKeys[nextIdx]}`);
+    assert.equal(st.panelLabelledBy, `tab-${tabKeys[nextIdx]}`);
+    assert.notEqual(st.panelContent, tab1Content, "Activating next tab via Space must change panel content");
+
+    // Slice 9 (Ticket 12): Reduced-motion durations & selection persistence across Prefectures
+    const motionDurations = await subProfile.evaluate(() => {
+      const els = [...document.querySelectorAll(".submenu-tab, .submenu-panel")];
+      return els.map(el => ({
+        sel: el.id || el.className,
+        transition: getComputedStyle(el).transitionDuration,
+        animation: getComputedStyle(el).animationDuration,
+      }));
+    });
+    for (const d of motionDurations) {
+      assert.ok(d.transition.split(",").every(v => parseFloat(v) === 0),
+        `Expected 0s transitionDuration under reduced-motion for ${d.sel}, got ${d.transition}`);
+      assert.ok(d.animation.split(",").every(v => parseFloat(v) === 0),
+        `Expected 0s animationDuration under reduced-motion for ${d.sel}, got ${d.animation}`);
+    }
+
+    // Select a non-default tab (last tab) and verify it persists everywhere
+    const persistedKey = tabKeys[lastIdx];
+    await subProfile.locator(`[data-submenu-tab="${persistedKey}"]`).click();
+    const hokkaidoPersistedContent = (await readTabState()).panelContent;
+
+    // 1. Switch Prefecture via keyboard Enter on Aomori
+    const subAomori = subPage.getByLabel("青森県",{exact:true});
+    await subAomori.focus();
+    await subPage.keyboard.press("Enter");
+    st = await readTabState();
+    assert.ok((await subProfile.innerText()).includes("青森県"));
+    assert.equal(st.panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist across keyboard Prefecture change");
+    assert.notEqual(st.panelContent, hokkaidoPersistedContent, "Panel content must update for new Prefecture");
+    const aomoriPersistedContent = st.panelContent;
+
+    // 2. Switch Prefecture via inset click on Okinawa
+    const subOkinawa = subPage.locator('#okinawa path[data-id="okinawa"]');
+    const [okX, okY] = await point(subOkinawa);
+    await subPage.mouse.click(okX, okY);
+    await subPage.waitForTimeout(320);
+    st = await readTabState();
+    assert.ok((await subProfile.innerText()).includes("沖縄県"));
+    assert.equal(st.panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist across inset click");
+    assert.notEqual(st.panelContent, aomoriPersistedContent, "Panel content must update for Okinawa");
+
+    // 3. Visit a city card and return via Back to profile
+    await subProfile.locator(".cities button").first().click();
+    await subProfile.getByRole("button",{name:"Back to profile"}).click();
+    st = await readTabState();
+    assert.equal(st.panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist after Back to profile");
+
+    // 4. Close via Escape (while focused on a submenu tab), ×, and Reset view -> reopen preserves selected tab
+    await subProfile.locator(`[data-submenu-tab="${persistedKey}"]`).focus();
+    await subPage.keyboard.press("Escape");
+    assert.ok(await subProfile.isHidden(), "Escape from submenu tab must still close profile");
+    await subHokkaido.focus();
+    await subPage.keyboard.press("Enter");
+    assert.equal((await readTabState()).panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist after Escape close");
+
+    await subProfile.getByRole("button",{name:"Close profile"}).click();
+    assert.ok(await subProfile.isHidden());
+    await subAomori.focus();
+    await subPage.keyboard.press("Enter");
+    assert.equal((await readTabState()).panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist after × close");
+
+    await subPage.getByRole("button",{name:"Reset view"}).click();
+    assert.ok(await subProfile.isHidden());
+    await subHokkaido.focus();
+    await subPage.keyboard.press("Enter");
+    assert.equal((await readTabState()).panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist after Reset view");
+
+    // Verify map click also persists selected tab (click Kyoto or Osaka or Aomori? Use Miyagi/Iwate/Akita - safe mainland)
+    await subPage.getByRole("button",{name:"Reset view"}).click();
+    await subPage.waitForTimeout(50);
+    await subHokkaido.focus();
+    await subPage.keyboard.press("Enter");
+    const [aoX, aoY] = await point(subAomori);
+    await subPage.mouse.click(aoX, aoY);
+    await subPage.waitForTimeout(320);
+    assert.ok((await subProfile.innerText()).includes("青森県"));
+    assert.equal((await readTabState()).panelLabelledBy, `tab-${persistedKey}`, "Selected tab must persist across map click");
+
+    await subPage.close();
+
+    // Slice 10 (Ticket 12): Touch tap submenu inside 390x844 phone bottom sheet (peek & expanded)
+    await page.getByRole("button",{name:"Reset view"}).click();
+    await hokkaido.focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await mobileProfile.isVisible());
+    assert.equal(await handle.getAttribute("aria-expanded"), "false");
+
+    const checkMobileSubmenu = async (expectedExpanded, label) => {
+      const info = await mobileProfile.evaluate(() => {
+        const prof = document.querySelector("#profile");
+        const tabs = [...prof.querySelectorAll('[role="tab"]')].map(el => {
+          const r = el.getBoundingClientRect();
+          return {
+            key: el.dataset.submenuTab,
+            selected: el.getAttribute("aria-selected"),
+            height: r.height,
+            width: r.width,
+            name: (el.getAttribute("aria-label") || el.textContent || "").trim(),
+          };
+        });
+        const panel = prof.querySelector('[role="tabpanel"]');
+        const labelId = panel?.getAttribute("aria-labelledby");
+        return {
+          docOverflow: document.documentElement.scrollWidth > window.innerWidth,
+          profileOverflow: prof.scrollWidth > prof.clientWidth,
+          tabs,
+          panelLabelledBy: labelId,
+          panelName: labelId ? (document.getElementById(labelId)?.textContent || "").trim() : "",
+          panelContent: panel?.querySelector(".submenu-content")?.textContent?.trim() || "",
+        };
+      });
+      assert.equal(info.docOverflow, false, `${label}: no horizontal document overflow at 390px`);
+      assert.equal(info.profileOverflow, false, `${label}: no horizontal #profile overflow at 390px`);
+      assert.ok(info.panelName.length > 0, `${label}: tabpanel must have accessible name`);
+      for (const t of info.tabs) {
+        assert.ok(t.name.length > 0, `${label}: tab ${t.key} must have accessible name`);
+        assert.ok(t.height >= 36, `${label}: tab ${t.key} touch target height should be >= 36px, got ${t.height}`);
+      }
+      assert.equal(await handle.getAttribute("aria-expanded"), String(expectedExpanded),
+        `${label}: sheet expanded state must stay ${expectedExpanded}`);
+      return info;
+    };
+
+    const peekInfo0 = await checkMobileSubmenu(false, "mobile peek initial");
+    const mobileKeys = peekInfo0.tabs.map(t => t.key);
+    assert.equal(peekInfo0.panelLabelledBy, `tab-${mobileKeys[0]}`);
+
+    // Touch-tap second tab in peek state
+    await mobileProfile.locator(`[data-submenu-tab="${mobileKeys[1]}"]`).tap();
+    const peekInfo1 = await checkMobileSubmenu(false, "mobile peek after tap");
+    assert.equal(peekInfo1.panelLabelledBy, `tab-${mobileKeys[1]}`);
+    assert.notEqual(peekInfo1.panelContent, peekInfo0.panelContent);
+
+    // Expand bottom sheet and touch-tap last tab
+    await handle.tap();
+    assert.equal(await handle.getAttribute("aria-expanded"), "true");
+    const lastMobileKey = mobileKeys[mobileKeys.length - 1];
+    await mobileProfile.locator(`[data-submenu-tab="${lastMobileKey}"]`).tap();
+    const expInfo = await checkMobileSubmenu(true, "mobile expanded after tap");
+    assert.equal(expInfo.panelLabelledBy, `tab-${lastMobileKey}`);
+    if (lastMobileKey !== mobileKeys[1]) {
+      assert.notEqual(expInfo.panelContent, peekInfo1.panelContent);
+    }
+
+    // Sheet handle drag-collapse still works cleanly after tapping submenu tabs
+    hb = await handle.boundingBox();
+    hx = hb.x + hb.width / 2; hy = hb.y + hb.height / 2;
+    await dispatchTouch(cdp, "touchStart", [{x:hx,y:hy,id:21}]);
+    for (const dy of [30, 60, 90]) {
+      await dispatchTouch(cdp, "touchMove", [{x:hx,y:hy+dy,id:21}]);
+    }
+    await dispatchTouch(cdp, "touchEnd", [{x:hx,y:hy+90,id:21}]);
+    assert.equal(await handle.getAttribute("aria-expanded"), "false",
+      "Swipe down on sheet handle must still collapse sheet after submenu taps");
+    assert.equal((await checkMobileSubmenu(false, "mobile collapsed after swipe")).panelLabelledBy,
+      `tab-${lastMobileKey}`, "Selected tab must persist when sheet collapses");
+
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

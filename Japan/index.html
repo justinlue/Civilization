@@ -61,6 +61,7 @@ body:has(#profile:not([hidden])) :is(#legend,.sea){display:none}
 #profile .submenu-tab{padding:5px 9px;font-size:12px;font-weight:800;border:var(--edge);border-radius:10px;background:white;color:var(--ink);line-height:1.2}
 #profile .submenu-tab:hover{background:#fff2c1}
 #profile .submenu-tab[aria-selected=true]{background:#ffe589;box-shadow:0 2px var(--ink)}
+#profile .submenu-tab:focus-visible,.submenu-panel:focus-visible{outline:3px solid #c94700;outline-offset:2px}
 .submenu-panel{background:white;border:var(--edge);border-radius:12px;padding:10px}
 .submenu-art{border-radius:8px;overflow:hidden;border:1.5px solid #183d5930;margin-bottom:8px}
 .submenu-art svg{display:block;width:100%;height:auto}
@@ -82,7 +83,7 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
   #profile .sheet-handle{display:flex;justify-content:center;align-items:center;width:100%;height:28px;margin:-4px 0 6px;padding:0;border:0;background:transparent;touch-action:none;cursor:grab}
   #profile .sheet-handle:hover{background:transparent}
   #profile .sheet-handle span{width:44px;height:5px;border-radius:99px;background:#183d5955}
-  #profile .submenu-tab{padding:6px 10px}
+  #profile .submenu-tab{min-height:36px;padding:7px 11px;touch-action:manipulation}
   .submenu-panel{padding:9px}
   body:has(#profile:not([hidden])) .inset svg{height:clamp(75px,14vh,155px)}
   body:has(#profile:not([hidden])) #bonin{bottom:calc(5% + clamp(75px,14vh,155px) + 38px)}
@@ -90,6 +91,9 @@ body:has(#profile:not([hidden])) .inset .labels{display:none}
 }
 @media(max-width:900px) and (prefers-reduced-motion:no-preference){
   #profile{transition:top .24s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .submenu-tab,.submenu-panel{transition:none;animation:none}
 }
 header button,#album button{cursor:pointer;color:inherit;border:var(--edge);border-radius:13px;box-shadow:0 3px var(--ink);font:inherit;padding:7px 14px;white-space:nowrap;line-height:1.15}
 header button small{display:block;letter-spacing:1px}
@@ -568,8 +572,8 @@ function submenuHtml(pref) {
     return `<button type="button" class="submenu-tab" role="tab" id="tab-${entry.id}" data-submenu-tab="${entry.id}" aria-selected="${selected}" aria-controls="panel-${entry.id}" tabindex="${selected ? 0 : -1}">${entry.label}</button>`;
   }).join('');
   return `<div class="submenu">
-    <div class="submenu-tabs" role="tablist" aria-label="Profile categories">${tabs}</div>
-    <div class="submenu-panel" role="tabpanel" id="panel-${current.id}" aria-labelledby="tab-${current.id}">
+    <div class="submenu-tabs" role="tablist" aria-label="Profile categories" aria-orientation="horizontal">${tabs}</div>
+    <div class="submenu-panel" role="tabpanel" id="panel-${current.id}" aria-labelledby="tab-${current.id}" tabindex="0">
       <div class="submenu-art">${renderIllustration(pref, current)}</div>
       <p class="submenu-desc" lang="ja">${current.getDescription(pref)}</p>
       <div class="submenu-content" lang="ja">${current.getContent(pref)}</div>
@@ -645,6 +649,12 @@ function bindSheetHandle() {
     setSheetExpanded(!profile.classList.contains('expanded'));
   });
 }
+function selectSubmenuTab(pref, id) {
+  activeSubmenuId = id;
+  const scrollY = profile.scrollTop;
+  showProfile(pref, true);
+  profile.scrollTop = scrollY;
+}
 function showProfile(pref, focusTab = false) {
   profile.hidden = false;
   profile.innerHTML = `${sheetHandleHtml()}<button class="close" aria-label="Close profile">×</button>
@@ -655,14 +665,48 @@ function showProfile(pref, focusTab = false) {
     <div class="cities">${pref.cities.map(c=>`<button>${c.capital?'★ ':''}${c.kanji}<em>${c.romaji}</em></button>`).join('')}</div>`;
   bindSheetHandle();
   profile.querySelector('.close').onclick = resetView;
-  profile.querySelectorAll('[data-submenu-tab]').forEach(tab => {
-    tab.onclick = () => {
-      activeSubmenuId = tab.dataset.submenuTab;
-      const scrollY = profile.scrollTop;
-      showProfile(pref, true);
-      profile.scrollTop = scrollY;
-    };
-  });
+  const tablist = profile.querySelector('.submenu-tabs');
+  const tabs = [...profile.querySelectorAll('[data-submenu-tab]')];
+  function setRovingFocus(targetTab) {
+    for (const t of tabs) t.setAttribute('tabindex', t === targetTab ? '0' : '-1');
+    targetTab?.focus();
+  }
+  for (const tab of tabs) {
+    tab.onclick = () => selectSubmenuTab(pref, tab.dataset.submenuTab);
+  }
+  if (tablist) {
+    tablist.addEventListener('keydown', e => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        e.stopPropagation();
+        setRovingFocus(tabs[(idx + 1) % tabs.length]);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        e.stopPropagation();
+        setRovingFocus(tabs[(idx - 1 + tabs.length) % tabs.length]);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        e.stopPropagation();
+        setRovingFocus(tabs[0]);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        e.stopPropagation();
+        setRovingFocus(tabs[tabs.length - 1]);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        selectSubmenuTab(pref, tabs[idx].dataset.submenuTab);
+      }
+    });
+    tablist.addEventListener('focusout', e => {
+      if (tablist.contains(e.relatedTarget)) return;
+      for (const t of tabs) {
+        t.setAttribute('tabindex', t.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+      }
+    });
+  }
   profile.querySelectorAll('.cities button').forEach((button,i)=>{
     button.onclick = ()=>showCity(pref.cities[i]);
   });
