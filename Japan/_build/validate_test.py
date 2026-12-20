@@ -22,6 +22,10 @@ def load_fixture():
             'specialties': f"{p['kanji']}で親しまれる名物や特産品を紹介します。",
             'transport': f"{p['kanji']}への主なアクセスと移動手段を紹介します。",
         }
+        p['landscapes'] = {
+            'description': f"{p['kanji']}ならではの海や山の景観が広がります。",
+            'items': [f"{p['kanji']}の海岸", f"{p['kanji']}の山並み"],
+        }
     return prefs, views
 
 
@@ -64,6 +68,57 @@ class EntryDescriptionsValidationTest(unittest.TestCase):
             with self.subTest(bad=bad):
                 prefs, views = load_fixture()
                 prefs[0]['entryDescriptions']['attractions'] = bad
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+
+class LandscapesValidationTest(unittest.TestCase):
+    def test_valid_landscapes_with_two_or_three_items_pass(self):
+        prefs, views = load_fixture()
+        prefs[0]['landscapes']['items'] = ['景観A', '景観B']
+        prefs[1]['landscapes']['items'] = ['景観C', '景観D', '景観E']
+        count = validate(prefs, views)
+        self.assertGreater(count, 0)
+
+    def test_missing_landscapes_fails(self):
+        prefs, views = load_fixture()
+        del prefs[0]['landscapes']
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_non_dict_landscapes_fails(self):
+        prefs, views = load_fixture()
+        prefs[0]['landscapes'] = ['景観A', '景観B']
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_missing_empty_or_placeholder_description_fails(self):
+        for bad in (None, '', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+            with self.subTest(bad=bad):
+                prefs, views = load_fixture()
+                if bad is None:
+                    del prefs[0]['landscapes']['description']
+                else:
+                    prefs[0]['landscapes']['description'] = bad
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+    def test_invalid_items_collection_or_count_fails(self):
+        for bad in (None, '景観A・景観B', [], ['景観A'], ['景観A', '景観B', '景観C', '景観D']):
+            with self.subTest(bad=bad):
+                prefs, views = load_fixture()
+                if bad is None:
+                    del prefs[0]['landscapes']['items']
+                else:
+                    prefs[0]['landscapes']['items'] = bad
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+    def test_empty_or_placeholder_item_fails(self):
+        for bad in ('', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+            with self.subTest(bad=bad):
+                prefs, views = load_fixture()
+                prefs[0]['landscapes']['items'] = ['景観A', bad]
                 with self.assertRaises(ValueError):
                     validate(prefs, views)
 
