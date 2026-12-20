@@ -9,6 +9,7 @@ const EXPECTED_TABS = [
   {name: "Attractions", key: "attractions", getDescription: p => p.entryDescriptions.attractions, getItems: p => p.spots},
   {name: "Specialties", key: "specialties", getDescription: p => p.entryDescriptions.specialties, getItems: p => p.foods},
   {name: "Transport", key: "transport", getDescription: p => p.entryDescriptions.transport, getItems: p => [p.access]},
+  {name: "Landscapes", key: "landscapes", getDescription: p => p.landscapes.description, getItems: p => p.landscapes.items},
   {name: "Natural resources", key: "naturalResources", getDescription: p => p.naturalResources.description, getItems: p => p.naturalResources.items},
 ];
 
@@ -22,7 +23,7 @@ async function assertInlineSvg(panel, label, expectedArt) {
   }
   const html = await svg.first().evaluate(el => el.outerHTML);
   assert.equal(/<img\b|data:|href\s*=\s*["']https?:|url\(/i.test(html), false,
-    `${label}: SVG must not reference external or raster/base64 assets or url(...)`);
+    `${label}: SVG must not reference external, raster/base64, or url() assets`);
   assert.equal(await panel.locator("img").count(), 0, `${label}: panel must not contain <img>`);
   return html;
 }
