@@ -1,0 +1,245 @@
+<style>
+#profile {
+  position:fixed; inset:76px 10px 12px auto; width:340px; z-index:9;
+  box-sizing:border-box; overflow:auto; overscroll-behavior:contain;
+  background:var(--paper,#fffdf4); color:var(--ink,#153656); padding:16px;
+  border:2px solid; border-radius:22px; box-shadow:0 5px 0 #153656,0 12px 24px #15365630;
+  font:15px/1.42 system-ui,sans-serif;
+}
+#profile button { cursor:pointer; font:inherit; font-weight:700; color:inherit; background:white;
+  border:1.5px solid; padding:6px 9px; border-radius:14px; min-height:36px }
+#profile button:hover { background:#ffefbb }
+#profile :focus-visible { outline:3px solid #005fc4; outline-offset:2px }
+#profile h2 { font-size:26px; line-height:1.1; margin:4px 0; letter-spacing:-.6px }
+#profile p { margin:6px 0 12px }
+#profile small { font-weight:800; letter-spacing:1px; color:#a33433 }
+#profile-close { float:right; width:36px }
+#city-list { display:flex; gap:5px; flex-wrap:wrap; font-size:13px; margin:6px 0 16px }
+#city-list .capital { background:#ffdf80 }
+#profile [role=tablist] { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; font-size:13px }
+#profile [role=tab] { flex:auto; padding:5px; border-color:#a2b5b9; border-radius:10px }
+#profile [aria-selected=true] { color:white; background:#153656; border-color:#153656 }
+#state-entry svg { display:block; width:100%; border-radius:14px; margin-bottom:10px }
+#state-entry ul { margin:0; padding-left:21px }
+#state-entry li { margin-bottom:7px }
+#state-entry li::marker { color:#ce473e }
+#markers .city { cursor:pointer; pointer-events:all; outline:none }
+#markers .city:hover .pin, #markers .city:focus-visible .pin, #markers [aria-pressed=true] .pin {
+  stroke:#b22520; stroke-width:4
+}
+#city-list [aria-pressed=true] { box-shadow:0 0 0 2px #ce473e }
+#city-card { background:#fff3ce; padding:10px 12px; border-radius:14px; margin:0 0 14px; font-size:14px }
+#city-card h3 { margin:0 0 6px }
+#city-card button { float:right }
+@media (max-width:760px) {
+  #profile { inset:auto 0 0; width:100%; height:45vh; border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
+}
+</style>
+<aside hidden id="profile" aria-labelledby="state-name">
+  <button id="profile-close" aria-label="Back to map">✕</button>
+  <small id="state-region"></small>
+  <h2 id="state-name"></h2>
+  <p id="state-tagline"></p>
+  <small>Popular cities · ★ Capital</small>
+  <div id="city-list"></div>
+  <section hidden id="city-card" aria-live="polite"></section>
+  <div role="tablist" aria-label="Explore the state"></div>
+  <div id="state-entry" role="tabpanel" tabindex="0"></div>
+</aside>
+<script>
+(() => {
+  const panel = document.querySelector('#profile');
+  const entry = panel.querySelector('#state-entry');
+  const cities = panel.querySelector('#city-list');
+  const categories = [
+    ['attractions','Attractions','Sights to put on your itinerary',
+      '<rect x="109" y="35" width="82" height="48" rx="8" fill="#f95e4c"/><path d="M130 35l6-11h28l6 11" fill="#fff6dd"/><circle cx="150" cy="59" r="20" fill="#fff6dd"/><circle cx="150" cy="59" r="13" fill="#366d8b"/><circle cx="145" cy="54" r="4" fill="white" stroke="none"/><path d="M177 45h6"/>'],
+    ['specialties','Specialties','Local favorites to look for',
+      '<path d="M114 54q36-65 72 0" fill="none"/><path d="M104 48h92l-12 36h-68z" fill="#ffba42"/><path d="M128 58l3 16m19-16v16m22-16l-3 16M101 48h98" /><path d="M169 46q-17-12-1-24q23 4 10 24M123 47l15-24q7-10 15-3t-4 15l-9 12" fill="#fc7453"/><path d="M172 24l6-10m-46 17l6 4"/>'],
+    ['transport','Transport','Getting there and around',
+      '<rect x="93" y="28" width="114" height="49" rx="13" fill="#ffbb48"/><path d="M101 38h98v19h-98z" fill="#faffff"/><path d="M123 38v19m26-19v19m26-19v19M95 66h110"/><circle cx="118" cy="77" r="10" fill="white"/><circle cx="182" cy="77" r="10" fill="white"/>'],
+    ['landscapes','Landscapes','Scenery worth a detour',
+      '<path d="M77 84l46-53 46 53z" fill="#68afb1"/><path d="M113 84l52-70 58 70z" fill="#4585a2"/><path d="M143 44l22-30 25 30-15-4-8 11-10-11z" fill="white"/>'],
+    ['resources','Natural resources','What shapes the land',
+      '<path d="M83 85h132M129 81V39m34 42V29" fill="none"/><path d="M129 25l-26 43h52z" fill="#8dc35f"/><path d="M163 12l-21 33h10l-19 24h60l-18-24h9z" fill="#48b494"/><path d="M205 40q-27 34 0 34t0-34" fill="#66caff"/>']
+  ];
+  const tablist = panel.querySelector('[role=tablist]');
+  let state, active = 0;
+  function postcard(art) {
+    const hue = Object.keys(profiles).indexOf(state.id) * 137.5;
+    return `<svg viewBox="0 0 300 102" aria-hidden="true" style="background:hsl(${hue} 80% 84%)">
+      <circle cx="230" cy="36" r="22" fill="#ffdf67"/>
+      <path fill="white" d="M18 49a14 14 0 0 1 16-14a20 20 0 0 1 38-3a16 16 0 0 1 19 17zM246 25q6-13 13-8q12-21 26 8z"/>
+      <path fill="hsl(${hue} 46% 59%)" d="M0 57Q50 43 110 83T300 52V102H0Z"/>
+      <path fill="hsl(${hue} 42% 43%)" d="M0 75Q90 98 185 72T300 91V102H0Z"/>
+      <g stroke="#153656" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${art}</g>
+      <g transform="translate(257 72) rotate(-12)" fill="#fffdf4" stroke="#153656" stroke-width="2">
+        <circle r="22"/><circle r="18" fill="none" stroke-dasharray="2 2"/>
+        <text text-anchor="middle" y="5" stroke="none" fill="#153656" font-size="14" font-weight="900">${state.id}</text>
+      </g></svg>`;
+  }
+  function showCategory(index) {
+    active = index;
+    const [key,,caption,art] = categories[index];
+    for (const [i,tab] of [...tablist.children].entries()) {
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.setAttribute('aria-selected', i === index);
+    }
+    entry.setAttribute('aria-labelledby','tab-' + key);
+    entry.innerHTML = postcard(art);
+    const intro = document.createElement('p');
+    intro.textContent = caption + ' in ' + state.name;
+    entry.append(intro);
+    const list = document.createElement('ul');
+    for (const item of [state[key]].flat()) {
+      const row = document.createElement('li');
+      if (typeof item === 'string') row.textContent = item;
+      else {
+        const title = document.createElement('strong');
+        title.textContent = item.name;
+        row.append(title,' — ',item.description);
+      }
+      list.append(row);
+    }
+    entry.append(list);
+  }
+  categories.forEach(([key,label],i) => {
+    const tab = document.createElement('button');
+    tab.id = 'tab-' + key;
+    tab.textContent = label;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',entry.id);
+    tab.onclick = () => showCategory(i);
+    tab.onkeydown = event => {
+      const n = categories.length;
+      const next = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      showCategory(next);
+      tablist.children[next].focus();
+    };
+    tablist.append(tab);
+  });
+  const markers = document.querySelector('#markers');
+  const card = panel.querySelector('#city-card');
+  function showCity(index) {
+    for (const group of [cities,markers]) {
+      [...group.children].forEach((child,i) => child.setAttribute('aria-pressed', i === index));
+    }
+    card.hidden = index === -1;
+    card.replaceChildren();
+    if (card.hidden) return;
+    const city = state.cities[index];
+    const close = document.createElement('button');
+    close.textContent = '✕';
+    close.setAttribute('aria-label','Close city');
+    close.onclick = () => {
+      showCity(-1);
+      cities.children[index].focus();
+    };
+    const heading = document.createElement('h3');
+    heading.textContent = city.name + (city.capital ? ' ★ Capital' : '');
+    card.append(close,heading);
+    for (const [label,value] of [['Visit',city.attractions.join(' • ')],['Try',city.specialties.join(' • ')],['Travel',city.transport]]) {
+      const line = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = label;
+      line.append(title,' · ',value);
+      card.append(line);
+    }
+    card.scrollIntoView({block:'nearest'});
+  }
+
+  function resizePins(scale) {
+    if (!markers.childElementCount) return;
+    // Spread close neighbors in screen pixels, leaving the anchor at its real coordinates.
+    const pins = state.cities.map(city => {
+      const [x,y] = window.tour.project(state.id, city.lat, city.lon);
+      return {x:x*scale, y:y*scale, dx:0, dy:0};
+    });
+    for (let pass=0; pass<8; pass++) {
+      let settled = true;
+      for (const [i,a] of pins.entries()) {
+        for (const b of pins.slice(i+1)) {
+          const x = b.x+b.dx-a.x-a.dx, y = b.y+b.dy-a.y-a.dy;
+          const d = Math.hypot(x,y);
+          if (d >= 35) continue;
+          const move = (36-d)/2;
+          const dx = d ? x/d*move : move, dy = d ? y/d*move : 0;
+          a.dx -= dx; a.dy -= dy;
+          b.dx += dx; b.dy += dy;
+          settled = false;
+        }
+      }
+      if (settled) break;
+    }
+    pins.forEach(({dx,dy},i) => {
+      const group = markers.children[i].firstElementChild;
+      group.setAttribute('transform','scale(' + 1/scale + ')');
+      group.firstElementChild.setAttribute('d',`M0 0L${dx} ${dy}`);
+      group.lastElementChild.setAttribute('transform',`translate(${dx} ${dy})`);
+    });
+  }
+  window.addEventListener('tour:zoom', event => resizePins(event.detail.scale));
+  function addMarker(city,index) {
+    const marker = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const [x,y] = window.tour.project(state.id, city.lat, city.lon);
+    marker.setAttribute('transform',`translate(${x} ${y})`);
+    marker.setAttribute('class','city');
+    marker.setAttribute('tabindex','0');
+    marker.setAttribute('role','button');
+    marker.setAttribute('aria-label',city.name + (city.capital ? ', capital' : ''));
+    marker.innerHTML = `<g>
+      <path stroke="#153656" stroke-width="2" pointer-events="none"/>
+      <circle r="2" fill="#153656" pointer-events="none"/>
+      <g><circle r="16" fill="transparent"/>
+      <circle class="pin" r="${city.capital ? 12 : 9}" fill="${city.capital ? '#ffdc59' : '#153656'}" stroke="white" stroke-width="2"/>
+      ${city.capital ? '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>' : '<circle r="3.5" fill="white"/>'}
+      </g>
+    </g>`;
+    const title = document.createElementNS(marker.namespaceURI,'title');
+    title.textContent = marker.getAttribute('aria-label');
+    marker.append(title);
+    marker.onclick = event => {
+      event.stopPropagation();
+      showCity(index);
+    };
+    marker.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        event.stopPropagation();
+        showCity(index);
+      }
+    };
+    markers.append(marker);
+  }
+  panel.querySelector('#profile-close').onclick = () => window.tour.reset();
+  window.addEventListener('tour:reset', () => {
+    markers.replaceChildren();
+    panel.hidden = true;
+    document.body.classList.remove('profile-open');
+  });
+  window.addEventListener('tour:select', ({detail:{id}}) => {
+    state = profiles[id];
+    panel.hidden = false;
+    document.body.classList.add('profile-open');
+    panel.querySelector('#state-region').textContent = id + ' / ' + state.region;
+    panel.querySelector('#state-name').textContent = state.name;
+    panel.querySelector('#state-tagline').textContent = state.tagline;
+    cities.replaceChildren();
+    markers.replaceChildren();
+    for (const [i,city] of state.cities.entries()) {
+      addMarker(city,i);
+      const button = document.createElement('button');
+      button.textContent = (city.capital ? '★ ' : '') + city.name;
+      button.classList.toggle('capital',city.capital);
+      button.onclick = () => showCity(i);
+      cities.append(button);
+    }
+    resizePins(window.tour.scale);
+    showCity(-1);
+    showCategory(active);
+    panel.scrollTop = 0;
+  });
+})();
+</script>
