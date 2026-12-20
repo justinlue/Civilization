@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Every Prefecture profile shows a selectable Profile submenu with Attractions, Specialties and Transport as entries
-- [ ] Each entry shows an inline-SVG illustration and a non-empty description alongside its existing content
-- [ ] The profile defaults to Attractions and existing content and city cards behave as before
-- [ ] Validator and profile tests pass; the app stays a single offline file with zero network requests and under the ~4 MB budget
+- [x] Every Prefecture profile shows a selectable Profile submenu with Attractions, Specialties and Transport as entries
+- [x] Each entry shows an inline-SVG illustration and a non-empty description alongside its existing content
+- [x] The profile defaults to Attractions and existing content and city cards behave as before
+- [x] Validator and profile tests pass; the app stays a single offline file with zero network requests and under the ~4 MB budget
+
+## Comments
+
+Implemented the data-driven Profile submenu (`SUBMENU_ENTRIES`), per-prefecture inline SVG generator, `entryDescriptions` across all 47 prefectures in `content_1.json`–`content_6.json`, `validate.py` + `validate_test.py` checks, and updated `profile-test.cjs`. Review fixes added per-prefecture motifs (`PREF_MOTIFS`), embedded `illustration` directly in `SUBMENU_ENTRIES`, and switched tabs in place. See `42ff57e` and `86810e5`.

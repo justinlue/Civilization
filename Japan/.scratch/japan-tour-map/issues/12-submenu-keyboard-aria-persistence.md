@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Submenu exposes tablist/tab/tabpanel semantics with roving tabindex and arrow-key navigation
-- [ ] Enter/Space selects an entry and focus is visibly shown; screen-reader labels are correct
-- [ ] Selected entry persists across Prefecture changes; fresh load defaults to Attractions
-- [ ] Touch, URL-free bottom-sheet use, reduced-motion handling and accessibility tests pass
+- [x] Submenu exposes tablist/tab/tabpanel semantics with roving tabindex and arrow-key navigation
+- [x] Enter/Space selects an entry and focus is visibly shown; screen-reader labels are correct
+- [x] Selected entry persists across Prefecture changes; fresh load defaults to Attractions
+- [x] Touch, URL-free bottom-sheet use, reduced-motion handling and accessibility tests pass
+
+## Comments
+
+Implemented full ARIA `tablist`/`tab`/`tabpanel` semantics (`aria-label="Profile submenu"`), manual-activation `ArrowLeft`/`ArrowRight`/`Home`/`End` + `Enter`/`Space` navigation with roving `tabindex` and `focusout` reset, visible `:focus-visible` outlines, cross-prefecture `activeSubmenuId` persistence, reduced-motion CSS guards, `390x844` touch sizing, and `a11y-touch-test.cjs` Slices 7–10. Review fixes switched tabs in place without wiping `#profile.innerHTML`. See `0583ca6` and `86810e5`.
