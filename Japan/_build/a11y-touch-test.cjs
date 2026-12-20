@@ -1,6 +1,7 @@
 const {chromium} = require("playwright");
 const {point} = require("./pointer.cjs");
 const {prefectures} = require("./content.json");
+const {readSubmenuState, assertReducedMotionDurations} = require("./submenu-test-helpers.cjs");
 const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
 const path = require("node:path");
@@ -372,7 +373,7 @@ async function dispatchTouch(cdp, type, touchPoints) {
 
     const tablist = subProfile.locator('.submenu-tabs[role="tablist"]');
     assert.equal(await tablist.count(), 1, "Profile must expose a single submenu tablist");
-    assert.equal(await tablist.getAttribute("aria-label"), "Profile categories");
+    assert.equal(await tablist.getAttribute("aria-label"), "Profile submenu");
     assert.equal(await tablist.getAttribute("aria-orientation"), "horizontal");
 
     const initMeta = await subProfile.evaluate(() => {
@@ -423,28 +424,16 @@ async function dispatchTouch(cdp, type, touchPoints) {
     // Slice 8 (Ticket 12): Manual-activation keyboard navigation & roving tabindex
     const tabKeys = initMeta.tabs.map(t => t.key);
     const lastIdx = tabKeys.length - 1;
-    const readTabState = () => subProfile.evaluate(() => {
-      const active = document.activeElement;
-      const tabs = [...document.querySelectorAll('.submenu-tabs [role="tab"]')].map(el => ({
-        key: el.dataset.submenuTab,
-        selected: el.getAttribute("aria-selected"),
-        tabindex: el.getAttribute("tabindex"),
-      }));
-      const panel = document.querySelector('.submenu-panel[role="tabpanel"]');
-      const focusStyle = active ? {
-        outlineStyle: getComputedStyle(active).outlineStyle,
-        outlineWidth: parseFloat(getComputedStyle(active).outlineWidth) || 0,
-        outlineColor: getComputedStyle(active).outlineColor,
-        matchesFocusVisible: active.matches(":focus-visible"),
-      } : null;
-      return {
-        focusedKey: active?.dataset?.submenuTab || null,
-        focusedRole: active?.getAttribute("role") || null,
-        focusStyle,
-        tabs,
-        panelId: panel?.id || null,
-        panelLabelledBy: panel?.getAttribute("aria-labelledby") || null,
-        panelContent: panel?.querySelector(".submenu-content")?.textContent?.trim() || "",
+    const readTabState = () => readSubmenuState(subProfile);
+
+    // Snapshot DOM element references to assert in-place tab updates preserve header/tabs/cities/listeners
+    await subProfile.evaluate(() => {
+      window.__profileDom = {
+        header: document.querySelector("#profile h2"),
+        tablist: document.querySelector("#profile .submenu-tabs"),
+        tabs: [...document.querySelectorAll('#profile .submenu-tabs [role="tab"]')],
+        cities: document.querySelector("#profile .cities"),
+        panel: document.querySelector("#profile .submenu-panel"),
       };
     });
 
@@ -503,6 +492,24 @@ async function dispatchTouch(cdp, type, touchPoints) {
     assert.equal(st.panelId, `panel-${tabKeys[1]}`);
     assert.equal(st.panelLabelledBy, `tab-${tabKeys[1]}`);
     assert.notEqual(st.panelContent, initMeta.panel.contentText, "Activating tab 1 must change panel content");
+    const domAfterEnter = await subProfile.evaluate(() => {
+      const before = window.__profileDom;
+      const tabsNow = [...document.querySelectorAll('#profile .submenu-tabs [role="tab"]')];
+      return {
+        sameHeader: before.header === document.querySelector("#profile h2"),
+        sameTablist: before.tablist === document.querySelector("#profile .submenu-tabs"),
+        sameCities: before.cities === document.querySelector("#profile .cities"),
+        samePanel: before.panel === document.querySelector("#profile .submenu-panel"),
+        sameTabs: before.tabs.length === tabsNow.length && before.tabs.every((t, i) => t === tabsNow[i]),
+      };
+    });
+    assert.deepEqual(domAfterEnter, {
+      sameHeader: true,
+      sameTablist: true,
+      sameCities: true,
+      samePanel: true,
+      sameTabs: true,
+    }, "Switching submenu tabs via Enter must update in place without replacing header/tabs/cities/panel nodes");
     const tab1Content = st.panelContent;
 
     // ArrowRight + Space activates next tab (wraps dynamically if count === 2)
@@ -519,24 +526,29 @@ async function dispatchTouch(cdp, type, touchPoints) {
     assert.notEqual(st.panelContent, tab1Content, "Activating next tab via Space must change panel content");
 
     // Slice 9 (Ticket 12): Reduced-motion durations & selection persistence across Prefectures
-    const motionDurations = await subProfile.evaluate(() => {
-      const els = [...document.querySelectorAll(".submenu-tab, .submenu-panel")];
-      return els.map(el => ({
-        sel: el.id || el.className,
-        transition: getComputedStyle(el).transitionDuration,
-        animation: getComputedStyle(el).animationDuration,
-      }));
-    });
-    for (const d of motionDurations) {
-      assert.ok(d.transition.split(",").every(v => parseFloat(v) === 0),
-        `Expected 0s transitionDuration under reduced-motion for ${d.sel}, got ${d.transition}`);
-      assert.ok(d.animation.split(",").every(v => parseFloat(v) === 0),
-        `Expected 0s animationDuration under reduced-motion for ${d.sel}, got ${d.animation}`);
-    }
+    await assertReducedMotionDurations(subProfile);
 
-    // Select a non-default tab (last tab) and verify it persists everywhere
+    // Select a non-default tab (last tab) and verify it persists everywhere (and updates in place)
     const persistedKey = tabKeys[lastIdx];
     await subProfile.locator(`[data-submenu-tab="${persistedKey}"]`).click();
+    const domAfterClick = await subProfile.evaluate(() => {
+      const before = window.__profileDom;
+      const tabsNow = [...document.querySelectorAll('#profile .submenu-tabs [role="tab"]')];
+      return {
+        sameHeader: before.header === document.querySelector("#profile h2"),
+        sameTablist: before.tablist === document.querySelector("#profile .submenu-tabs"),
+        sameCities: before.cities === document.querySelector("#profile .cities"),
+        samePanel: before.panel === document.querySelector("#profile .submenu-panel"),
+        sameTabs: before.tabs.length === tabsNow.length && before.tabs.every((t, i) => t === tabsNow[i]),
+      };
+    });
+    assert.deepEqual(domAfterClick, {
+      sameHeader: true,
+      sameTablist: true,
+      sameCities: true,
+      samePanel: true,
+      sameTabs: true,
+    }, "Switching submenu tabs via click must update in place without replacing header/tabs/cities/panel nodes");
     const hokkaidoPersistedContent = (await readTabState()).panelContent;
 
     // 1. Switch Prefecture via keyboard Enter on Aomori

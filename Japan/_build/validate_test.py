@@ -76,116 +76,67 @@ class EntryDescriptionsValidationTest(unittest.TestCase):
                     validate(prefs, views)
 
 
-class LandscapesValidationTest(unittest.TestCase):
-    def test_valid_landscapes_with_two_or_three_items_pass(self):
-        prefs, views = load_fixture()
-        prefs[0]['landscapes']['items'] = ['景観A', '景観B']
-        prefs[1]['landscapes']['items'] = ['景観C', '景観D', '景観E']
-        count = validate(prefs, views)
-        self.assertGreater(count, 0)
+SUBMENU_FIELDS = ('landscapes', 'naturalResources')
 
-    def test_missing_landscapes_fails(self):
-        prefs, views = load_fixture()
-        del prefs[0]['landscapes']
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
 
-    def test_non_dict_landscapes_fails(self):
-        prefs, views = load_fixture()
-        prefs[0]['landscapes'] = ['景観A', '景観B']
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
+class SubmenuFieldValidationTest(unittest.TestCase):
+    def test_valid_two_or_three_items_pass(self):
+        for field in SUBMENU_FIELDS:
+            with self.subTest(field=field):
+                prefs, views = load_fixture()
+                prefs[0][field]['items'] = ['項目A', '項目B']
+                prefs[1][field]['items'] = ['項目C', '項目D', '項目E']
+                count = validate(prefs, views)
+                self.assertGreater(count, 0)
+
+    def test_missing_field_fails(self):
+        for field in SUBMENU_FIELDS:
+            with self.subTest(field=field):
+                prefs, views = load_fixture()
+                del prefs[0][field]
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+    def test_non_dict_field_fails(self):
+        for field in SUBMENU_FIELDS:
+            with self.subTest(field=field):
+                prefs, views = load_fixture()
+                prefs[0][field] = ['項目A', '項目B']
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
 
     def test_missing_empty_or_placeholder_description_fails(self):
-        for bad in (None, '', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
-            with self.subTest(bad=bad):
-                prefs, views = load_fixture()
-                if bad is None:
-                    del prefs[0]['landscapes']['description']
-                else:
-                    prefs[0]['landscapes']['description'] = bad
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
+        for field in SUBMENU_FIELDS:
+            for bad in (None, '', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+                with self.subTest(field=field, bad=bad):
+                    prefs, views = load_fixture()
+                    if bad is None:
+                        del prefs[0][field]['description']
+                    else:
+                        prefs[0][field]['description'] = bad
+                    with self.assertRaises(ValueError):
+                        validate(prefs, views)
 
     def test_invalid_items_collection_or_count_fails(self):
-        for bad in (None, '景観A・景観B', [], ['景観A'], ['景観A', '景観B', '景観C', '景観D']):
-            with self.subTest(bad=bad):
-                prefs, views = load_fixture()
-                if bad is None:
-                    del prefs[0]['landscapes']['items']
-                else:
-                    prefs[0]['landscapes']['items'] = bad
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
+        for field in SUBMENU_FIELDS:
+            for bad in (None, '項目A・項目B', [], ['項目A'], ['項目A', '項目B', '項目C', '項目D']):
+                with self.subTest(field=field, bad=bad):
+                    prefs, views = load_fixture()
+                    if bad is None:
+                        del prefs[0][field]['items']
+                    else:
+                        prefs[0][field]['items'] = bad
+                    with self.assertRaises(ValueError):
+                        validate(prefs, views)
 
     def test_empty_or_placeholder_item_fails(self):
-        for bad in ('', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
-            with self.subTest(bad=bad):
-                prefs, views = load_fixture()
-                prefs[0]['landscapes']['items'] = ['景観A', bad]
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
-
-
-class NaturalResourcesValidationTest(unittest.TestCase):
-    def test_valid_natural_resources_pass(self):
-        prefs, views = load_fixture()
-        count = validate(prefs, views)
-        self.assertGreater(count, 0)
-
-    def test_missing_natural_resources_fails(self):
-        prefs, views = load_fixture()
-        del prefs[0]['naturalResources']
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
-
-    def test_non_dict_natural_resources_fails(self):
-        prefs, views = load_fixture()
-        prefs[0]['naturalResources'] = ['not', 'a', 'dict']
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
-
-    def test_missing_description_fails(self):
-        prefs, views = load_fixture()
-        del prefs[0]['naturalResources']['description']
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
-
-    def test_empty_description_fails(self):
-        prefs, views = load_fixture()
-        prefs[0]['naturalResources']['description'] = '   '
-        with self.assertRaises(ValueError):
-            validate(prefs, views)
-
-    def test_placeholder_description_fails(self):
-        for bad in ('TBD', '未定', '仮置き', 'todo', 'placeholder?'):
-            with self.subTest(bad=bad):
-                prefs, views = load_fixture()
-                prefs[0]['naturalResources']['description'] = bad
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
-
-    def test_invalid_items_type_or_count_fails(self):
-        cases = (
-            'not-a-list',
-            [],
-            ['一つのみ'],
-            ['一つ', '二つ', '三つ', '四つ'],
-        )
-        for bad_items in cases:
-            with self.subTest(items=bad_items):
-                prefs, views = load_fixture()
-                prefs[0]['naturalResources']['items'] = bad_items
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
-
-    def test_empty_or_placeholder_item_fails(self):
-        for bad in ('', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
-            with self.subTest(bad=bad):
-                prefs, views = load_fixture()
-                prefs[0]['naturalResources']['items'] = ['森林資源', bad]
-                with self.assertRaises(ValueError):
-                    validate(prefs, views)
+        for field in SUBMENU_FIELDS:
+            for bad in ('', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+                with self.subTest(field=field, bad=bad):
+                    prefs, views = load_fixture()
+                    prefs[0][field]['items'] = ['項目A', bad]
+                    with self.assertRaises(ValueError):
+                        validate(prefs, views)
 
 
 if __name__ == '__main__':
