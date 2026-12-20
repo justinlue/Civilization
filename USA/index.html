@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>USA Tour • Coast to Coast</title>
 <style>
-:root{--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
+:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;background:#d6f4f7 radial-gradient(#9cd9de80 1.1px,transparent 1.2px) 0 0/16px 16px}
 button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
@@ -29,9 +29,9 @@ button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:white;padding:9px 14px;border-radius:10px;font-size:14px;white-space:pre-line}
 .state[aria-pressed=true]{fill:#fff3a7;stroke:#c63940;stroke-width:3}
 .state.hot,.state:focus-visible{stroke:#132e4a;stroke-width:3;filter:brightness(1.1);outline:0}
-body.profile-open #controls{right:372px}
+body.profile-open #controls{right:calc(var(--panel-width) + var(--panel-gap) + 22px)}
 body.profile-open #legend{display:none}
-@media(max-width:760px){#controls{right:6px;bottom:56px}body.profile-open #controls{right:6px;bottom:46vh}}</style>
+@media(max-width:760px){#controls{right:6px;bottom:56px}body.profile-open #controls{right:6px;bottom:calc(var(--sheet-height) + 1vh)}}</style>
 <body>
 <header id="hud"><h1 id="brand"><b>USA</b> TOUR<small>COAST TO COAST</small></h1></header>
 <svg id="map" aria-label="United States map">
@@ -93,7 +93,7 @@ body.profile-open #legend{display:none}
   const tip = get('tip');
   const emit = (name,detail) => window.dispatchEvent(new CustomEvent('tour:'+name,{detail}));
   const detail = id => ({id,name:states[id]?.name});
-  let camera, animation, selected, hovered;
+  let camera, animation, selected, hovered, pendingClick;
   window.tour = {project,select,reset};
   function render({x,y,k}) {
     camera = {x,y,k};
@@ -104,10 +104,10 @@ body.profile-open #legend{display:none}
   }
   function frame(animate=true) {
     cancelAnimationFrame(animation);
-    const panel = document.body.classList.contains('profile-open');
-    const mobile = innerWidth<=760;
-    const width = map.clientWidth - (panel && !mobile ? 360 : 0);
-    const height = map.clientHeight - (panel && mobile ? innerHeight*.45 : 0) - (panel ? 0 : 50);
+    const panel = get('profile')?.getBoundingClientRect();
+    const sheet = panel?.width === map.clientWidth;
+    const width = panel?.width && !sheet ? panel.left : map.clientWidth;
+    const height = map.clientHeight - (sheet ? panel.height : panel?.width ? 0 : 50);
     const box = selected ? paths[selected].getBBox() : {x:0,y:0,width:1000,height:566};
     const padding = selected ? 98 : 40;
     const k = Math.max(.12,Math.min((width-padding)/box.width,(height-padding)/box.height));
@@ -123,10 +123,24 @@ body.profile-open #legend{display:none}
     }
     animation=requestAnimationFrame(fly);
   }
+  function remember(key,id) {
+    try {
+      if (id) localStorage.setItem('usa-tour.'+key,id);
+      else localStorage.removeItem('usa-tour.'+key);
+    } catch { /* Storage may be disabled for local files. */ }
+  }
+  function recall(key) {
+    try {
+      const id = localStorage.getItem('usa-tour.'+key);
+      if (Object.hasOwn(paths,id)) return id;
+    } catch {}
+    return null;
+  }
   function highlight(id) {
     if (hovered === id) return;
     paths[hovered]?.classList.remove('hot');
     hovered = id;
+    remember('hovered',id);
     tip.hidden = !id;
     if (id) {
       paths[id].classList.add('hot');
@@ -136,19 +150,24 @@ body.profile-open #legend{display:none}
     }
     emit('hover',detail(id));
   }
-  function select(id) {
-    if (!paths[id]) return;
+  function select(id) { openProfile(id,false); }
+  function openProfile(id,restoring) {
+    clearTimeout(pendingClick);
+    if (!Object.hasOwn(paths,id)) return;
     highlight(null);
     paths[selected]?.setAttribute('aria-pressed','false');
     selected = id;
+    remember('selected',id);
     paths[id].setAttribute('aria-pressed','true');
-    emit('select',detail(id));
-    frame();
+    emit(restoring ? 'restore' : 'select',detail(id));
+    frame(!restoring);
   }
   function reset() {
+    clearTimeout(pendingClick);
     highlight(null);
     paths[selected]?.setAttribute('aria-pressed','false');
     selected = null;
+    remember('selected',null);
     emit('reset',{});
     frame();
   }
@@ -158,16 +177,32 @@ body.profile-open #legend{display:none}
   map.addEventListener('pointermove',e=>{
     if (e.buttons || e.pointerType==='touch') return;
     highlight(targetId(e));
-    tip.style.left=Math.max(0,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+16))+'px';
-    tip.style.top=Math.min(innerHeight-tip.offsetHeight-8,e.clientY+17)+'px';
+    placeTip(e.clientX,e.clientY);
   });
+  function placeTip(x,y) {
+    tip.style.left=Math.max(0,Math.min(innerWidth-tip.offsetWidth-8,x+16))+'px';
+    tip.style.top=Math.min(innerHeight-tip.offsetHeight-8,y+17)+'px';
+  }
   map.addEventListener('pointerleave',()=>highlight(null));
+  window.addEventListener('pointermove',e=>{
+    if (hovered && !map.contains(e.target)) highlight(null);
+  });
+  window.addEventListener('DOMContentLoaded',()=>{
+    const focus = recall('selected'), hover = recall('hovered');
+    if (focus) openProfile(focus,true);
+    if (hover) {
+      highlight(hover);
+      const box = paths[hover].getBoundingClientRect();
+      placeTip(box.x+box.width/2,box.y+box.height/2);
+    }
+  });
   function point(e) {
     const box = map.getBoundingClientRect();
     return {x:e.clientX-box.left,y:e.clientY-box.top};
   }
   function zoom(factor, from={x:map.clientWidth/2,y:map.clientHeight/2}, to=from) {
     cancelAnimationFrame(animation);
+    clearTimeout(pendingClick);
     highlight(null);
     const k = Math.max(.12,Math.min(400,camera.k*factor));
     render({x:to.x+(camera.x-from.x)*k/camera.k,
@@ -200,7 +235,12 @@ body.profile-open #legend{display:none}
   for (const event of ['pointerup','pointercancel','lostpointercapture'])
     map.addEventListener(event,e=>pointers.delete(e.pointerId));
   map.addEventListener('click',e=>{
-    if (!dragging && e.detail<2) select(targetId(e));
+    clearTimeout(pendingClick);
+    const id = targetId(e);
+    if (dragging || !id || e.detail>1) return;
+    // Leave the map in place until a possible second mouse click can zoom.
+    if (e.detail && e.pointerType==='mouse') pendingClick = setTimeout(()=>select(id),350);
+    else select(id);
   });
   map.addEventListener('dblclick',e=>{
     if (!e.target.closest('#markers')) zoom(1.75,point(e));
@@ -230,7 +270,7 @@ body.profile-open #legend{display:none}
 </script>
 <style>
 #profile {
-  position:fixed; inset:76px 10px 12px auto; width:340px; z-index:9;
+  position:fixed; inset:76px var(--panel-gap) 12px auto; width:var(--panel-width); z-index:9;
   box-sizing:border-box; overflow:auto; overscroll-behavior:contain;
   background:var(--paper,#fffdf4); color:var(--ink,#153656); padding:16px;
   border:2px solid; border-radius:22px; box-shadow:0 5px 0 #153656,0 12px 24px #15365630;
@@ -262,7 +302,7 @@ body.profile-open #legend{display:none}
 #city-card h3 { margin:0 0 6px }
 #city-card button { float:right }
 @media (max-width:760px) {
-  #profile { inset:auto 0 0; width:100%; height:45vh; border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
+  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
 }
 </style>
 <aside hidden id="profile" aria-labelledby="state-name">
@@ -380,6 +420,7 @@ body.profile-open #legend{display:none}
     card.scrollIntoView({block:'nearest'});
   }
 
+  const markerParts = [];
   function resizePins(scale) {
     if (!markers.childElementCount) return;
     // Spread close neighbors in screen pixels, leaving the anchor at its real coordinates.
@@ -404,10 +445,10 @@ body.profile-open #legend{display:none}
       if (settled) break;
     }
     pins.forEach(({dx,dy},i) => {
-      const group = markers.children[i].firstElementChild;
+      const {group,leader,pin} = markerParts[i];
       group.setAttribute('transform','scale(' + 1/scale + ')');
-      group.firstElementChild.setAttribute('d',`M0 0L${dx} ${dy}`);
-      group.lastElementChild.setAttribute('transform',`translate(${dx} ${dy})`);
+      leader.setAttribute('d',`M0 0L${dx} ${dy}`);
+      pin.setAttribute('transform',`translate(${dx} ${dy})`);
     });
   }
   window.addEventListener('tour:zoom', event => resizePins(event.detail.scale));
@@ -419,10 +460,10 @@ body.profile-open #legend{display:none}
     marker.setAttribute('tabindex','0');
     marker.setAttribute('role','button');
     marker.setAttribute('aria-label',city.name + (city.capital ? ', capital' : ''));
-    marker.innerHTML = `<g>
-      <path stroke="#153656" stroke-width="2" pointer-events="none"/>
+    marker.innerHTML = `<g class="scaled">
+      <path class="leader" stroke="#153656" stroke-width="2" pointer-events="none"/>
       <circle r="2" fill="#153656" pointer-events="none"/>
-      <g><circle r="16" fill="transparent"/>
+      <g class="symbol"><circle r="16" fill="transparent"/>
       <circle class="pin" r="${city.capital ? 12 : 9}" fill="${city.capital ? '#ffdc59' : '#153656'}" stroke="white" stroke-width="2"/>
       ${city.capital ? '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>' : '<circle r="3.5" fill="white"/>'}
       </g>
@@ -441,15 +482,23 @@ body.profile-open #legend{display:none}
         showCity(index);
       }
     };
+    markerParts.push({
+      group:marker.querySelector('.scaled'),
+      leader:marker.querySelector('.leader'),
+      pin:marker.querySelector('.symbol')
+    });
     markers.append(marker);
   }
   panel.querySelector('#profile-close').onclick = () => window.tour.reset();
   window.addEventListener('tour:reset', () => {
+    markerParts.length = 0;
     markers.replaceChildren();
     panel.hidden = true;
     document.body.classList.remove('profile-open');
   });
-  window.addEventListener('tour:select', ({detail:{id}}) => {
+  window.addEventListener('tour:select',showProfile);
+  window.addEventListener('tour:restore',showProfile);
+  function showProfile({detail:{id}}) {
     state = profiles[id];
     panel.hidden = false;
     document.body.classList.add('profile-open');
@@ -457,6 +506,7 @@ body.profile-open #legend{display:none}
     panel.querySelector('#state-name').textContent = state.name;
     panel.querySelector('#state-tagline').textContent = state.tagline;
     cities.replaceChildren();
+    markerParts.length = 0;
     markers.replaceChildren();
     for (const [i,city] of state.cities.entries()) {
       addMarker(city,i);
@@ -470,7 +520,7 @@ body.profile-open #legend{display:none}
     showCity(-1);
     showCategory(active);
     panel.scrollTop = 0;
-  });
+  }
 })();
 </script>
 
@@ -549,6 +599,7 @@ body.profile-open #legend{display:none}
   }
   get('reset-stamps').onclick = () => {
     if (!confirm('Erase all your USA stamps and start again?')) return;
+    tour.reset();
     stamps.clear();
     toast.hidden = true;
     save();
@@ -671,20 +722,29 @@ body.profile-open #legend{display:none}
     });
   }
   let idle = bubble.textContent;
-  let holdUntil = 0;
+  let reaction, hovered;
+  function showHover() {
+    bubble.textContent = hovered ? 'Explore '+hovered+'?' : idle;
+  }
   function react(text) {
     bubble.textContent = idle = text;
     mascot.classList.remove('pop');
     void mascot.offsetWidth;
     mascot.classList.add('pop');
-    holdUntil = performance.now()+1100;
+    clearTimeout(reaction);
+    reaction = setTimeout(()=>{
+      reaction = null;
+      showHover();
+    },1100);
   }
   window.addEventListener('tour:hover',({detail:{name}})=>{
     if (name) play([880],.04);
-    if (performance.now() >= holdUntil) bubble.textContent = name ? 'Explore '+name+'?' : idle;
+    hovered = name;
+    if (!reaction) showHover();
   });
   window.addEventListener('tour:reset',()=>{
-    holdUntil = 0;
+    clearTimeout(reaction);
+    reaction = null;
     bubble.textContent = idle = 'Where to next?';
   });
   // The rally forwards the selection detail synchronously for a new stamp.

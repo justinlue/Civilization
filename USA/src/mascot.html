@@ -98,20 +98,29 @@
     });
   }
   let idle = bubble.textContent;
-  let holdUntil = 0;
+  let reaction, hovered;
+  function showHover() {
+    bubble.textContent = hovered ? 'Explore '+hovered+'?' : idle;
+  }
   function react(text) {
     bubble.textContent = idle = text;
     mascot.classList.remove('pop');
     void mascot.offsetWidth;
     mascot.classList.add('pop');
-    holdUntil = performance.now()+1100;
+    clearTimeout(reaction);
+    reaction = setTimeout(()=>{
+      reaction = null;
+      showHover();
+    },1100);
   }
   window.addEventListener('tour:hover',({detail:{name}})=>{
     if (name) play([880],.04);
-    if (performance.now() >= holdUntil) bubble.textContent = name ? 'Explore '+name+'?' : idle;
+    hovered = name;
+    if (!reaction) showHover();
   });
   window.addEventListener('tour:reset',()=>{
-    holdUntil = 0;
+    clearTimeout(reaction);
+    reaction = null;
     bubble.textContent = idle = 'Where to next?';
   });
   // The rally forwards the selection detail synchronously for a new stamp.

@@ -9,13 +9,23 @@ offline and should fail on runtime errors or any non-file requests.
 
 ```powershell
 python tests/geometry.py
+python scripts/validate_content.py
 python build.py
 node tests/map.cjs
+node tests/profile.cjs
+node tests/stamps.cjs
+node tests/mascot.cjs
 ```
 
 Run the relevant component suites in `tests/` after rebuilding. Keep the HTML under
 4 MB. The build embeds the map, profiles and any present profile, stamps and mascot
 fragments into the shell. No network access or package installation is needed to build.
+
+## Quiz feedback
+
+Dispatch `window.dispatchEvent(new CustomEvent('tour:answer', {detail:{correct}}))`
+once per submitted answer. Use a boolean for `correct`. Pip supplies the reaction and
+sound. Loading saved progress should never dispatch an answer or award a new stamp.
 
 ## Boundary data
 

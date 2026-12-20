@@ -1,6 +1,6 @@
 <style>
 #profile {
-  position:fixed; inset:76px 10px 12px auto; width:340px; z-index:9;
+  position:fixed; inset:76px var(--panel-gap) 12px auto; width:var(--panel-width); z-index:9;
   box-sizing:border-box; overflow:auto; overscroll-behavior:contain;
   background:var(--paper,#fffdf4); color:var(--ink,#153656); padding:16px;
   border:2px solid; border-radius:22px; box-shadow:0 5px 0 #153656,0 12px 24px #15365630;
@@ -32,7 +32,7 @@
 #city-card h3 { margin:0 0 6px }
 #city-card button { float:right }
 @media (max-width:760px) {
-  #profile { inset:auto 0 0; width:100%; height:45vh; border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
+  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
 }
 </style>
 <aside hidden id="profile" aria-labelledby="state-name">
@@ -150,6 +150,7 @@
     card.scrollIntoView({block:'nearest'});
   }
 
+  const markerParts = [];
   function resizePins(scale) {
     if (!markers.childElementCount) return;
     // Spread close neighbors in screen pixels, leaving the anchor at its real coordinates.
@@ -174,10 +175,10 @@
       if (settled) break;
     }
     pins.forEach(({dx,dy},i) => {
-      const group = markers.children[i].firstElementChild;
+      const {group,leader,pin} = markerParts[i];
       group.setAttribute('transform','scale(' + 1/scale + ')');
-      group.firstElementChild.setAttribute('d',`M0 0L${dx} ${dy}`);
-      group.lastElementChild.setAttribute('transform',`translate(${dx} ${dy})`);
+      leader.setAttribute('d',`M0 0L${dx} ${dy}`);
+      pin.setAttribute('transform',`translate(${dx} ${dy})`);
     });
   }
   window.addEventListener('tour:zoom', event => resizePins(event.detail.scale));
@@ -189,10 +190,10 @@
     marker.setAttribute('tabindex','0');
     marker.setAttribute('role','button');
     marker.setAttribute('aria-label',city.name + (city.capital ? ', capital' : ''));
-    marker.innerHTML = `<g>
-      <path stroke="#153656" stroke-width="2" pointer-events="none"/>
+    marker.innerHTML = `<g class="scaled">
+      <path class="leader" stroke="#153656" stroke-width="2" pointer-events="none"/>
       <circle r="2" fill="#153656" pointer-events="none"/>
-      <g><circle r="16" fill="transparent"/>
+      <g class="symbol"><circle r="16" fill="transparent"/>
       <circle class="pin" r="${city.capital ? 12 : 9}" fill="${city.capital ? '#ffdc59' : '#153656'}" stroke="white" stroke-width="2"/>
       ${city.capital ? '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>' : '<circle r="3.5" fill="white"/>'}
       </g>
@@ -211,15 +212,23 @@
         showCity(index);
       }
     };
+    markerParts.push({
+      group:marker.querySelector('.scaled'),
+      leader:marker.querySelector('.leader'),
+      pin:marker.querySelector('.symbol')
+    });
     markers.append(marker);
   }
   panel.querySelector('#profile-close').onclick = () => window.tour.reset();
   window.addEventListener('tour:reset', () => {
+    markerParts.length = 0;
     markers.replaceChildren();
     panel.hidden = true;
     document.body.classList.remove('profile-open');
   });
-  window.addEventListener('tour:select', ({detail:{id}}) => {
+  window.addEventListener('tour:select',showProfile);
+  window.addEventListener('tour:restore',showProfile);
+  function showProfile({detail:{id}}) {
     state = profiles[id];
     panel.hidden = false;
     document.body.classList.add('profile-open');
@@ -227,6 +236,7 @@
     panel.querySelector('#state-name').textContent = state.name;
     panel.querySelector('#state-tagline').textContent = state.tagline;
     cities.replaceChildren();
+    markerParts.length = 0;
     markers.replaceChildren();
     for (const [i,city] of state.cities.entries()) {
       addMarker(city,i);
@@ -240,6 +250,6 @@
     showCity(-1);
     showCategory(active);
     panel.scrollTop = 0;
-  });
+  }
 })();
 </script>
