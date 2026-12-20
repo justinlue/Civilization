@@ -73,6 +73,7 @@
   }
   get('reset-stamps').onclick = () => {
     if (!confirm('Erase all your USA stamps and start again?')) return;
+    tour.reset();
     stamps.clear();
     toast.hidden = true;
     save();
