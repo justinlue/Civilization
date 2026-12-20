@@ -100,6 +100,12 @@ def validate(prefs, views):
         landscape_items = landscapes.get('items')
         check(isinstance(landscape_items, list) and 2 <= len(landscape_items) <= 3
               and all(map(text, landscape_items)), f'{pid}: invalid landscapes.items')
+        nr = p.get('naturalResources')
+        check(isinstance(nr, dict), f'{pid}: invalid naturalResources')
+        check(text(nr.get('description')), f'{pid}: invalid naturalResources.description')
+        nr_items = nr.get('items')
+        check(isinstance(nr_items, list) and 2 <= len(nr_items) <= 3 and all(map(text, nr_items)),
+              f'{pid}: invalid naturalResources.items')
         cities = p.get('cities', [])
         check(2 <= len(cities) <= 4, f'{pid}: expected 2–4 cities')
         check(sum(c.get('capital') is True for c in cities) == 1, f'{pid}: expected one capital')

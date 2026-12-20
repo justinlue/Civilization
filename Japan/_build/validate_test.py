@@ -1,4 +1,4 @@
-"""Unit tests for validate.py entryDescriptions checks."""
+"""Unit tests for validate.py entryDescriptions, landscapes, and naturalResources checks."""
 import importlib.util
 import json
 import unittest
@@ -25,6 +25,10 @@ def load_fixture():
         p['landscapes'] = {
             'description': f"{p['kanji']}ならではの海や山の景観が広がります。",
             'items': [f"{p['kanji']}の海岸", f"{p['kanji']}の山並み"],
+        }
+        p['naturalResources'] = {
+            'description': f"{p['kanji']}の自然が育む代表的な資源や恵みを紹介します。",
+            'items': ['森林資源', '湧水・温泉', '水産資源'],
         }
     return prefs, views
 
@@ -119,6 +123,67 @@ class LandscapesValidationTest(unittest.TestCase):
             with self.subTest(bad=bad):
                 prefs, views = load_fixture()
                 prefs[0]['landscapes']['items'] = ['景観A', bad]
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+
+class NaturalResourcesValidationTest(unittest.TestCase):
+    def test_valid_natural_resources_pass(self):
+        prefs, views = load_fixture()
+        count = validate(prefs, views)
+        self.assertGreater(count, 0)
+
+    def test_missing_natural_resources_fails(self):
+        prefs, views = load_fixture()
+        del prefs[0]['naturalResources']
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_non_dict_natural_resources_fails(self):
+        prefs, views = load_fixture()
+        prefs[0]['naturalResources'] = ['not', 'a', 'dict']
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_missing_description_fails(self):
+        prefs, views = load_fixture()
+        del prefs[0]['naturalResources']['description']
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_empty_description_fails(self):
+        prefs, views = load_fixture()
+        prefs[0]['naturalResources']['description'] = '   '
+        with self.assertRaises(ValueError):
+            validate(prefs, views)
+
+    def test_placeholder_description_fails(self):
+        for bad in ('TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+            with self.subTest(bad=bad):
+                prefs, views = load_fixture()
+                prefs[0]['naturalResources']['description'] = bad
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+    def test_invalid_items_type_or_count_fails(self):
+        cases = (
+            'not-a-list',
+            [],
+            ['一つのみ'],
+            ['一つ', '二つ', '三つ', '四つ'],
+        )
+        for bad_items in cases:
+            with self.subTest(items=bad_items):
+                prefs, views = load_fixture()
+                prefs[0]['naturalResources']['items'] = bad_items
+                with self.assertRaises(ValueError):
+                    validate(prefs, views)
+
+    def test_empty_or_placeholder_item_fails(self):
+        for bad in ('', '   ', 'TBD', '未定', '仮置き', 'todo', 'placeholder?'):
+            with self.subTest(bad=bad):
+                prefs, views = load_fixture()
+                prefs[0]['naturalResources']['items'] = ['森林資源', bad]
                 with self.assertRaises(ValueError):
                     validate(prefs, views)
 
