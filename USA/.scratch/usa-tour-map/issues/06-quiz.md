@@ -4,8 +4,12 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A round runs 10 random questions across all three types with 4 choices and instant feedback
-- [ ] End-of-round score screen shown; best score persists across reloads
-- [ ] Quiz browser tests pass
+- [x] A round runs 10 random questions across all three types with 4 choices and instant feedback
+- [x] End-of-round score screen shown; best score persists across reloads
+- [x] Quiz browser tests pass
+
+## Comments
+
+Offline Chrome completed ten-question rounds across all three clue types, checked answer feedback and verified that the best score survived a reload. The review added D.C. coverage. See e9a12bc and 3a01dfa.

@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Touch drag/pinch works and the profile becomes a bottom sheet on narrow screens
-- [ ] States, cities and submenu entries are keyboard-operable with ARIA labels and tab semantics
-- [ ] Zoom/reset shortcuts and Esc work; focus handling is correct
-- [ ] Accessibility and touch tests pass
+- [x] Touch drag/pinch works and the profile becomes a bottom sheet on narrow screens
+- [x] States, cities and submenu entries are keyboard-operable with ARIA labels and tab semantics
+- [x] Zoom/reset shortcuts and Esc work; focus handling is correct
+- [x] Accessibility and touch tests pass
+
+## Comments
+
+Offline Chrome verified touch drag and pinch, the phone bottom sheet, keyboard shortcuts, submenu navigation and visible focus while zoomed. See cc534c1 and 3a01dfa.

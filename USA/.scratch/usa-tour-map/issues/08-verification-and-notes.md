@@ -4,8 +4,12 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] End-to-end verification covers all USA user stories, zero network requests, size budget and data parity
-- [ ] Project agent guidance documents build, validation and test commands with the architecture
-- [ ] Domain docs and glossary are complete and consistent with the shipped app
+- [x] End-to-end verification covers all USA user stories, zero network requests, size budget and data parity
+- [x] Project agent guidance documents build, validation and test commands with the architecture
+- [x] Domain docs and glossary are complete and consistent with the shipped app
+
+## Comments
+
+The integrated build at 022245b passed geometry and content validation and all 42 stories in offline Chrome. The 698,010-byte file matched the source data and made no network requests. See 23b6afa for the build guide, glossary and domain notes.

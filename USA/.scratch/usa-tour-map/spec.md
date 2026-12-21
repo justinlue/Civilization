@@ -1,8 +1,8 @@
 # Spec: USA Tour Map
 
-> Project: USA section (new, currently an empty folder). Vocabulary: see the USA glossary.
-> Status: ready-for-agent
-> Design agreed in grilling round 1 ("yes to all"); no code written yet.
+> Project: USA section. Vocabulary: see the USA glossary.
+> Status: resolved
+> Design agreed in grilling round 1 ("yes to all"). All eight tickets are complete.
 
 ## Problem Statement
 
