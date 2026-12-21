@@ -36,7 +36,7 @@ def check_profile(record, where, city=False):
     for field in fields:
         check_text(record.get(field), f"{where}.{field}")
     groups = ("attractions", "specialties")
-    for group in groups if city else groups + ("landscapes", "resources"):
+    for group in groups if city else groups + ("landscapes", "resources", "universities"):
         entries = record.get(group)
         minimum = 1 if city else 2
         if not isinstance(entries, list) or len(entries) not in (minimum, minimum + 1):

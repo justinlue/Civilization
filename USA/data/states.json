@@ -75,7 +75,17 @@
       "Birch syrup"
     ],
     "tagline": "Sail past glaciers and ride into the interior",
-    "transport": "Fly to Juneau or ride the railroad between Anchorage and Fairbanks."
+    "transport": "Fly to Juneau or ride the railroad between Anchorage and Fairbanks.",
+    "universities": [
+      {
+        "description": "Leading Arctic, permafrost, and aurora research campus on Troth Yeddha' ridge.",
+        "name": "University of Alaska Fairbanks"
+      },
+      {
+        "description": "Anchorage urban university connecting students with coastal engineering and aviation.",
+        "name": "University of Alaska Anchorage"
+      }
+    ]
   },
   "AL": {
     "attractions": [
@@ -139,7 +149,17 @@
       "White sauce chicken"
     ],
     "tagline": "Follow history south to white sands",
-    "transport": "Take I-65 from Mobile to Birmingham and branch onto I-565 for Huntsville."
+    "transport": "Take I-65 from Mobile to Birmingham and branch onto I-565 for Huntsville.",
+    "universities": [
+      {
+        "description": "Flagship Tuscaloosa campus famed for Southern history, journalism, and Crimson Tide spirit.",
+        "name": "University of Alabama"
+      },
+      {
+        "description": "Land-grant engineering, aerospace, and veterinary powerhouse on the Plains.",
+        "name": "Auburn University"
+      }
+    ]
   },
   "AR": {
     "attractions": [
@@ -203,7 +223,17 @@
       "Mineral spring water"
     ],
     "tagline": "Soak in the springs and hunt for gems",
-    "transport": "Take I-30 southwest from Little Rock to US 70."
+    "transport": "Take I-30 southwest from Little Rock to US 70.",
+    "universities": [
+      {
+        "description": "Fayetteville flagship known for Senior Walk, architecture, and Ozark supply-chain research.",
+        "name": "University of Arkansas"
+      },
+      {
+        "description": "Conway liberal arts campus prized for hands-on Odyssey field projects.",
+        "name": "Hendrix College"
+      }
+    ]
   },
   "AZ": {
     "attractions": [
@@ -267,7 +297,17 @@
       "Sonoran hot dogs"
     ],
     "tagline": "Watch the canyon change color",
-    "transport": "Drive I-17 north from Phoenix to Flagstaff."
+    "transport": "Drive I-17 north from Phoenix to Flagstaff.",
+    "universities": [
+      {
+        "description": "Tempe innovation hub pioneering planetary exploration and sustainability science.",
+        "name": "Arizona State University"
+      },
+      {
+        "description": "Tucson desert campus renowned for mirror-making optics and astronomy.",
+        "name": "University of Arizona"
+      }
+    ]
   },
   "CA": {
     "attractions": [
@@ -358,7 +398,21 @@
       "French dip sandwiches"
     ],
     "tagline": "Chase Pacific sunsets and Sierra peaks",
-    "transport": "Use coastal rail in Southern California or drive I-5 through the Central Valley."
+    "transport": "Use coastal rail in Southern California or drive I-5 through the Central Valley.",
+    "universities": [
+      {
+        "description": "Silicon Valley research powerhouse framed by sandstone arcades and Palm Drive.",
+        "name": "Stanford University"
+      },
+      {
+        "description": "Flagship public university crowned by Sather Tower and Nobel discoveries.",
+        "name": "University of California, Berkeley"
+      },
+      {
+        "description": "Pasadena science institute driving astrophysics, quantum physics, and NASA's JPL.",
+        "name": "California Institute of Technology (Caltech)"
+      }
+    ]
   },
   "CO": {
     "attractions": [
@@ -422,7 +476,17 @@
       "Bison burgers"
     ],
     "tagline": "Head for thin air and big views",
-    "transport": "Drive I-70 west from Denver into the Rockies."
+    "transport": "Drive I-70 west from Denver into the Rockies.",
+    "universities": [
+      {
+        "description": "Flatirons-backed flagship excelling in aerospace engineering and atmospheric science.",
+        "name": "University of Colorado Boulder"
+      },
+      {
+        "description": "Golden engineering institution specializing in earth, energy, and planetary resources.",
+        "name": "Colorado School of Mines"
+      }
+    ]
   },
   "CT": {
     "attractions": [
@@ -486,7 +550,17 @@
       "Clam apizza"
     ],
     "tagline": "Follow the river to the Sound",
-    "transport": "Ride the Hartford Line inland or Amtrak along the coast."
+    "transport": "Ride the Hartford Line inland or Amtrak along the coast.",
+    "universities": [
+      {
+        "description": "New Haven Ivy campus celebrated for collegiate Gothic courtyards and the Beinecke Library.",
+        "name": "Yale University"
+      },
+      {
+        "description": "Storrs flagship blending public research with championship basketball tradition.",
+        "name": "University of Connecticut"
+      }
+    ]
   },
   "DC": {
     "attractions": [
@@ -550,7 +624,21 @@
       "Cupcakes"
     ],
     "tagline": "Walk from monuments to canal paths",
-    "transport": "Arrive at Union Station and use Metro and buses."
+    "transport": "Arrive at Union Station and use Metro and buses.",
+    "universities": [
+      {
+        "description": "Historic hilltop campus above the Potomac famed for diplomacy and Healy Hall.",
+        "name": "Georgetown University"
+      },
+      {
+        "description": "Storied HBCU research hub nicknamed The Mecca for arts, law, and STEM leadership.",
+        "name": "Howard University"
+      },
+      {
+        "description": "Foggy Bottom campus steps from the White House and international institutions.",
+        "name": "George Washington University"
+      }
+    ]
   },
   "DE": {
     "attractions": [
@@ -614,7 +702,17 @@
       "Scrapple"
     ],
     "tagline": "Explore the First State by sea breeze",
-    "transport": "Drive Route 1 south from Dover to the beaches."
+    "transport": "Drive Route 1 south from Dover to the beaches.",
+    "universities": [
+      {
+        "description": "Newark flagship famed for chemical engineering and brick Georgian malls.",
+        "name": "University of Delaware"
+      },
+      {
+        "description": "Dover land-grant HBCU advancing aviation, optics, and agriculture.",
+        "name": "Delaware State University"
+      }
+    ]
   },
   "FL": {
     "attractions": [
@@ -692,7 +790,17 @@
       "Citrus ice cream"
     ],
     "tagline": "Trade palm shade for coral gardens",
-    "transport": "Take rail between Miami and Orlando or drive US 1 through the Keys."
+    "transport": "Take rail between Miami and Orlando or drive US 1 through the Keys.",
+    "universities": [
+      {
+        "description": "Gainesville research giant spanning citrus agronomy, medicine, and robotics.",
+        "name": "University of Florida"
+      },
+      {
+        "description": "Coral Gables campus famous for marine science and hurricane research.",
+        "name": "University of Miami"
+      }
+    ]
   },
   "GA": {
     "attractions": [
@@ -756,7 +864,21 @@
       "Pecan pralines"
     ],
     "tagline": "From mountain trails to mossy squares",
-    "transport": "Take I-75 and I-16 from Atlanta to Savannah."
+    "transport": "Take I-75 and I-16 from Atlanta to Savannah.",
+    "universities": [
+      {
+        "description": "Atlanta engineering and computing powerhouse fueling aerospace and robotics.",
+        "name": "Georgia Institute of Technology (Georgia Tech)"
+      },
+      {
+        "description": "Druid Hills research university partnered closely with global public health leaders.",
+        "name": "Emory University"
+      },
+      {
+        "description": "Athens campus chartered in 1785, birthplace of American public higher education.",
+        "name": "University of Georgia"
+      }
+    ]
   },
   "HI": {
     "attractions": [
@@ -820,7 +942,17 @@
       "Loco moco"
     ],
     "tagline": "Meet the islands of fire and surf",
-    "transport": "Fly between Oʻahu and Hawaiʻi Island and drive from Hilo to the volcanoes."
+    "transport": "Fly between Oʻahu and Hawaiʻi Island and drive from Hilo to the volcanoes.",
+    "universities": [
+      {
+        "description": "Lush valley flagship world-renowned for oceanography, volcanology, and astronomy.",
+        "name": "University of Hawaii at Manoa"
+      },
+      {
+        "description": "Honolulu campus linking Pacific Island studies with marine biology.",
+        "name": "Hawaii Pacific University"
+      }
+    ]
   },
   "IA": {
     "attractions": [
@@ -884,7 +1016,17 @@
       "Iowa chops"
     ],
     "tagline": "Find art between two great rivers",
-    "transport": "Use I-80 east to west or US 20 to Dubuque."
+    "transport": "Use I-80 east to west or US 20 to Dubuque.",
+    "universities": [
+      {
+        "description": "Iowa City campus home to the legendary Iowa Writers' Workshop.",
+        "name": "University of Iowa"
+      },
+      {
+        "description": "Ames land-grant pioneer where the early electronic digital computer took shape.",
+        "name": "Iowa State University"
+      }
+    ]
   },
   "ID": {
     "attractions": [
@@ -948,7 +1090,17 @@
       "Loaded baked potatoes"
     ],
     "tagline": "Ride the river into mountain country",
-    "transport": "Drive I-84 east from Boise and connect to I-86."
+    "transport": "Drive I-84 east from Boise and connect to I-86.",
+    "universities": [
+      {
+        "description": "Moscow Palouse flagship rooted in forestry, mining, and natural resources.",
+        "name": "University of Idaho"
+      },
+      {
+        "description": "Capital-city university known for semiconductor research and its blue turf.",
+        "name": "Boise State University"
+      }
+    ]
   },
   "IL": {
     "attractions": [
@@ -1012,7 +1164,21 @@
       "Deep-dish pizza"
     ],
     "tagline": "Follow the skyline into prairie country",
-    "transport": "Take Amtrak between Chicago and Springfield."
+    "transport": "Take Amtrak between Chicago and Springfield.",
+    "universities": [
+      {
+        "description": "Hyde Park Gothic campus famed for economics, physics, and rigorous inquiry.",
+        "name": "University of Chicago"
+      },
+      {
+        "description": "Lake Michigan shore university excelling in journalism, theater, and materials science.",
+        "name": "Northwestern University"
+      },
+      {
+        "description": "Engineering titan that helped build the modern web browser and supercomputing.",
+        "name": "University of Illinois Urbana-Champaign"
+      }
+    ]
   },
   "IN": {
     "attractions": [
@@ -1076,7 +1242,21 @@
       "Pizza with breadsticks"
     ],
     "tagline": "Race from the dunes to the speedway",
-    "transport": "Follow I-65 from the lakeshore toward Indianapolis."
+    "transport": "Follow I-65 from the lakeshore toward Indianapolis.",
+    "universities": [
+      {
+        "description": "South Bend campus anchored by the gleaming Golden Dome and Basilica.",
+        "name": "University of Notre Dame"
+      },
+      {
+        "description": "West Lafayette 'Cradle of Astronauts' driving aerospace and agricultural engineering.",
+        "name": "Purdue University"
+      },
+      {
+        "description": "Limestone-clad flagship celebrated for music, informatics, and global studies.",
+        "name": "Indiana University Bloomington"
+      }
+    ]
   },
   "KS": {
     "attractions": [
@@ -1140,7 +1320,17 @@
       "Bierocks"
     ],
     "tagline": "Watch the prairie roll like waves",
-    "transport": "Drive I-70 and detour onto the Flint Hills Scenic Byway."
+    "transport": "Drive I-70 and detour onto the Flint Hills Scenic Byway.",
+    "universities": [
+      {
+        "description": "Lawrence hilltop campus on Mount Oread steeped in basketball heritage.",
+        "name": "University of Kansas"
+      },
+      {
+        "description": "Manhattan land-grant leader in grain science and prairie ecology.",
+        "name": "Kansas State University"
+      }
+    ]
   },
   "KY": {
     "attractions": [
@@ -1204,7 +1394,17 @@
       "Hot Brown sandwich"
     ],
     "tagline": "Trot past bluegrass and limestone fences",
-    "transport": "Drive I-64 between Louisville and Frankfort."
+    "transport": "Drive I-64 between Louisville and Frankfort.",
+    "universities": [
+      {
+        "description": "Lexington Bluegrass flagship advancing equine science, pharmacy, and engineering.",
+        "name": "University of Kentucky"
+      },
+      {
+        "description": "Ohio River research university noted for medicine and urban design.",
+        "name": "University of Louisville"
+      }
+    ]
   },
   "LA": {
     "attractions": [
@@ -1268,7 +1468,17 @@
       "Beignets"
     ],
     "tagline": "Catch a brass band by the bayou",
-    "transport": "Take I-10 along the southern cities."
+    "transport": "Take I-10 along the southern cities.",
+    "universities": [
+      {
+        "description": "New Orleans campus shaded by live oaks, noted for public health and architecture.",
+        "name": "Tulane University"
+      },
+      {
+        "description": "Baton Rouge flagship studying coastal wetlands and bayou engineering.",
+        "name": "Louisiana State University (LSU)"
+      }
+    ]
   },
   "MA": {
     "attractions": [
@@ -1332,7 +1542,21 @@
       "Salem Gibraltars"
     ],
     "tagline": "Trace the coast from tea ships to dunes",
-    "transport": "Connect at Boston for commuter rail or Cape ferries."
+    "transport": "Connect at Boston for commuter rail or Cape ferries.",
+    "universities": [
+      {
+        "description": "World-leading science, engineering, and AI hub beneath the iconic Great Dome in Cambridge.",
+        "name": "Massachusetts Institute of Technology (MIT)"
+      },
+      {
+        "description": "America's oldest university, centered on historic Harvard Yard along the Charles River.",
+        "name": "Harvard University"
+      },
+      {
+        "description": "Hilltop research university outside Boston celebrated for international diplomacy.",
+        "name": "Tufts University"
+      }
+    ]
   },
   "MD": {
     "attractions": [
@@ -1396,7 +1620,21 @@
       "Pit beef"
     ],
     "tagline": "Crack a crab beside the Chesapeake",
-    "transport": "Ride MARC along the Baltimore–Washington corridor and drive to Annapolis."
+    "transport": "Ride MARC along the Baltimore–Washington corridor and drive to Annapolis.",
+    "universities": [
+      {
+        "description": "Baltimore pioneer of the modern American research university and world medicine.",
+        "name": "Johns Hopkins University"
+      },
+      {
+        "description": "Annapolis waterfront campus training naval officers beside Chesapeake Bay.",
+        "name": "U.S. Naval Academy"
+      },
+      {
+        "description": "Flagship campus near Washington leading cybersecurity and aerospace.",
+        "name": "University of Maryland, College Park"
+      }
+    ]
   },
   "ME": {
     "attractions": [
@@ -1460,7 +1698,17 @@
       "Lobster rolls"
     ],
     "tagline": "Wake up to foghorns and pine",
-    "transport": "Take the Downeaster to Portland and drive US 1 north."
+    "transport": "Take the Downeaster to Portland and drive US 1 north.",
+    "universities": [
+      {
+        "description": "Brunswick coastal college rooted in Arctic exploration and the common good.",
+        "name": "Bowdoin College"
+      },
+      {
+        "description": "Orono flagship researching offshore wind, timber composites, and climate science.",
+        "name": "University of Maine"
+      }
+    ]
   },
   "MI": {
     "attractions": [
@@ -1524,7 +1772,17 @@
       "Detroit-style pizza"
     ],
     "tagline": "Pick a shore on the Great Lakes",
-    "transport": "Drive I-75 to the Straits and ferry to the island."
+    "transport": "Drive I-75 to the Straits and ferry to the island.",
+    "universities": [
+      {
+        "description": "Ann Arbor public research giant excelling in engineering, medicine, and robotics.",
+        "name": "University of Michigan"
+      },
+      {
+        "description": "East Lansing land-grant campus home to the Facility for Rare Isotope Beams.",
+        "name": "Michigan State University"
+      }
+    ]
   },
   "MN": {
     "attractions": [
@@ -1588,7 +1846,17 @@
       "Juicy Lucy burger"
     ],
     "tagline": "Paddle into the North Woods",
-    "transport": "Fly to the Twin Cities and drive I-35 to Duluth."
+    "transport": "Fly to the Twin Cities and drive I-35 to Duluth.",
+    "universities": [
+      {
+        "description": "Mississippi River flagship noted for biomedical devices and supercomputing.",
+        "name": "University of Minnesota Twin Cities"
+      },
+      {
+        "description": "Northfield liberal arts campus bordered by a sweeping restored arboretum.",
+        "name": "Carleton College"
+      }
+    ]
   },
   "MO": {
     "attractions": [
@@ -1666,7 +1934,17 @@
       "Burnt ends"
     ],
     "tagline": "Hear the blues by the big rivers",
-    "transport": "Ride Amtrak across the state from St. Louis to Kansas City."
+    "transport": "Ride Amtrak across the state from St. Louis to Kansas City.",
+    "universities": [
+      {
+        "description": "Collegiate Gothic research powerhouse beside Forest Park.",
+        "name": "Washington University in St. Louis"
+      },
+      {
+        "description": "Columbia flagship home to the world's first dedicated school of journalism.",
+        "name": "University of Missouri"
+      }
+    ]
   },
   "MS": {
     "attractions": [
@@ -1730,7 +2008,17 @@
       "Shrimp po’boys"
     ],
     "tagline": "Follow the blues downriver",
-    "transport": "Drive US 61 through Delta towns."
+    "transport": "Drive US 61 through Delta towns.",
+    "universities": [
+      {
+        "description": "Oxford campus shaded by The Grove and steeped in Southern literature.",
+        "name": "University of Mississippi (Ole Miss)"
+      },
+      {
+        "description": "Starkville land-grant leader in meteorology, agriculture, and aerospace.",
+        "name": "Mississippi State University"
+      }
+    ]
   },
   "MT": {
     "attractions": [
@@ -1794,7 +2082,17 @@
       "Flathead cherries"
     ],
     "tagline": "Look up into Big Sky country",
-    "transport": "Follow I-90 through Missoula or take the Empire Builder to Whitefish."
+    "transport": "Follow I-90 through Missoula or take the Empire Builder to Whitefish.",
+    "universities": [
+      {
+        "description": "Missoula campus below Mount Sentinel renowned for wildlife biology and creative writing.",
+        "name": "University of Montana"
+      },
+      {
+        "description": "Bozeman hub for Yellowstone paleontology, optics, and alpine engineering.",
+        "name": "Montana State University"
+      }
+    ]
   },
   "NC": {
     "attractions": [
@@ -1858,7 +2156,21 @@
       "Apple butter"
     ],
     "tagline": "From smoky ridges to shifting sands",
-    "transport": "Drive I-40 west to Asheville or east toward Wilmington."
+    "transport": "Drive I-40 west to Asheville or east toward Wilmington.",
+    "universities": [
+      {
+        "description": "Durham Research Triangle standout crowned by Gothic Duke Chapel.",
+        "name": "Duke University"
+      },
+      {
+        "description": "Historic public flagship gathered around the iconic Old Well.",
+        "name": "University of North Carolina at Chapel Hill"
+      },
+      {
+        "description": "Raleigh engineering and textiles powerhouse driving Centennial Campus innovation.",
+        "name": "NC State University"
+      }
+    ]
   },
   "ND": {
     "attractions": [
@@ -1922,7 +2234,17 @@
       "Lefse"
     ],
     "tagline": "Meet the wild side of the prairie",
-    "transport": "Take I-94 west from Fargo to Medora."
+    "transport": "Take I-94 west from Fargo to Medora.",
+    "universities": [
+      {
+        "description": "Grand Forks campus housing one of the nation's premier aerospace flight schools.",
+        "name": "University of North Dakota"
+      },
+      {
+        "description": "Fargo land-grant university advancing precision agriculture and coatings science.",
+        "name": "North Dakota State University"
+      }
+    ]
   },
   "NE": {
     "attractions": [
@@ -1986,7 +2308,17 @@
       "Reuben sandwiches"
     ],
     "tagline": "Track the trails across the plains",
-    "transport": "Follow I-80 west along the Platte."
+    "transport": "Follow I-80 west along the Platte.",
+    "universities": [
+      {
+        "description": "Great Plains flagship known for agronomy, water science, and engineering.",
+        "name": "University of Nebraska-Lincoln"
+      },
+      {
+        "description": "Omaha Jesuit university celebrated for health sciences and law.",
+        "name": "Creighton University"
+      }
+    ]
   },
   "NH": {
     "attractions": [
@@ -2050,7 +2382,17 @@
       "Fish chowder"
     ],
     "tagline": "Climb from salt air to the clouds",
-    "transport": "Drive I-93 north through Franconia Notch."
+    "transport": "Drive I-93 north through Franconia Notch.",
+    "universities": [
+      {
+        "description": "Hanover Ivy campus on the Connecticut River where the term 'AI' was coined.",
+        "name": "Dartmouth College"
+      },
+      {
+        "description": "Durham flagship leading space physics and coastal ocean mapping.",
+        "name": "University of New Hampshire"
+      }
+    ]
   },
   "NJ": {
     "attractions": [
@@ -2114,7 +2456,17 @@
       "Salt water taffy"
     ],
     "tagline": "From boardwalk lights to quiet pines",
-    "transport": "Use NJ Transit trains inland and the Garden State Parkway along the shore."
+    "transport": "Use NJ Transit trains inland and the Garden State Parkway along the shore.",
+    "universities": [
+      {
+        "description": "Ivy League campus of ivy-draped Nassau Hall, theoretical physics, and public affairs.",
+        "name": "Princeton University"
+      },
+      {
+        "description": "Colonial-chartered New Brunswick flagship with deep biomedical and humanities roots.",
+        "name": "Rutgers University"
+      }
+    ]
   },
   "NM": {
     "attractions": [
@@ -2178,7 +2530,17 @@
       "Green chile cheeseburgers"
     ],
     "tagline": "Follow the chile trail through high desert",
-    "transport": "Ride Rail Runner between Albuquerque and Santa Fe."
+    "transport": "Ride Rail Runner between Albuquerque and Santa Fe.",
+    "universities": [
+      {
+        "description": "Albuquerque Pueblo Revival campus bridging Southwest culture and photonics.",
+        "name": "University of New Mexico"
+      },
+      {
+        "description": "Socorro science and engineering school near the Very Large Array telescopes.",
+        "name": "New Mexico Tech"
+      }
+    ]
   },
   "NV": {
     "attractions": [
@@ -2242,7 +2604,17 @@
       "Prime rib"
     ],
     "tagline": "Go beyond the neon into basin country",
-    "transport": "Drive US 95 between Las Vegas and western Nevada."
+    "transport": "Drive US 95 between Las Vegas and western Nevada.",
+    "universities": [
+      {
+        "description": "Sierra-edge flagship famed for earthquake engineering and mining geology.",
+        "name": "University of Nevada, Reno"
+      },
+      {
+        "description": "Desert research university leading hospitality management and urban innovation.",
+        "name": "University of Nevada, Las Vegas (UNLV)"
+      }
+    ]
   },
   "NY": {
     "attractions": [
@@ -2320,7 +2692,21 @@
       "Buffalo wings"
     ],
     "tagline": "Swap city lights for waterfall mist",
-    "transport": "Ride Amtrak north along the Hudson and west to Buffalo."
+    "transport": "Ride Amtrak north along the Hudson and west to Buffalo.",
+    "universities": [
+      {
+        "description": "Morningside Heights Ivy campus home to Low Library and the Pulitzer Prizes.",
+        "name": "Columbia University"
+      },
+      {
+        "description": "Ithaca Ivy campus overlooking Finger Lakes gorges and pioneering engineering.",
+        "name": "Cornell University"
+      },
+      {
+        "description": "Global urban campus anchored around Manhattan's Washington Square Arch.",
+        "name": "New York University (NYU)"
+      }
+    ]
   },
   "OH": {
     "attractions": [
@@ -2398,7 +2784,17 @@
       "Cincinnati chili"
     ],
     "tagline": "From lakefront riffs to river bends",
-    "transport": "Take I-71 through Cleveland, Columbus and Cincinnati."
+    "transport": "Take I-71 through Cleveland, Columbus and Cincinnati.",
+    "universities": [
+      {
+        "description": "Columbus flagship spanning medicine, aerospace, and the sprawling Oval.",
+        "name": "Ohio State University"
+      },
+      {
+        "description": "Cleveland University Circle hub famous for biomedical engineering and optics.",
+        "name": "Case Western Reserve University"
+      }
+    ]
   },
   "OK": {
     "attractions": [
@@ -2462,7 +2858,17 @@
       "Coney dogs"
     ],
     "tagline": "Roll along old Route 66",
-    "transport": "Follow historic Route 66 between Tulsa and Oklahoma City."
+    "transport": "Follow historic Route 66 between Tulsa and Oklahoma City.",
+    "universities": [
+      {
+        "description": "Norman campus housing the National Weather Center and meteorology research.",
+        "name": "University of Oklahoma"
+      },
+      {
+        "description": "Stillwater land-grant university strong in aviation, energy, and agriculture.",
+        "name": "Oklahoma State University"
+      }
+    ]
   },
   "OR": {
     "attractions": [
@@ -2526,7 +2932,17 @@
       "Hazelnut ice cream"
     ],
     "tagline": "Walk from dripping forest to windswept shore",
-    "transport": "Ride Amtrak through the Willamette Valley or drive US 101 along the coast."
+    "transport": "Ride Amtrak through the Willamette Valley or drive US 101 along the coast.",
+    "universities": [
+      {
+        "description": "Eugene campus beneath evergreens known for track heritage and architecture.",
+        "name": "University of Oregon"
+      },
+      {
+        "description": "Corvallis flagship leading marine robotics, forestry, and wave energy.",
+        "name": "Oregon State University"
+      }
+    ]
   },
   "PA": {
     "attractions": [
@@ -2604,7 +3020,21 @@
       "Pierogies"
     ],
     "tagline": "Ride the rails through American history",
-    "transport": "Amtrak links Philadelphia, Harrisburg and Pittsburgh."
+    "transport": "Amtrak links Philadelphia, Harrisburg and Pittsburgh.",
+    "universities": [
+      {
+        "description": "Philadelphia Ivy founded by Benjamin Franklin, home to Wharton and Penn Medicine.",
+        "name": "University of Pennsylvania"
+      },
+      {
+        "description": "Pittsburgh world leader in robotics, computer science, and performing arts.",
+        "name": "Carnegie Mellon University"
+      },
+      {
+        "description": "State College research flagship renowned for meteorology and materials science.",
+        "name": "Penn State University"
+      }
+    ]
   },
   "RI": {
     "attractions": [
@@ -2668,7 +3098,17 @@
       "Stuffed quahogs"
     ],
     "tagline": "Small state, long shoreline",
-    "transport": "Take rail to Providence and a bus south to Newport."
+    "transport": "Take rail to Providence and a bus south to Newport.",
+    "universities": [
+      {
+        "description": "Providence College Hill Ivy famed for its Open Curriculum and creative scholarship.",
+        "name": "Brown University"
+      },
+      {
+        "description": "World-famous art and industrial design studio campus along the Providence River.",
+        "name": "Rhode Island School of Design (RISD)"
+      }
+    ]
   },
   "SC": {
     "attractions": [
@@ -2732,7 +3172,17 @@
       "Shrimp and grits"
     ],
     "tagline": "Wander from waterfalls to the Lowcountry",
-    "transport": "Follow I-26 southeast from Columbia to Charleston."
+    "transport": "Follow I-26 southeast from Columbia to Charleston.",
+    "universities": [
+      {
+        "description": "Blue Ridge foothills flagship excelling in automotive engineering and forestry.",
+        "name": "Clemson University"
+      },
+      {
+        "description": "Columbia campus centered on the brick Horseshoe and top international business.",
+        "name": "University of South Carolina"
+      }
+    ]
   },
   "SD": {
     "attractions": [
@@ -2796,7 +3246,17 @@
       "Bison burgers"
     ],
     "tagline": "Drive from grass seas to granite peaks",
-    "transport": "Follow I-90 west and exit for the Badlands Loop."
+    "transport": "Follow I-90 west and exit for the Badlands Loop.",
+    "universities": [
+      {
+        "description": "Rapid City engineering school partnered with Black Hills deep-underground physics.",
+        "name": "South Dakota Mines"
+      },
+      {
+        "description": "Vermillion flagship home to the National Music Museum and law school.",
+        "name": "University of South Dakota"
+      }
+    ]
   },
   "TN": {
     "attractions": [
@@ -2860,7 +3320,17 @@
       "Dry-rub ribs"
     ],
     "tagline": "Cross the state on a musical road trip",
-    "transport": "I-40 links Memphis, Nashville and Knoxville."
+    "transport": "I-40 links Memphis, Nashville and Knoxville.",
+    "universities": [
+      {
+        "description": "Nashville arboretum campus excelling in biomedical research, education, and music.",
+        "name": "Vanderbilt University"
+      },
+      {
+        "description": "Tennessee River flagship collaborating with Oak Ridge National Laboratory.",
+        "name": "University of Tennessee, Knoxville"
+      }
+    ]
   },
   "TX": {
     "attractions": [
@@ -2951,7 +3421,21 @@
       "Puffy tacos"
     ],
     "tagline": "Leave room for another taco",
-    "transport": "Follow I-35 between Dallas, Austin and San Antonio."
+    "transport": "Follow I-35 between Dallas, Austin and San Antonio.",
+    "universities": [
+      {
+        "description": "Capital-city flagship crowned by the UT Tower and supercomputing excellence.",
+        "name": "University of Texas at Austin"
+      },
+      {
+        "description": "Houston oak-shaded research university renowned for nanotechnology and space ties.",
+        "name": "Rice University"
+      },
+      {
+        "description": "College Station land-grant powerhouse in engineering and oceanography.",
+        "name": "Texas A&M University"
+      }
+    ]
   },
   "UT": {
     "attractions": [
@@ -3015,7 +3499,17 @@
       "Utah peach shakes"
     ],
     "tagline": "Count the arches under desert skies",
-    "transport": "Drive I-15 south for Zion or US 191 for Moab."
+    "transport": "Drive I-15 south for Zion or US 191 for Moab.",
+    "universities": [
+      {
+        "description": "Wasatch foothills flagship that helped pioneer computer graphics and the early internet.",
+        "name": "University of Utah"
+      },
+      {
+        "description": "Provo mountain-backdrop campus noted for linguistics, animation, and accounting.",
+        "name": "Brigham Young University"
+      }
+    ]
   },
   "VA": {
     "attractions": [
@@ -3079,7 +3573,21 @@
       "She-crab soup"
     ],
     "tagline": "Follow a ridge to the Atlantic",
-    "transport": "Ride Amtrak to Richmond or drive I-64 toward the coast."
+    "transport": "Ride Amtrak to Richmond or drive I-64 toward the coast.",
+    "universities": [
+      {
+        "description": "Charlottesville UNESCO campus designed by Thomas Jefferson around the Rotunda.",
+        "name": "University of Virginia"
+      },
+      {
+        "description": "Blacksburg Hokie Stone campus famed for engineering and autonomous systems.",
+        "name": "Virginia Tech"
+      },
+      {
+        "description": "Williamsburg colonial college chartered in 1693, second oldest in the nation.",
+        "name": "William & Mary"
+      }
+    ]
   },
   "VT": {
     "attractions": [
@@ -3143,7 +3651,17 @@
       "Cheddar cheese"
     ],
     "tagline": "Chase the color down country lanes",
-    "transport": "Drive Route 100 through the Green Mountains."
+    "transport": "Drive Route 100 through the Green Mountains.",
+    "universities": [
+      {
+        "description": "Burlington hillside flagship overlooking Lake Champlain, steeped in ecology.",
+        "name": "University of Vermont"
+      },
+      {
+        "description": "Green Mountain liberal arts college famous for immersive world language schools.",
+        "name": "Middlebury College"
+      }
+    ]
   },
   "WA": {
     "attractions": [
@@ -3221,7 +3739,17 @@
       "Huckleberry shakes"
     ],
     "tagline": "Hop a ferry in the shadow of volcanoes",
-    "transport": "Ride Amtrak Cascades along Puget Sound or drive I-90 to Spokane."
+    "transport": "Ride Amtrak Cascades along Puget Sound or drive I-90 to Spokane.",
+    "universities": [
+      {
+        "description": "Seattle campus framed by cherry blossoms and Mount Rainier, leading CS and medicine.",
+        "name": "University of Washington"
+      },
+      {
+        "description": "Pullman Palouse flagship renowned for viticulture, veterinary medicine, and agriculture.",
+        "name": "Washington State University"
+      }
+    ]
   },
   "WI": {
     "attractions": [
@@ -3285,7 +3813,17 @@
       "Frozen custard"
     ],
     "tagline": "Taste your way along the lakes",
-    "transport": "Take I-94 from Milwaukee to Madison."
+    "transport": "Take I-94 from Milwaukee to Madison.",
+    "universities": [
+      {
+        "description": "Lakeshore flagship on Bascom Hill famed for dairy science, genetics, and the Wisconsin Idea.",
+        "name": "University of Wisconsin-Madison"
+      },
+      {
+        "description": "Milwaukee urban Jesuit campus known for biomedical sciences and journalism.",
+        "name": "Marquette University"
+      }
+    ]
   },
   "WV": {
     "attractions": [
@@ -3349,7 +3887,17 @@
       "Apple cider"
     ],
     "tagline": "Take the winding road to the gorge",
-    "transport": "Follow US 19 across the gorge or ride Amtrak to Hinton."
+    "transport": "Follow US 19 across the gorge or ride Amtrak to Hinton.",
+    "universities": [
+      {
+        "description": "Morgantown hillside campus connected by an automated personal rapid transit system.",
+        "name": "West Virginia University"
+      },
+      {
+        "description": "Huntington Ohio Valley university celebrated for forensics and regional resilience.",
+        "name": "Marshall University"
+      }
+    ]
   },
   "WY": {
     "attractions": [
@@ -3413,6 +3961,16 @@
       "Elk chili"
     ],
     "tagline": "Watch the earth steam under wide skies",
-    "transport": "Fly into Jackson for Grand Teton or drive I-25 north from Cheyenne."
+    "transport": "Fly into Jackson for Grand Teton or drive I-25 north from Cheyenne.",
+    "universities": [
+      {
+        "description": "Laramie high-plains flagship at 7,220 feet, pioneering geology and energy research.",
+        "name": "University of Wyoming"
+      },
+      {
+        "description": "Central Wyoming institution housing the Tate Geological Museum and dinosaur fossils.",
+        "name": "Casper College"
+      }
+    ]
   }
 }

@@ -58,10 +58,10 @@ offline(async ({newPage,url}) => {
   await focused(tabs.first());
   await press('ArrowLeft');
   await focused(tabs.last());
-  assert.equal(await profile.getByRole('tab',{selected:true}).innerText(),'Natural resources');
+  assert.equal(await profile.getByRole('tab',{selected:true}).innerText(),'Universities');
   await press('Space');
   await press('Tab');
-  await focused(profile.getByRole('tabpanel',{name:'Natural resources'}));
+  await focused(profile.getByRole('tabpanel',{name:'Universities'}));
   await press('Escape');
   await focused(states.nth(1));
 

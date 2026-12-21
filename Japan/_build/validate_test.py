@@ -30,6 +30,10 @@ def load_fixture():
             'description': f"{p['kanji']}の自然が育む代表的な資源や恵みを紹介します。",
             'items': ['森林資源', '湧水・温泉', '水産資源'],
         }
+        p['universities'] = {
+            'description': f"{p['kanji']}を代表する高等学府と学術文化を紹介します。",
+            'items': [f"{p['kanji']}大学", f"{p['kanji']}県立大学"],
+        }
     return prefs, views
 
 
@@ -76,7 +80,7 @@ class EntryDescriptionsValidationTest(unittest.TestCase):
                     validate(prefs, views)
 
 
-SUBMENU_FIELDS = ('landscapes', 'naturalResources')
+SUBMENU_FIELDS = ('landscapes', 'naturalResources', 'universities')
 
 
 class SubmenuFieldValidationTest(unittest.TestCase):

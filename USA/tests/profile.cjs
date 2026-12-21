@@ -17,8 +17,8 @@ offline(async ({newPage,url}) => {
     const text = await profile.innerText();
     for (const value of [s.name,s.tagline,...s.cities.map(c => c.name),...s.attractions])
       assert.ok(text.includes(value), `${s.id} missing ${value}`);
-    assert.deepEqual(await tabs.allInnerTexts(),['Attractions','Specialties','Transport','Landscapes','Natural resources']);
-    const categories = [s.attractions,s.specialties,[s.transport],s.landscapes,s.resources];
+    assert.deepEqual(await tabs.allInnerTexts(),['Attractions','Specialties','Transport','Landscapes','Natural resources','Universities']);
+    const categories = [s.attractions,s.specialties,[s.transport],s.landscapes,s.resources,s.universities];
     for (const [i,items] of categories.entries()) {
       if (i) await tabs.nth(i-1).press('ArrowRight');
       assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
@@ -45,7 +45,7 @@ offline(async ({newPage,url}) => {
         assert.ok(card.includes(value), `${s.id} missing ${value}`);
     }
   }
-  assert.equal(art.size,255);
+  assert.equal(art.size,306);
   await tabs.first().press('End');
   await visit(states[0]);
   assert.equal(await tabs.last().getAttribute('aria-selected'),'true');

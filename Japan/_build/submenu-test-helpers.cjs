@@ -6,6 +6,7 @@ const SUBMENU_ENTRIES = [
   { name: "Transport", key: "transport", getDescription: p => p.entryDescriptions.transport, getItems: p => [p.access] },
   { name: "Landscapes", key: "landscapes", getDescription: p => p.landscapes.description, getItems: p => p.landscapes.items },
   { name: "Natural resources", key: "naturalResources", getDescription: p => p.naturalResources.description, getItems: p => p.naturalResources.items },
+  { name: "Universities", key: "universities", getDescription: p => p.universities.description, getItems: p => p.universities.items },
 ];
 
 // Mirrors the placeholder regex in validate.py: text()

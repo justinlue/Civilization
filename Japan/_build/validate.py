@@ -94,7 +94,7 @@ def validate(prefs, views):
         check(isinstance(descs, dict), f'{pid}: invalid entryDescriptions')
         for key in ENTRY_DESCRIPTION_KEYS:
             check(text(descs.get(key)), f'{pid}: invalid entryDescriptions.{key}')
-        for field in ('landscapes', 'naturalResources'):
+        for field in ('landscapes', 'naturalResources', 'universities'):
             entry = p.get(field)
             check(isinstance(entry, dict), f'{pid}: invalid {field}')
             check(text(entry.get('description')), f'{pid}: invalid {field}.description')

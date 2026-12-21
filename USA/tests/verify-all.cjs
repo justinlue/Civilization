@@ -76,6 +76,8 @@ async function verify({newPage,file,url}) {
   assert.ok(await page.evaluate(() => Promise.race([window.stampAnimated,
     new Promise(resolve => setTimeout(() => resolve(false),1500))])));
   assert.notEqual((await style()).fill,initial.fill);
+  assert.ok(await page.locator('#relief-3d path').count() >= 5, 'Selected state must render 3D extruded relief');
+  assert.equal(await page.locator('#landmark-3d .lm-stage').count(), 1, 'Selected state must render 3D scenic landmark diorama');
   assert.ok(await page.locator('#mascot').evaluate(el =>
     getComputedStyle(el,'::before').backgroundImage.includes('gradient') &&
     getComputedStyle(el,'::after').content.includes('✦')));

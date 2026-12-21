@@ -109,7 +109,7 @@ function verifyStaticDeliverable() {
     for (const key of ["attractions", "specialties", "transport"]) {
       assertCleanText(p.entryDescriptions?.[key], `${p.id}.entryDescriptions.${key}`);
     }
-    for (const field of ["landscapes", "naturalResources"]) {
+    for (const field of ["landscapes", "naturalResources", "universities"]) {
       assertCleanText(p[field]?.description, `${p.id}.${field}.description`);
       assert.ok(Array.isArray(p[field].items) && p[field].items.length >= 2 && p[field].items.length <= 3,
         `${p.id} ${field}.items must contain 2-3 items`);
@@ -279,6 +279,8 @@ async function verifyCoreMapFxAndAudio(browser) {
 
   assert.equal(await hokkaido.getAttribute("aria-pressed"), "true");
   assert.ok((await hokkaido.boundingBox()).width > homeBox.width, "Selecting prefecture should fly to frame it");
+  assert.ok(await page.locator("#main .relief-3d path").count() >= 4, "Selected prefecture should render 3D extruded relief");
+  assert.ok(await page.locator("#main .landmark-3d .lm-stage").count() === 1, "Selected prefecture should render 3D scenic landmark diorama");
   assert.match(await page.locator("#rally").innerText(), /1 \/ 47/);
   assert.equal(await page.evaluate(() => window._rallyAnim), 1, "New stamp should play #rally imprint animation");
   const fxNames = await page.evaluate(() => [...new Set(window._fx)]);
@@ -489,17 +491,17 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
 
   await page.keyboard.press("End");
   subState = await readState();
-  assert.equal(subState.focusedKey, "naturalResources", "End must jump focus to last tab");
+  assert.equal(subState.focusedKey, "universities", "End must jump focus to last tab");
   await page.keyboard.press("Enter");
   subState = await readState();
-  assert.equal(subState.panelLabelledBy, "tab-naturalResources", "Enter must activate Natural resources");
-  assert.equal(subState.tabs.find(t => t.key === "naturalResources").selected, "true");
+  assert.equal(subState.panelLabelledBy, "tab-universities", "Enter must activate Universities");
+  assert.equal(subState.tabs.find(t => t.key === "universities").selected, "true");
 
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press(" ");
   subState = await readState();
-  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Space must activate Landscapes");
-  assert.equal(subState.tabs.find(t => t.key === "landscapes").selected, "true");
+  assert.equal(subState.panelLabelledBy, "tab-naturalResources", "Space must activate Natural resources");
+  assert.equal(subState.tabs.find(t => t.key === "naturalResources").selected, "true");
 
   await page.keyboard.press("Tab");
   subState = await readState();
@@ -507,31 +509,31 @@ async function verifyFull47TourInsetsAndQuiz(browser) {
   assert.equal(subState.focusVisible, true, "Focused tabpanel must match :focus-visible");
 
   // Persistence across prefectures (keyboard switch, inset click, city card round-trip, Escape close/reopen)
-  const hokkaidoLandscapesText = subState.panelText;
+  const hokkaidoResourcesText = subState.panelText;
   const aomori = content.prefectures.find(p => p.id === "aomori");
   await page.getByLabel("青森県", { exact: true }).focus();
   await page.keyboard.press("Enter");
   subState = await readState();
-  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Selected submenu tab must persist across prefectures");
-  assert.notEqual(subState.panelText, hokkaidoLandscapesText, "Panel content must update for青森県");
-  assert.ok(subState.panelText.includes(aomori.landscapes.description));
+  assert.equal(subState.panelLabelledBy, "tab-naturalResources", "Selected submenu tab must persist across prefectures");
+  assert.notEqual(subState.panelText, hokkaidoResourcesText, "Panel content must update for 青森県");
+  assert.ok(subState.panelText.includes(aomori.naturalResources.description));
 
   await visit(page, "okinawa", "okinawa");
   const okinawa = content.prefectures.find(p => p.id === "okinawa");
   subState = await readState();
-  assert.equal(subState.panelLabelledBy, "tab-landscapes", "Selected submenu tab must persist on inset prefecture");
-  assert.ok(subState.panelText.includes(okinawa.landscapes.description));
+  assert.equal(subState.panelLabelledBy, "tab-naturalResources", "Selected submenu tab must persist on inset prefecture");
+  assert.ok(subState.panelText.includes(okinawa.naturalResources.description));
 
   await page.locator('#okinawa [data-city="naha"]').click();
   assert.equal(await profile.getByRole("tablist").count(), 0, "City card must not render submenu");
   await profile.getByRole("button", { name: "Back to profile" }).click();
-  assert.equal((await readState()).panelLabelledBy, "tab-landscapes",
+  assert.equal((await readState()).panelLabelledBy, "tab-naturalResources",
     "Selected submenu tab must persist after returning from city card");
 
   await page.keyboard.press("Escape");
   assert.ok(await profile.isHidden());
   await visit(page, "main", "hokkaido");
-  assert.equal((await readState()).panelLabelledBy, "tab-landscapes",
+  assert.equal((await readState()).panelLabelledBy, "tab-naturalResources",
     "Selected submenu tab must persist after closing and reopening profile");
   await reset.click();
 
