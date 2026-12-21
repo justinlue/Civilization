@@ -1,0 +1,139 @@
+<style>
+#start-quiz,#quiz button{border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);padding:8px 14px;background:#a5f2ca}
+#quiz{width:min(94vw,460px);max-width:96vw;background:var(--paper);color:var(--ink);border:3px solid;border-radius:24px;text-align:center;padding:20px;box-shadow:0 7px,0 18px 60px #142b4980}
+#quiz::backdrop{background:#123651ba}
+#quiz button{min-height:44px}
+#quiz #close-quiz{position:absolute;right:6px;top:5px;font-size:26px;line-height:1;width:44px;padding:0;border:0;box-shadow:none;background:none}
+#question-count{display:inline-block;text-transform:uppercase;font-size:13px;letter-spacing:2px;color:#a72c31;padding-block:5px}
+#prompt{font-size:clamp(18px,5vw,24px);line-height:1.22;margin:12px auto 18px;outline:none}
+#outline{overflow:visible;width:100%;height:clamp(84px,18vh,154px);margin:0 auto 16px;fill:#73d8bb;stroke:var(--ink)}
+#outline path{stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#choices button{background:white;padding:8px 4px}
+#choices button:disabled{cursor:default;box-shadow:none}
+#choices .right{background:#a5f2ca}
+#choices .wrong{background:#ffb5a7}
+#quiz-guide:not(:empty){margin-top:16px}
+#result{font-size:18px;font-weight:800;margin:8px 0 12px}
+#quiz #advance,#quiz button:enabled:hover,#start-quiz:hover{background:var(--gold)}
+#quiz button:focus-visible,#start-quiz:focus-visible{outline:3px solid #1352ac;outline-offset:3px}
+@media(max-width:850px){#hud #brand{display:none}#hud #mascot{margin-right:auto}}
+@media(max-width:420px){
+ #start-quiz{font-size:14px;padding:10px 6px}
+ #hud #mascot span{padding:2px;font-size:10px}
+ #hud #mascot svg{width:32px}
+ #hud #reset-stamps,#hud #stamp-count{padding-inline:4px}
+ #quiz{padding:13px}
+ #choices button{font-size:14px}
+}
+</style>
+<button id="start-quiz">Quiz</button>
+<dialog id="quiz" aria-label="USA Quiz">
+  <button aria-label="Close quiz" id="close-quiz">×</button>
+  <b id="question-count"></b>
+  <h2 id="prompt" tabindex="-1"></h2>
+  <svg id="outline" role="img" aria-label="State outline"><path/></svg>
+  <div id="choices" role="group" aria-label="Answer choices"></div>
+  <div id="quiz-guide"></div>
+  <p role="status" id="result"></p>
+  <button id="advance"></button>
+</dialog>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const quiz = get('quiz'), start = get('start-quiz'), choices = get('choices');
+  get('mute').before(start);
+  get('close-quiz').onclick = () => quiz.close();
+  quiz.onkeydown = event => event.stopPropagation();
+  const states = Object.values(profiles).filter(state=>state.id!=='DC');
+  function shuffle(items) {
+    const copy = items.slice();
+    for (let i=copy.length-1;i>0;i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
+  }
+  const prompt = get('prompt'), count = get('question-count'), outline = get('outline');
+  const result = get('result'), advance = get('advance'), mascot = get('mascot');
+  const restoreGuide = () => get('rally').before(mascot);
+  quiz.onclose = restoreGuide;
+  let deck, score, best = 0;
+  const key = 'usa-tour.best';
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isInteger(saved) && saved>=0 && saved<=10) best = saved;
+  } catch { /* Storage may be disabled on file URLs. */ }
+  function begin() {
+    const kinds = shuffle(['capital','outline','specialty']);
+    const targets = shuffle(states).slice(0,10);
+    deck = shuffle(targets.map((state,i)=>({state,kind:kinds[i%3]})));
+    score = 0;
+    next();
+  }
+  function next() {
+    restoreGuide();
+    choices.replaceChildren();
+    outline.style.display = 'none';
+    advance.hidden = true;
+    result.textContent = '';
+    if (!deck.length) {
+      count.textContent = 'Round complete';
+      prompt.textContent = 'Score: '+score+' / 10';
+      result.textContent = 'Best: '+best+' / 10';
+      advance.textContent = 'Play again';
+      advance.onclick = begin;
+      advance.hidden = false;
+    } else {
+      count.textContent = 'Question '+(11-deck.length)+' of 10';
+      ask(deck.pop());
+    }
+    prompt.focus();
+  }
+  function ask({state,kind}) {
+    if (kind==='outline') {
+      prompt.textContent = 'Which state matches this outline?';
+      const path = document.querySelector('.state[data-id="'+state.id+'"]');
+      const {x,y,width,height} = path.getBBox();
+      outline.setAttribute('viewBox',[x,y,width,height].join(' '));
+      outline.querySelector('path').setAttribute('d',path.getAttribute('d'));
+      outline.style.display = 'block';
+    } else if (kind==='capital') {
+      prompt.textContent = 'Which state has the capital '+state.cities.find(c=>c.capital).name+'?';
+    } else {
+      const [a,b] = shuffle(state.specialties);
+      prompt.textContent = 'Which state lists both specialties in its profile? '+a+' and '+b;
+    }
+    const others = shuffle(states.filter(s=>s!==state)).slice(0,3);
+    for (const option of shuffle([state,...others])) {
+      const button = document.createElement('button');
+      button.textContent = option.name;
+      choices.append(button);
+      button.onclick = () => {
+        for (const choice of choices.children) {
+          choice.disabled = true;
+          if (choice.textContent===state.name) choice.className = 'right';
+        }
+        const correct = option===state;
+        if (correct) score++;
+        else button.className = 'wrong';
+        if (!deck.length && score>best) {
+          best = score;
+          try { localStorage.setItem(key,String(best)); } catch { /* Keep the session best. */ }
+        }
+        get('quiz-guide').append(mascot);
+        window.dispatchEvent(new CustomEvent('tour:answer',{detail:{correct}}));
+        result.textContent = (correct?'Correct! ':'Not quite! ')+state.name+'.';
+        advance.textContent = deck.length?'Next question':'See score';
+        advance.onclick = next;
+        advance.hidden = false;
+        advance.focus();
+      };
+    }
+  }
+  start.onclick = () => {
+    quiz.showModal();
+    begin();
+  };
+})();
+</script>
