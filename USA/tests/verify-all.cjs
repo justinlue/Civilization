@@ -64,10 +64,17 @@ async function verify({newPage,file,url}) {
   await label.hover();
   assert.ok((await style()).edge > initial.edge);
   assert.match(await page.getByRole('tooltip').innerText(),/Colorado.*Denver.*Unvisited/s);
+  // Observe even a short animation when the browser is under load.
+  await page.evaluate(() => {
+    const toast = document.getElementById('stamp-toast');
+    window.stampAnimated = new Promise(resolve =>
+      toast.addEventListener('animationstart',() => resolve(true),{once:true}));
+  });
   await label.click();
   const toast = page.getByText('Colorado stamped!',{exact:true});
   await toast.waitFor();
-  assert.ok(await toast.evaluate(el => el.getAnimations().length > 0));
+  assert.ok(await page.evaluate(() => Promise.race([window.stampAnimated,
+    new Promise(resolve => setTimeout(() => resolve(false),1500))])));
   assert.notEqual((await style()).fill,initial.fill);
   assert.ok(await page.locator('#mascot').evaluate(el =>
     getComputedStyle(el,'::before').backgroundImage.includes('gradient') &&
