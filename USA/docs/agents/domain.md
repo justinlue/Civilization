@@ -25,6 +25,7 @@ Georgetown is a neighborhood within Washington, D.C.
 - The shell emits `tour:select` with `{id, name}` on a visit. A first visit emits
   `tour:stamp`. Reaching 51 emits `tour:complete` and opens the certificate, which
   remains available from the counter. Returning to a State leaves the count unchanged.
+  Keyboard selection also emits `tour:focus-cities` so the profile can focus its first pin.
 - Reset view closes the profile and keeps Stamps. Confirming Reset stamps clears
   the collection and resets the view. Quiz scores are independent of the rally.
 - The Quiz gives four State choices per outline, capital or Specialty. Each submitted

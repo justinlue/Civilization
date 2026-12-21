@@ -20,6 +20,8 @@ offline(async ({newPage,url}) => {
   const action = name => quiz.getByRole('button',{name});
   async function round(points) {
     const types = new Set();
+    const district = profiles.find(p=>p.id==='DC').name;
+    let districtAnswer = false, districtDistractor = false;
     for (let n=1;n<=10;n++) {
       assert.ok(await quiz.getByText('Question '+n+' of 10').isVisible());
       const prompt = await quiz.getByRole('heading').innerText();
@@ -28,9 +30,12 @@ offline(async ({newPage,url}) => {
       let answer;
       if (prompt.includes('outline')) {
         types.add('outline');
-        const outline = quiz.getByRole('img',{name:'State outline'});
+        const outline = quiz.getByRole('img',{name:/outline/i});
         assert.ok(await outline.isVisible());
         answer = outlines[await outline.locator('path').getAttribute('d')];
+      } else if (prompt.includes('national capital')) {
+        types.add('capital');
+        answer = district;
       } else if (prompt.includes('capital')) {
         types.add('capital');
         answer = profiles.find(p=>p.cities.some(c=>c.capital && prompt.endsWith(c.name+'?')))?.name;
@@ -41,10 +46,14 @@ offline(async ({newPage,url}) => {
         answer = matches[0].name;
       }
       assert.ok(options.includes(answer),prompt);
+      if (answer===district) {
+        assert.doesNotMatch(prompt,/which state/i);
+        districtAnswer = true;
+      } else if (options.includes(district)) districtDistractor = true;
       assert.ok(await choices.evaluateAll(items=>items.every(b=>b.offsetHeight>=44)));
       const correct = n<=points;
       await choices.nth(options.findIndex(name=>(name===answer)===correct)).click();
-      assert.ok(await quiz.getByText((correct?'Correct! ':'Not quite! ')+answer+'.').isVisible());
+      assert.ok(await quiz.getByText((correct?'Correct! ':'Not quite! ')+answer.replace(/\.?$/,'.'),{exact:true}).isVisible());
       assert.ok(await quiz.getByRole('img',{name:'Pip the eagle'}).isVisible());
       assert.ok(await quiz.getByText(correct?/High five/:/Try again/).isVisible());
       assert.ok(await choices.evaluateAll(items=>items.every(b=>b.disabled)));
@@ -53,9 +62,14 @@ offline(async ({newPage,url}) => {
     }
     assert.equal(types.size,3);
     assert.ok(await quiz.getByText('Score: '+points+' / 10').isVisible());
+    return {districtAnswer,districtDistractor};
   }
+  await page.evaluate(()=> {
+    let seed = 38; // Includes D.C. as the national capital and as a distractor.
+    Math.random = () => (seed = seed*16807%2147483647)/2147483647;
+  });
   await start.click();
-  await round(7);
+  assert.deepEqual(await round(7),{districtAnswer:true,districtDistractor:true});
   assert.ok(await quiz.getByText('Best: 7 / 10').isVisible());
   await page.reload();
   await start.click();

@@ -81,19 +81,27 @@ async function verify({newPage,file,url}) {
     getComputedStyle(el,'::after').content.includes('✦')));
 
   // Stories 14, 15, 18. Offset pins may move, but their geographic anchors must stay put.
+  // Worked canvas coordinates for Denver, Juneau and Honolulu, using
+  // Mercator northing log(tan(pi/4 + latitude/2)) with latitude in radians.
+  // These also catch a shared projection error in both outlines and pins.
+  const capitalAnchors = {
+    CO:[343.814,236.471],
+    AK:[159.150,510.805],
+    HI:[253.223,491.583]
+  };
   await page.emulateMedia({reducedMotion:'reduce'});
   for (const id of ids) {
     await page.locator(`path.state[data-id=${id}]`).press('Enter');
     if (await page.getByRole('dialog').isVisible()) await page.keyboard.press('Escape');
-    const pins = await page.locator('#markers [role=button]').evaluateAll((markers,{id,cities}) =>
+    const pins = await page.locator('#markers [role=button]').evaluateAll((markers,{id,cities,anchor}) =>
       markers.map((el,i) => {
-        const {lat,lon} = cities[i];
-        const [x,y] = tour.project(id,lat,lon);
+        const {lat,lon,capital} = cities[i];
+        const [x,y] = capital && anchor ? anchor : tour.project(id,lat,lon);
         const point = new DOMPoint().matrixTransform(el.getCTM());
         const target = new DOMPoint(x,y).matrixTransform(el.parentNode.getCTM());
         return {error:Math.hypot(point.x-target.x,point.y-target.y),
           fill:getComputedStyle(el.querySelector('.pin')).fill};
-      }),states[id]);
+      }),{...states[id],anchor:capitalAnchors[id]});
     const cities = states[id].cities;
     assert.equal(pins.length,cities.length);
     const capital = cities.findIndex(c => c.capital);
