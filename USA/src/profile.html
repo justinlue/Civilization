@@ -122,7 +122,7 @@
   });
   const markers = document.querySelector('#markers');
   const card = panel.querySelector('#city-card');
-  function showCity(index) {
+  function showCity(index, opener) {
     for (const group of [cities,markers]) {
       [...group.children].forEach((child,i) => child.setAttribute('aria-pressed', i === index));
     }
@@ -135,7 +135,7 @@
     close.setAttribute('aria-label','Close city');
     close.onclick = () => {
       showCity(-1);
-      cities.children[index].focus();
+      opener.focus();
     };
     const heading = document.createElement('h3');
     heading.textContent = city.name + (city.capital ? ' ★ Capital' : '');
@@ -203,13 +203,13 @@
     marker.append(title);
     marker.onclick = event => {
       event.stopPropagation();
-      showCity(index);
+      showCity(index,marker);
     };
     marker.onkeydown = event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         event.stopPropagation();
-        showCity(index);
+        showCity(index,marker);
       }
     };
     markerParts.push({
@@ -243,7 +243,7 @@
       const button = document.createElement('button');
       button.textContent = (city.capital ? '★ ' : '') + city.name;
       button.classList.toggle('capital',city.capital);
-      button.onclick = () => showCity(i);
+      button.onclick = () => showCity(i,button);
       cities.append(button);
     }
     resizePins(window.tour.scale);
