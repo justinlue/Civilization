@@ -18,8 +18,11 @@ Domain vocabulary for the Japan tourism-map game. Terms are in Japanese where th
 - **Transport note (交通)** — A short, practical summary of how to reach and get around: shinkansen lines, airports, main rail lines.
 - **Landscape (景観)** — A memorable view or scenery a Prefecture is known for.
 - **Natural resource (自然の恵み)** — A notable natural feature or resource a Prefecture is known for.
+- **University (高等学府)** — A notable higher-education institution in a Prefecture (e.g. 東京大学, 京都大学, 北海道大学).
+- **3D landmark diorama (3D 名勝)** — The raised isometric SVG scenic landmark and 3D extruded relief plinth displayed on the selected Prefecture (e.g. 富士山 on 山梨県), accompanied by a badge in the profile header.
+- **3D view** — An optional tabletop perspective tilt mode toggled from the map controls (`3D`).
 - **Profile submenu** — The set of selectable entries shown inside a Prefecture profile.
-- **Submenu entry** — One selectable category in the Profile submenu (e.g. Attractions, Specialties, Transport, Landscapes, Natural resources). Each Submenu entry pairs an illustration and a description with its content.
+- **Submenu entry** — One selectable category in the Profile submenu (Attractions, Specialties, Transport, Landscapes, Natural resources, Universities). Each Submenu entry pairs an interactive 3D-tilt illustration and a description with its content.
 
 ## Game
 

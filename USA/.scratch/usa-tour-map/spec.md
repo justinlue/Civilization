@@ -20,13 +20,17 @@ zoomable, pannable vector map, profiles, stamp rally, original mascot and quiz �
 states plus Washington, D.C. (51 units), in English.
 
 - Hovering a State highlights its outline. Clicking selects it, flies the viewport to frame it,
-  opens its profile, and awards its Stamp.
+  elevates the State with a 3D extruded relief plinth and its signature 3D scenic landmark diorama
+  (e.g. Golden Gate Bridge on CA, Statue of Liberty on NY, Grand Canyon on AZ, MIT Great Dome on
+  MA), opens its profile, and awards its Stamp. A `3D` button toggles a tabletop perspective view.
 - The 51 States are colour-grouped by the 4 Census Regions (Northeast, Midwest, South, West) for
   colour and legend only. Alaska and Hawaii sit in framed Insets.
 - Each State profile has the **Profile submenu** introduced for Japan: data-driven **Submenu
-  entries** — Attractions, Specialties, Transport, Landscapes and Natural resources — each with an
-  original inline-SVG illustration and description. Profiles show the State capital and 2–4 Popular
-  cities marked at real coordinates; city cards stay compact.
+  entries** — Attractions, Specialties, Transport, Landscapes, Natural resources, and
+  **Universities** (e.g. MIT, Harvard, Stanford, Columbia) — each with an original interactive
+  3D-tilt inline-SVG postcard illustration and description. Profiles also display a `3D Landmark`
+  badge and show the State capital and 2–4 Popular cities marked at real coordinates; city cards
+  stay compact.
 - A Stamp rally tracks progress `n / 51` in localStorage, with a reset (confirm) and a 51/51
   celebration plus an original completion certificate.
 - An original US-flavoured SVG Mascot comments in speech bubbles; sparkle transitions, manga
@@ -87,11 +91,11 @@ states plus Washington, D.C. (51 units), in English.
 - **Delivery**: one self-contained USA HTML file with inline CSS, JS, SVG geometry and content data; no external CDN, fonts, images or audio. Total under ~4 MB.
 - **Architecture**: mirrors the Japan app — a runtime single HTML file; build and test artifacts kept separate from runtime; its own agent guidance, glossary, domain docs, specs and issues; no package manager or third-party runtime dependencies.
 - **Map geometry**: derived offline from GADM 4.1 USA ADM1 polygons (fetched at build time only, never at runtime) with the same Web-Mercator projection, Douglas–Peucker simplification, island culling and coordinate rounding as Japan. Coordinate views: **Mainland** (contiguous 48 states + D.C.) and Insets for **Alaska** and **Hawaii**. Each view normalised to a 1000-wide viewBox.
-- **Map interaction**: same single SVG pan/zoom group with wheel zoom toward cursor, drag pan, double-click zoom, touch pinch/drag, ＋/－/reset, animated fly-to framing (switching focus to the relevant view for inset states), hover edge highlight, distinct selected style.
+- **Map interaction**: same single SVG pan/zoom group with wheel zoom toward cursor, drag pan, double-click zoom, touch pinch/drag, ＋/－/reset/3D controls, animated fly-to framing (switching focus to the relevant view for inset states), hover edge highlight, plus a non-interactive 3D extruded relief plinth (`#relief-3d`) and zoom-compensated 3D isometric scenic landmark diorama (`#landmark-3d`) rendered beneath `#markers` so city pins stay unobstructed and `#land` keyboard order stays intact.
 - **Projection of cities**: the same Mercator formula and view transform as the polygons so markers land at real locations.
-- **Data model**: static content for 51 States: id, name, Region, tagline, 2–3 Attractions, 2–3 Specialties, Transport note, 2–3 Landscapes (with a short description), 2–3 Natural resources (with a short description), and 2–4 Popular cities (one flagged as State capital) each with name, lat/lon, 1–2 Attractions, 1–2 Specialties and a transport line. A validation script checks count = 51, unique ids, one capital per state, coordinates inside the USA's bounds and near the right state, no placeholder text, and every submenu entry populated.
-- **Profile submenu**: data-driven Submenu entries (Attractions, Specialties, Transport, Landscapes, Natural resources); one panel at a time; selected entry preserved across state changes; ARIA tablist/tab/tabpanel with roving tabindex and arrow keys; works in phone bottom sheet; city cards stay compact.
-- **Illustrations**: original inline SVG per State × entry, built from a category template plus per-state motif/palette; no raster images or base64 payloads.
+- **Data model**: static content for 51 States: id, name, Region, tagline, 2–3 Attractions, 2–3 Specialties, Transport note, 2–3 Landscapes (with name and description), 2–3 Natural resources (with name and description), 2–3 Universities (with name and description), and 2–4 Popular cities (one flagged as State capital) each with name, lat/lon, 1–2 Attractions, 1–2 Specialties and a transport line. A validation script checks count = 51, unique ids, one capital per state, coordinates inside the USA's bounds and near the right state, no placeholder text, and every submenu entry populated.
+- **Profile submenu**: data-driven Submenu entries (Attractions, Specialties, Transport, Landscapes, Natural resources, Universities); one panel at a time; selected entry preserved across state changes; interactive 3D-tilt postcard hover (respecting reduced motion); ARIA tablist/tab/tabpanel with roving tabindex and arrow keys; works in phone bottom sheet; city cards stay compact.
+- **Illustrations**: original inline SVG per State × entry (51 × 6 = 306 distinct postcards), built from a category template plus per-state motif/palette; no raster images or base64 payloads.
 - **State**: current selection, hovered item, stamp set, quiz best score, mute flag — persisted in localStorage with try/catch fallback; reset with confirm.
 - **Quiz**: generated client-side from content data; 10 random questions; three types (state outline drawn from simplified geometry, State capital → State, Specialty → State); 4 options; immediate feedback; score screen; best score stored.
 - **Mascot & styling**: an original inline-SVG mascot with speech-bubble component driven by game events; CSS sparkles/speed-lines; system font stack (no webfont downloads); English chrome and content.

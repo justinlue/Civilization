@@ -12,16 +12,23 @@ city anchors. It maps each view onto the shared SVG canvas. When pins overlap, l
 lines preserve the connection between the visible pin and its geographic anchor.
 
 Each English profile has a tagline, 2–3 Attractions, 2–3 Specialties, a Transport note,
-2–3 Landscapes and 2–3 Natural resources. Each Landscape and Natural resource has a
-name and description. Each of the 2–4 cities has coordinates inside the State, 1–2
-Attractions, 1–2 Specialties and a Transport note. Exactly one city is the capital.
-Georgetown is a neighborhood within Washington, D.C.
+2–3 Landscapes, 2–3 Natural resources and 2–3 Universities. Each Landscape, Natural resource
+and University has a name and description. Each of the 2–4 cities has coordinates inside
+the State, 1–2 Attractions, 1–2 Specialties and a Transport note. Exactly one city is the
+capital. Georgetown is a neighborhood within Washington, D.C.
 
 ## Exploration and rewards
 
-- Hover previews the State, capital and Stamp status. Selecting a State opens its profile.
-  Attractions is the initial tab. Changing States retains the active tab. A city opens a
-  compact card within the profile. On narrow screens the profile uses a bottom sheet.
+- Hover previews the State, capital and Stamp status. Selecting a State opens its profile,
+  lifts the State visually via non-interactive `#relief-3d` extrusion and pops up its
+  per-state 3D scenic landmark diorama in `#landmark-3d` (below `#markers` so pins stay
+  unobstructed, without reordering `#land` button focus order). `tour.landmark(id)` exposes
+  the landmark metadata for the profile's `3D Landmark` pill. Attractions is the initial tab.
+  Changing States retains the active tab across all 6 categories (`Attractions`,
+  `Specialties`, `Transport`, `Landscapes`, `Natural resources`, `Universities`). Postcard
+  illustrations tilt gently in 3D on pointer hover, and the `3D` map button toggles a
+  tabletop perspective view. A city opens a compact card within the profile. On narrow
+  screens the profile uses a bottom sheet.
 - The shell emits `tour:select` with `{id, name}` on a visit. A first visit emits
   `tour:stamp`. Reaching 51 emits `tour:complete` and opens the certificate, which
   remains available from the counter. Returning to a State leaves the count unchanged.

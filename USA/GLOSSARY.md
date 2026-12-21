@@ -18,8 +18,11 @@ Domain vocabulary for the USA tourism-map game. Terms are in English, the langua
 - **Transport note** — A short, practical summary of how to reach and get around: main highways, rail lines, airports.
 - **Landscape** — A memorable view or scenery a State is known for.
 - **Natural resource** — A notable natural feature or resource a State is known for.
+- **University** — A notable higher-education institution or research university in a State (e.g. MIT, Harvard, Stanford, Columbia).
+- **3D landmark diorama** — The raised isometric SVG scenic landmark and 3D extruded relief plinth rendered on the selected State (e.g. Golden Gate Bridge on California, Statue of Liberty on New York, Grand Canyon on Arizona), paired with a header badge in the profile panel.
+- **3D view** — An optional tabletop perspective tilt mode toggled from the map controls (`3D`).
 - **Profile submenu** — The set of selectable entries shown inside a State profile.
-- **Submenu entry** — One selectable category in the Profile submenu (Attractions, Specialties, Transport, Landscapes, Natural resources). Each Submenu entry pairs an illustration and a description with its content.
+- **Submenu entry** — One selectable category in the Profile submenu (Attractions, Specialties, Transport, Landscapes, Natural resources, Universities). Each Submenu entry pairs an interactive 3D-tilt illustration and a description with its content.
 
 ## Game
 

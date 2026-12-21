@@ -20,17 +20,19 @@ driven by data, not hardcoded to a fixed pair. Selecting an entry shows that ent
 short description and details.
 
 - **Entries**: Attractions (existing sightings content), Specialties (existing food content),
-  Transport (existing access note), plus two new categories — **Landscapes** and **Natural
-  resources**. The entry list is data-driven so further categories can be added later.
+  Transport (existing access note), plus **Landscapes**, **Natural resources**, and
+  **Universities** (知名高等学府, e.g. 東京大学, 京都大学, 北海道大学). The entry list is data-driven
+  so further categories can be added later.
 - **Existing content**: Attractions, Specialties and Transport become submenu entries so every
   entry has the same shape: an image, a description and its list/detail content. Existing lists are
   kept; each entry gains a category illustration and a short description.
-- **New content**: Every Prefecture has a Landscapes entry (a short description plus 2–3 named
-  landscapes) and a Natural resources entry (a short description plus 2–3 named natural resources),
-  all original, factual and placeholder-free.
-- **Images**: Original inline SVG illustrations — no bitmaps, no external assets, no network
-  requests. Each Prefecture × entry has its own illustration produced from a per-category visual
-  template combined with a per-prefecture motif and palette, keeping the file tiny.
+- **New content**: Every Prefecture has Landscapes, Natural resources, and Universities entries
+  (each with a short Japanese description plus 2–3 named items), all original, factual and
+  placeholder-free.
+- **Images**: Original inline SVG illustrations — no bitmaps, no external assets, no `url()`, no
+  network requests. Each Prefecture × entry has its own illustration (47 × 6 = 282 distinct SVGs)
+  produced from a per-category visual template combined with a per-prefecture motif and palette,
+  with pointer-driven 3D tilt hover parallax (disabled under `prefers-reduced-motion`).
 - **Placement**: The submenu lives inside the profile panel (desktop side panel and phone bottom
   sheet). City cards stay compact and do not get a submenu.
 - **State**: The selected entry is preserved when switching between Prefectures; a fresh session
@@ -62,8 +64,8 @@ short description and details.
 
 - **Delivery**: stay in the single self-contained Japan HTML file; inline CSS/JS/SVG only, zero
   external assets or network requests, total under ~4 MB.
-- **Data model**: each Prefecture record gains two new fields alongside its existing spots, foods
-  and access fields — one for Landscapes and one for Natural resources, each with a short
+- **Data model**: each Prefecture record carries structured entries alongside its existing spots,
+  foods and access fields — `landscapes`, `naturalResources`, and `universities`, each with a short
   description and 2–3 named items. Submenu entries are described by one data-driven list (id,
   label, description, content source, illustration) rather than per-tab markup; the same
   description + illustration shape applies to every entry.
@@ -75,9 +77,9 @@ short description and details.
   Prefecture selection; defaults to Attractions.
 - **Accessibility**: ARIA tablist/tab/tabpanel, roving tabindex, arrow-key and Enter/Space handling,
   visible focus, reduced-motion awareness.
-- **Validation**: the content validator is extended to require, for all 47 Prefectures, non-empty
-  Landscapes and Natural resources entries (description + 2–3 items), a description on every
-  existing entry, and placeholder-free text.
+- **Validation**: the content validator requires, for all 47 Prefectures, non-empty
+  `landscapes`, `naturalResources`, and `universities` entries (description + 2–3 items), a
+  description on every existing entry, and placeholder-free text.
 - **Tests**: existing browser suites are updated for the submenu structure; new/extended tests cover
   tab switching, keyboard navigation, selection preservation across prefectures, content presence
   for all 47, and the zero-external-asset / size budget checks.

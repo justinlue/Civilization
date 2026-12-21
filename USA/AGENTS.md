@@ -42,8 +42,12 @@ Edit `src/` and `data/`. The build embeds both JSON files and the HTML fragments
 `src/index.html`. Keep all scripts, styles and SVG in the output. Use system fonts and
 WebAudio so the game works from a local file without downloads.
 
-- The shell owns the SVG camera, projection, hover and selection. The profile fragment
-  renders the submenu, illustrations, city markers and cards.
+- The shell owns the SVG camera, projection, hover, selection, 3D extruded state relief plinth,
+  51 per-state 3D isometric scenic landmark dioramas (rendered in non-interactive `#relief-3d` and
+  `#landmark-3d` layers without reordering `#land` or obscuring `#markers`), and the `3D` tabletop
+  perspective toggle. The profile fragment renders the 6-tab submenu (`Attractions`, `Specialties`,
+  `Transport`, `Landscapes`, `Natural resources`, `Universities`), 3D-tilt postcard illustrations,
+  featured `3D Landmark` badge, city markers and cards.
 - Stamps listens to selection. Quiz reads profiles and outlines. Pip reacts to game events
   and provides synthesized sound. Keep these interactions on the shared window events
   described in the domain notes.
