@@ -122,6 +122,16 @@
   });
   const markers = document.querySelector('#markers');
   const card = panel.querySelector('#city-card');
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !event.defaultPrevented && !panel.hidden && !card.hidden &&
+        !event.ctrlKey && !event.metaKey && !event.altKey && !document.querySelector(':modal')) {
+      event.preventDefault();
+      card.querySelector('button').click();
+    }
+  });
+  window.addEventListener('tour:focus-cities',()=>{
+    markers.firstElementChild?.focus({preventScroll:true});
+  });
   function showCity(index, opener) {
     for (const group of [cities,markers]) {
       [...group.children].forEach((child,i) => child.setAttribute('aria-pressed', i === index));

@@ -32,7 +32,7 @@
   <button aria-label="Close quiz" id="close-quiz">×</button>
   <b id="question-count"></b>
   <h2 id="prompt" tabindex="-1"></h2>
-  <svg id="outline" role="img" aria-label="State outline"><path/></svg>
+  <svg id="outline" role="img" aria-label="Map outline"><path/></svg>
   <div id="choices" role="group" aria-label="Answer choices"></div>
   <div id="quiz-guide"></div>
   <p role="status" id="result"></p>
@@ -45,7 +45,8 @@
   get('mute').before(start);
   get('close-quiz').onclick = () => quiz.close();
   quiz.onkeydown = event => event.stopPropagation();
-  const states = Object.values(profiles).filter(state=>state.id!=='DC');
+  const states = Object.values(profiles);
+  const roundLength = 10;
   function shuffle(items) {
     const copy = items.slice();
     for (let i=copy.length-1;i>0;i--) {
@@ -62,11 +63,11 @@
   const key = 'usa-tour.best';
   try {
     const saved = Number(localStorage.getItem(key));
-    if (Number.isInteger(saved) && saved>=0 && saved<=10) best = saved;
+    if (Number.isInteger(saved) && saved>=0 && saved<=roundLength) best = saved;
   } catch { /* Storage may be disabled on file URLs. */ }
   function begin() {
     const kinds = shuffle(['capital','outline','specialty']);
-    const targets = shuffle(states).slice(0,10);
+    const targets = shuffle(states).slice(0,roundLength);
     deck = shuffle(targets.map((state,i)=>({state,kind:kinds[i%3]})));
     score = 0;
     next();
@@ -79,30 +80,31 @@
     result.textContent = '';
     if (!deck.length) {
       count.textContent = 'Round complete';
-      prompt.textContent = 'Score: '+score+' / 10';
-      result.textContent = 'Best: '+best+' / 10';
+      prompt.textContent = 'Score: '+score+' / '+roundLength;
+      result.textContent = 'Best: '+best+' / '+roundLength;
       advance.textContent = 'Play again';
       advance.onclick = begin;
       advance.hidden = false;
     } else {
-      count.textContent = 'Question '+(11-deck.length)+' of 10';
+      count.textContent = 'Question '+(roundLength+1-deck.length)+' of '+roundLength;
       ask(deck.pop());
     }
     prompt.focus();
   }
   function ask({state,kind}) {
     if (kind==='outline') {
-      prompt.textContent = 'Which state matches this outline?';
+      prompt.textContent = 'Which place matches this outline?';
       const path = document.querySelector('.state[data-id="'+state.id+'"]');
       const {x,y,width,height} = path.getBBox();
       outline.setAttribute('viewBox',[x,y,width,height].join(' '));
       outline.querySelector('path').setAttribute('d',path.getAttribute('d'));
       outline.style.display = 'block';
     } else if (kind==='capital') {
-      prompt.textContent = 'Which state has the capital '+state.cities.find(c=>c.capital).name+'?';
+      prompt.textContent = state.id==='DC' ? 'Which place is the national capital?' :
+        'Which state has the capital '+state.cities.find(c=>c.capital).name+'?';
     } else {
       const [a,b] = shuffle(state.specialties);
-      prompt.textContent = 'Which state lists both specialties in its profile? '+a+' and '+b;
+      prompt.textContent = 'Which place lists both specialties in its profile? '+a+' and '+b;
     }
     const others = shuffle(states.filter(s=>s!==state)).slice(0,3);
     for (const option of shuffle([state,...others])) {
@@ -123,7 +125,7 @@
         }
         get('quiz-guide').append(mascot);
         window.dispatchEvent(new CustomEvent('tour:answer',{detail:{correct}}));
-        result.textContent = (correct?'Correct! ':'Not quite! ')+state.name+'.';
+        result.textContent = (correct?'Correct! ':'Not quite! ')+state.name+(state.name.endsWith('.')?'':'.');
         advance.textContent = deck.length?'Next question':'See score';
         advance.onclick = next;
         advance.hidden = false;

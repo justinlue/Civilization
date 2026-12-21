@@ -109,6 +109,23 @@ body.profile-open #legend{display:none}
     const height = map.clientHeight - (sheet ? panel.height : panel?.width ? 0 : 50);
     return {width,height};
   }
+  // Tab can cross between the selected state's pins and distant outlines.
+  // Preserve the zoom unless the focused item is larger than the visible map.
+  let tabbing = false;
+  window.addEventListener('keydown',e=>{ tabbing = e.key==='Tab'; });
+  window.addEventListener('keyup',()=>{ tabbing = false; });
+  map.addEventListener('focusin',({target})=>{
+    if (!tabbing || !target.matches('[role=button]')) return;
+    // A flight still in progress could carry even a visible target offscreen.
+    cancelAnimationFrame(animation);
+    const {width,height} = visibleArea();
+    const mapBox = map.getBoundingClientRect(), box = target.getBoundingClientRect();
+    const left = box.left-mapBox.left, top = box.top-mapBox.top;
+    if (left>=4 && top>=4 && left+box.width<=width-4 && top+box.height<=height-4) return;
+    const ratio = Math.min(1,Math.max(1,width-40)/box.width,Math.max(1,height-40)/box.height);
+    render({k:camera.k*ratio,x:width/2+(camera.x-left-box.width/2)*ratio,
+      y:height/2+(camera.y-top-box.height/2)*ratio});
+  });
   function frame(animate=true) {
     cancelAnimationFrame(animation);
     const {width,height} = visibleArea();
@@ -267,11 +284,7 @@ body.profile-open #legend{display:none}
   get('controls').children[1].onclick=()=>zoom(1/1.4);
   window.addEventListener('keydown',e=>{
     if(e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || document.querySelector(':modal')) return;
-    if (e.key==='Escape') {
-      const closeCity = get('profile')?.querySelector('#city-card:not([hidden]) button');
-      if (selected && closeCity) closeCity.click();
-      else reset();
-    }
+    if (e.key==='Escape') reset();
     if (e.key==='+' || e.key==='=') zoom(1.4);
     if (e.key==='-') zoom(1/1.4);
     if (e.key==='0') reset();
@@ -280,7 +293,7 @@ body.profile-open #legend{display:none}
     if (targetId(e) && ['Enter',' '].includes(e.key)) {
       e.preventDefault();
       select(targetId(e));
-      get('markers').firstElementChild?.focus({preventScroll:true});
+      emit('focus-cities',detail(targetId(e)));
     }
   });
   get('controls').lastElementChild.onclick=reset;

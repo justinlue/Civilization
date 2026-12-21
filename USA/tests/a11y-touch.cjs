@@ -15,6 +15,18 @@ offline(async ({newPage,url}) => {
   await focused(states.nth(1));
   await press('Space');
   await focused(pins.first());
+  async function visibleFocus(target) {
+    await focused(target);
+    const box = await target.boundingBox();
+    const map = await page.locator('#map').boundingBox();
+    const panel = await profile.boundingBox();
+    assert.ok(box.x>=map.x && box.x+box.width<=(panel?.x ?? map.width) &&
+      box.y>=map.y && box.y+box.height<=map.y+map.height,JSON.stringify(box));
+  }
+  await press('Shift+Tab');
+  await visibleFocus(states.last());
+  await press('Tab');
+  await visibleFocus(pins.first());
   await press('Tab');
   await focused(pins.nth(1));
   await press('Enter');
@@ -52,6 +64,42 @@ offline(async ({newPage,url}) => {
   await focused(profile.getByRole('tabpanel',{name:'Natural resources'}));
   await press('Escape');
   await focused(states.nth(1));
+
+  for (let i=0;i<5;i++) await press('+');
+  await press('Tab');
+  await visibleFocus(states.nth(2));
+  await press('Shift+Tab');
+  await visibleFocus(states.nth(1));
+
+  // Shift+Tab during a flight must keep the new focus in view.
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await press('0');
+  await page.waitForTimeout(500);
+  await states.first().press('Enter');
+  await press('Shift+Tab');
+  await page.waitForTimeout(500);
+  await visibleFocus(states.last());
+  // Enter alone transfers focus without interrupting the flight.
+  await press('0');
+  await page.waitForTimeout(500);
+  await states.last().focus();
+  for (let i=0;i<6;i++) await press('+');
+  await press('Enter');
+  await focused(pins.first());
+  await page.waitForTimeout(500);
+  const wyoming = await states.last().boundingBox();
+  assert.ok(Math.abs(wyoming.x+wyoming.width/2-(await profile.boundingBox()).x/2)<2,JSON.stringify(wyoming));
+
+  // Pan the last pin beneath the side panel, then tab back from the controls.
+  const last = await pins.last().boundingBox();
+  const edge = (await profile.boundingBox()).x;
+  await page.mouse.move(50,200);
+  await page.mouse.down();
+  await page.mouse.move(50+edge+60-last.x,200);
+  await page.mouse.up();
+  assert.ok((await pins.last().boundingBox()).x>edge);
+  await page.getByRole('button',{name:'Zoom in'}).press('Shift+Tab');
+  await visibleFocus(pins.last());
 
   const phone = await newPage({isMobile:true,hasTouch:true,viewport:{width:360,height:680}});
   await phone.goto(url);
