@@ -13,6 +13,10 @@
         "capital": true,
         "lat": 58.3021,
         "lon": -134.4105,
+        "lookupTerms": [
+          "Juneau",
+          "Mendenhall Glacier"
+        ],
         "name": "Juneau",
         "specialties": [
           "King crab"
@@ -26,6 +30,11 @@
         "capital": false,
         "lat": 61.218,
         "lon": -149.9,
+        "lookupTerms": [
+          "Anchorage",
+          "Anchorage Museum",
+          "Tony Knowles Coastal Trail"
+        ],
         "name": "Anchorage",
         "specialties": [
           "Reindeer sausage"
@@ -39,6 +48,11 @@
         "capital": false,
         "lat": 64.838,
         "lon": -147.716,
+        "lookupTerms": [
+          "Fairbanks",
+          "Museum of the North",
+          "Alaska Railroad"
+        ],
         "name": "Fairbanks",
         "specialties": [
           "Birch syrup"
@@ -56,6 +70,24 @@
         "description": "Snow peaks rise above tundra.",
         "name": "Alaska Range"
       }
+    ],
+    "lookupTerms": [
+      "Alaska",
+      "Denali",
+      "Denali National Park",
+      "Mendenhall Glacier",
+      "Anchorage Museum",
+      "Juneau",
+      "Anchorage",
+      "Fairbanks",
+      "Inside Passage",
+      "Alaska Range",
+      "North Slope",
+      "Valdez",
+      "University of Alaska Fairbanks",
+      "Arctic",
+      "Troth Yeddha'",
+      "University of Alaska Anchorage"
     ],
     "name": "Alaska",
     "region": "West",

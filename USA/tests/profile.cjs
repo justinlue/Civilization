@@ -13,6 +13,32 @@ offline(async ({newPage,url}) => {
   const entry = profile.getByRole('tabpanel');
   for (const s of states) {
     await visit(s);
+    if (s.id === 'AK') {
+      assert.deepEqual(await profile.locator('a').allTextContents(),
+        ['Denali','Alaska','Denali National Park','Mendenhall Glacier','Anchorage Museum']);
+      const link = entry.getByRole('link',{name:/Google.*Denali National Park/});
+      assert.equal(await link.count(),1);
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+      assert.match(await link.getAttribute('title'),/Google.*Denali National Park/);
+      await link.focus();
+      assert.ok(await link.evaluate(el => {
+        const style = getComputedStyle(el);
+        return style.cursor === 'pointer' && style.textDecorationLine === 'underline' &&
+          style.outlineStyle !== 'none' && style.animationName === 'none';
+      }));
+      const search = 'https://www.google.com/search?q=Denali%20National%20Park';
+      assert.equal(await link.getAttribute('href'),search);
+      for (const activate of [() => link.press('Enter'), () => link.tap()]) {
+        const request = page.context().waitForEvent('request',{timeout:3000});
+        const popup = page.waitForEvent('popup');
+        await activate();
+        assert.equal((await request).url(),search);
+        await (await popup).close();
+        assert.ok(await link.isVisible());
+        assert.equal(await tabs.first().getAttribute('aria-selected'),'true');
+      }
+    }
     if (await page.getByRole('dialog').isVisible()) await page.keyboard.press('Escape');
     const text = await profile.innerText();
     for (const value of [s.name,s.tagline,...s.cities.map(c => c.name),...s.attractions])
@@ -24,6 +50,12 @@ offline(async ({newPage,url}) => {
       assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
       assert.equal(await entry.getAttribute('aria-labelledby'), await tabs.nth(i).getAttribute('id'));
       const description = await entry.innerText();
+      if (s.id === 'AK') {
+        const expected = [s.attractions,[],['Juneau','Anchorage','Fairbanks'],
+          ['Inside Passage','Alaska Range'],['North Slope','Valdez'],
+          ['University of Alaska Fairbanks','Arctic',"Troth Yeddha'",'University of Alaska Anchorage','Anchorage']];
+        assert.deepEqual(await entry.locator('a').allTextContents(),['Alaska',...expected[i]]);
+      }
       for (const value of items.flatMap(item => typeof item === 'string' ? [item] : [item.name,item.description]))
         assert.ok(description.includes(value), `${s.id} missing ${value}`);
       art.add(await entry.locator('svg').evaluate(svg => svg.outerHTML));
@@ -41,6 +73,11 @@ offline(async ({newPage,url}) => {
       }), `${city.name} marker obscured`);
       await marker.press('Enter');
       const card = await profile.locator('#city-card').innerText();
+      if (s.id === 'AK') {
+        const travel = [[],['Tony Knowles Coastal Trail'],['Alaska Railroad']];
+        assert.deepEqual(await profile.locator('#city-card a').allTextContents(),
+          [city.name,...city.attractions,...travel[i]]);
+      }
       for (const value of [city.name,...city.attractions,...city.specialties,city.transport])
         assert.ok(card.includes(value), `${s.id} missing ${value}`);
     }
