@@ -83,8 +83,9 @@ ENTRY_DESCRIPTION_KEYS = ('attractions', 'specialties', 'transport')
 # The 3D badge labels live alongside the artwork in JP_LANDMARKS.
 def landmark_labels():
     html = (Path(__file__).parent.parent / 'index.html').read_text(encoding='utf-8')
-    return {pid: (ja, en) for pid, ja, en in re.findall(
-        r"^  (\w+):\s*\{type:'[^']+',\s*ja:'([^']+)',\s*en:'([^']+)'", html, re.M)}
+    start = re.search(r"\bconst\s+JP_LANDMARKS\s*=\s*", html).end()
+    landmarks, _ = json.JSONDecoder().raw_decode(html, start)
+    return {pid: (badge["ja"], badge["en"]) for pid, badge in landmarks.items()}
 
 
 def lookup_terms(record, path, fields):
