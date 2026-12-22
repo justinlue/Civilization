@@ -51,20 +51,19 @@ def check_profile(record, where, city=False, landmark=""):
                 for field in ("name", "description"):
                     check_text(item.get(field), f"{where}.{group}.{field}")
                     texts.append(item[field])
-    if "lookupTerms" in record:
-        terms = record["lookupTerms"]
-        location = f"{where}.lookupTerms"
-        if not isinstance(terms, list) or not terms:
-            raise ValueError(f"{location}: expected a non-empty list")
-        seen = set()
-        for term in terms:
-            check_text(term, location)
-            if term in seen or term != term.strip():
-                raise ValueError(f"{location}: duplicate or untrimmed term {term!r}")
-            seen.add(term)
-            pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])")
-            if not any(pattern.search(text) for text in texts):
-                raise ValueError(f"{location}: missing from displayed text {term!r}")
+    terms = record.get("lookupTerms")
+    location = f"{where}.lookupTerms"
+    if not isinstance(terms, list) or not terms:
+        raise ValueError(f"{location}: expected a non-empty list")
+    seen = set()
+    for term in terms:
+        check_text(term, location)
+        if term in seen or term != term.strip():
+            raise ValueError(f"{location}: duplicate or untrimmed term {term!r}")
+        seen.add(term)
+        pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])")
+        if not any(pattern.search(text) for text in texts):
+            raise ValueError(f"{location}: missing from displayed text {term!r}")
 
 
 def contains(ring, lon, lat):

@@ -133,6 +133,11 @@
         "capital": true,
         "lat": 32.377,
         "lon": -86.3,
+        "lookupTerms": [
+          "Montgomery",
+          "Rosa Parks Museum",
+          "Dexter Avenue"
+        ],
         "name": "Montgomery",
         "specialties": [
           "Pulled pork"
@@ -146,6 +151,11 @@
         "capital": false,
         "lat": 33.519,
         "lon": -86.81,
+        "lookupTerms": [
+          "Birmingham",
+          "Birmingham Civil Rights Institute",
+          "Birmingham Xpress"
+        ],
         "name": "Birmingham",
         "specialties": [
           "White sauce chicken"
@@ -163,6 +173,27 @@
         "description": "A river cuts deep into Lookout Mountain.",
         "name": "Little River Canyon"
       }
+    ],
+    "lookupTerms": [
+      "Alabama",
+      "Saturn V Rocket",
+      "U.S. Space & Rocket Center",
+      "Rosa Parks Museum",
+      "Birmingham Civil Rights Institute",
+      "Gulf Shores",
+      "Little River Canyon",
+      "University of Alabama",
+      "Auburn University",
+      "I-65",
+      "Mobile",
+      "Birmingham",
+      "I-565",
+      "Huntsville",
+      "Lookout Mountain",
+      "Red Mountain",
+      "Tuscaloosa",
+      "Crimson Tide",
+      "Plains"
     ],
     "name": "Alabama",
     "region": "South",
@@ -207,6 +238,11 @@
         "capital": true,
         "lat": 34.747,
         "lon": -92.29,
+        "lookupTerms": [
+          "Little Rock",
+          "Central High School National Historic Site",
+          "Arkansas River Trail"
+        ],
         "name": "Little Rock",
         "specialties": [
           "Cheese dip"
@@ -220,6 +256,11 @@
         "capital": false,
         "lat": 34.51,
         "lon": -93.054,
+        "lookupTerms": [
+          "Hot Springs",
+          "Bathhouse Row",
+          "Grand Promenade"
+        ],
         "name": "Hot Springs",
         "specialties": [
           "Mineral spring water"
@@ -237,6 +278,26 @@
         "description": "Parallel ridges run east to west.",
         "name": "Ouachitas"
       }
+    ],
+    "lookupTerms": [
+      "Arkansas",
+      "Ozark Falls",
+      "Crater of Diamonds State Park",
+      "Central High School National Historic Site",
+      "Bathhouse Row",
+      "Ozarks",
+      "Ouachitas",
+      "University of Arkansas",
+      "Hendrix College",
+      "I-30",
+      "Little Rock",
+      "US 70",
+      "Buffalo River",
+      "Fayetteville",
+      "Senior Walk",
+      "Ozark",
+      "Conway",
+      "Odyssey"
     ],
     "name": "Arkansas",
     "region": "South",
@@ -281,6 +342,11 @@
         "capital": true,
         "lat": 33.449,
         "lon": -112.074,
+        "lookupTerms": [
+          "Phoenix",
+          "Heard Museum",
+          "Central Avenue"
+        ],
         "name": "Phoenix",
         "specialties": [
           "Prickly pear candy"
@@ -294,6 +360,10 @@
         "capital": false,
         "lat": 32.222,
         "lon": -110.974,
+        "lookupTerms": [
+          "Tucson",
+          "Mission San Xavier del Bac"
+        ],
         "name": "Tucson",
         "specialties": [
           "Sonoran hot dogs"
@@ -311,6 +381,22 @@
         "description": "Red sandstone buttes rise from open desert.",
         "name": "Monument Valley"
       }
+    ],
+    "lookupTerms": [
+      "Arizona",
+      "Grand Canyon",
+      "Grand Canyon National Park",
+      "Heard Museum",
+      "Mission San Xavier del Bac",
+      "Sonoran Desert",
+      "Monument Valley",
+      "Arizona State University",
+      "University of Arizona",
+      "I-17",
+      "Phoenix",
+      "Flagstaff",
+      "Tempe",
+      "Tucson"
     ],
     "name": "Arizona",
     "region": "West",
@@ -355,6 +441,11 @@
         "capital": true,
         "lat": 38.582,
         "lon": -121.494,
+        "lookupTerms": [
+          "Sacramento",
+          "California State Railroad Museum",
+          "Capitol Corridor"
+        ],
         "name": "Sacramento",
         "specialties": [
           "Farmers market peaches"
@@ -368,6 +459,11 @@
         "capital": false,
         "lat": 37.775,
         "lon": -122.419,
+        "lookupTerms": [
+          "San Francisco",
+          "Golden Gate Park",
+          "Muni"
+        ],
         "name": "San Francisco",
         "specialties": [
           "Sourdough bread"
@@ -381,6 +477,12 @@
         "capital": false,
         "lat": 34.052,
         "lon": -118.244,
+        "lookupTerms": [
+          "Los Angeles",
+          "Griffith Observatory",
+          "Metro",
+          "Los Feliz"
+        ],
         "name": "Los Angeles",
         "specialties": [
           "French dip sandwiches"
@@ -394,6 +496,10 @@
         "capital": false,
         "lat": 32.716,
         "lon": -117.161,
+        "lookupTerms": [
+          "San Diego",
+          "Balboa Park"
+        ],
         "name": "San Diego",
         "specialties": [
           "Fish tacos"
@@ -411,6 +517,31 @@
         "description": "Steep cliffs plunge into Pacific surf.",
         "name": "Big Sur"
       }
+    ],
+    "lookupTerms": [
+      "California",
+      "Golden Gate Bridge",
+      "Yosemite National Park",
+      "California State Railroad Museum",
+      "Golden Gate Park",
+      "Yosemite Valley",
+      "Big Sur",
+      "Stanford University",
+      "University of California, Berkeley",
+      "California Institute of Technology",
+      "Caltech",
+      "Pacific",
+      "Sierra",
+      "Southern California",
+      "I-5",
+      "Central Valley",
+      "Silicon Valley",
+      "Palm Drive",
+      "Sather Tower",
+      "Nobel",
+      "Pasadena",
+      "NASA",
+      "JPL"
     ],
     "name": "California",
     "region": "West",
@@ -460,6 +591,11 @@
         "capital": true,
         "lat": 39.739,
         "lon": -104.99,
+        "lookupTerms": [
+          "Denver",
+          "Denver Art Museum",
+          "A Line"
+        ],
         "name": "Denver",
         "specialties": [
           "Green chile"
@@ -473,6 +609,10 @@
         "capital": false,
         "lat": 38.834,
         "lon": -104.821,
+        "lookupTerms": [
+          "Colorado Springs",
+          "Garden of the Gods"
+        ],
         "name": "Colorado Springs",
         "specialties": [
           "Bison burgers"
@@ -490,6 +630,22 @@
         "description": "Tall dunes gather below snowy peaks.",
         "name": "Great Sand Dunes"
       }
+    ],
+    "lookupTerms": [
+      "Colorado",
+      "Rocky Mountains",
+      "Mesa Verde National Park",
+      "Denver Art Museum",
+      "Garden of the Gods",
+      "San Juan Mountains",
+      "Great Sand Dunes",
+      "University of Colorado Boulder",
+      "Colorado School of Mines",
+      "I-70",
+      "Denver",
+      "Rockies",
+      "Flatirons",
+      "Golden"
     ],
     "name": "Colorado",
     "region": "West",
@@ -534,6 +690,11 @@
         "capital": true,
         "lat": 41.764,
         "lon": -72.682,
+        "lookupTerms": [
+          "Hartford",
+          "Mark Twain House",
+          "Hartford Line"
+        ],
         "name": "Hartford",
         "specialties": [
           "Steamed cheeseburgers"
@@ -547,6 +708,11 @@
         "capital": false,
         "lat": 41.308,
         "lon": -72.928,
+        "lookupTerms": [
+          "New Haven",
+          "Yale University Art Gallery",
+          "State Street"
+        ],
         "name": "New Haven",
         "specialties": [
           "Clam apizza"
@@ -564,6 +730,25 @@
         "description": "Granite islets dot the Sound.",
         "name": "Thimble Islands"
       }
+    ],
+    "lookupTerms": [
+      "Connecticut",
+      "Mystic",
+      "Mystic Seaport Museum",
+      "Mark Twain House",
+      "Yale University Art Gallery",
+      "Litchfield Hills",
+      "Thimble Islands",
+      "Yale University",
+      "University of Connecticut",
+      "Sound",
+      "Hartford Line",
+      "Amtrak",
+      "Portland",
+      "New Haven",
+      "Ivy",
+      "Beinecke Library",
+      "Storrs"
     ],
     "name": "Connecticut",
     "region": "Northeast",
@@ -608,6 +793,12 @@
         "capital": true,
         "lat": 38.89,
         "lon": -77.035,
+        "lookupTerms": [
+          "Washington, D.C.",
+          "Washington Monument",
+          "Metro",
+          "Smithsonian"
+        ],
         "name": "Washington, D.C.",
         "specialties": [
           "Half-smoke sausage"
@@ -621,6 +812,11 @@
         "capital": false,
         "lat": 38.905,
         "lon": -77.063,
+        "lookupTerms": [
+          "Georgetown",
+          "C&O Canal",
+          "Foggy Bottom"
+        ],
         "name": "Georgetown (neighborhood)",
         "specialties": [
           "Cupcakes"
@@ -638,6 +834,27 @@
         "description": "Wooded slopes enclose a rocky stream.",
         "name": "Rock Creek Valley"
       }
+    ],
+    "lookupTerms": [
+      "Washington, D.C.",
+      "U.S. Capitol",
+      "Lincoln Memorial",
+      "Washington Monument",
+      "C&O Canal",
+      "National Mall",
+      "Rock Creek Valley",
+      "Georgetown University",
+      "Howard University",
+      "George Washington University",
+      "Union Station",
+      "Metro",
+      "Potomac River",
+      "Anacostia",
+      "Potomac",
+      "Healy Hall",
+      "The Mecca",
+      "Foggy Bottom",
+      "White House"
     ],
     "name": "Washington, D.C.",
     "region": "South",
@@ -686,6 +903,10 @@
         "capital": true,
         "lat": 39.158,
         "lon": -75.524,
+        "lookupTerms": [
+          "Dover",
+          "The Green"
+        ],
         "name": "Dover",
         "specialties": [
           "Peach pie"
@@ -699,6 +920,11 @@
         "capital": false,
         "lat": 39.745,
         "lon": -75.546,
+        "lookupTerms": [
+          "Wilmington",
+          "Delaware Art Museum",
+          "Northeast Corridor"
+        ],
         "name": "Wilmington",
         "specialties": [
           "Scrapple"
@@ -716,6 +942,21 @@
         "description": "Tidal flats draw migrating shorebirds.",
         "name": "Delaware Bay"
       }
+    ],
+    "lookupTerms": [
+      "Delaware",
+      "Cape Henlopen Light",
+      "Cape Henlopen State Park",
+      "The Green",
+      "Delaware Art Museum",
+      "Brandywine Valley",
+      "Delaware Bay",
+      "University of Delaware",
+      "Delaware State University",
+      "First State",
+      "Route 1",
+      "Dover",
+      "Newark"
     ],
     "name": "Delaware",
     "region": "South",
@@ -760,6 +1001,11 @@
         "capital": true,
         "lat": 30.438,
         "lon": -84.281,
+        "lookupTerms": [
+          "Tallahassee",
+          "Florida Historic Capitol Museum",
+          "US 27"
+        ],
         "name": "Tallahassee",
         "specialties": [
           "Fried mullet"
@@ -773,6 +1019,11 @@
         "capital": false,
         "lat": 25.774,
         "lon": -80.194,
+        "lookupTerms": [
+          "Miami",
+          "Little Havana",
+          "Metromover"
+        ],
         "name": "Miami",
         "specialties": [
           "Cuban coffee"
@@ -786,6 +1037,12 @@
         "capital": false,
         "lat": 28.538,
         "lon": -81.379,
+        "lookupTerms": [
+          "Orlando",
+          "Lake Eola Park",
+          "SunRail",
+          "Church Street"
+        ],
         "name": "Orlando",
         "specialties": [
           "Citrus ice cream"
@@ -803,6 +1060,23 @@
         "description": "Low islands arc into blue water.",
         "name": "Florida Keys"
       }
+    ],
+    "lookupTerms": [
+      "Florida",
+      "Kennedy Space Center",
+      "Everglades National Park",
+      "Florida Historic Capitol Museum",
+      "Little Havana",
+      "Everglades",
+      "Florida Keys",
+      "University of Florida",
+      "University of Miami",
+      "Miami",
+      "Orlando",
+      "US 1",
+      "Keys",
+      "Gainesville",
+      "Coral Gables"
     ],
     "name": "Florida",
     "region": "South",
@@ -848,6 +1122,11 @@
         "capital": true,
         "lat": 33.749,
         "lon": -84.388,
+        "lookupTerms": [
+          "Atlanta",
+          "Georgia Aquarium",
+          "MARTA"
+        ],
         "name": "Atlanta",
         "specialties": [
           "Peach cobbler"
@@ -861,6 +1140,10 @@
         "capital": false,
         "lat": 32.081,
         "lon": -81.091,
+        "lookupTerms": [
+          "Savannah",
+          "Forsyth Park"
+        ],
         "name": "Savannah",
         "specialties": [
           "Pecan pralines"
@@ -878,6 +1161,26 @@
         "description": "Salt creeks wind past live oaks.",
         "name": "Golden Isles"
       }
+    ],
+    "lookupTerms": [
+      "Georgia",
+      "Savannah",
+      "Forsyth Fountain",
+      "Okefenokee National Wildlife Refuge",
+      "Georgia Aquarium",
+      "Forsyth Park",
+      "Blue Ridge",
+      "Golden Isles",
+      "Georgia Institute of Technology",
+      "Georgia Tech",
+      "Emory University",
+      "University of Georgia",
+      "I-75",
+      "I-16",
+      "Atlanta",
+      "Appalachian Trail",
+      "Druid Hills",
+      "Athens"
     ],
     "name": "Georgia",
     "region": "South",
@@ -926,6 +1229,11 @@
         "capital": true,
         "lat": 21.307,
         "lon": -157.858,
+        "lookupTerms": [
+          "Honolulu",
+          "ʻIolani Palace",
+          "TheBus"
+        ],
         "name": "Honolulu",
         "specialties": [
           "Malasadas"
@@ -939,6 +1247,11 @@
         "capital": false,
         "lat": 19.722,
         "lon": -155.086,
+        "lookupTerms": [
+          "Hilo",
+          "Rainbow Falls",
+          "Waiānuenue Avenue"
+        ],
         "name": "Hilo",
         "specialties": [
           "Loco moco"
@@ -956,6 +1269,24 @@
         "description": "Dark lava fields record past eruptions.",
         "name": "Kīlauea"
       }
+    ],
+    "lookupTerms": [
+      "Hawaii",
+      "Diamond Head",
+      "Waikiki",
+      "Hawaiʻi Volcanoes National Park",
+      "ʻIolani Palace",
+      "Rainbow Falls",
+      "Nā Pali Coast",
+      "Kīlauea",
+      "University of Hawaii at Manoa",
+      "Hawaii Pacific University",
+      "Oʻahu",
+      "Hawaiʻi Island",
+      "Hilo",
+      "Kona",
+      "Honolulu",
+      "Pacific Island"
     ],
     "name": "Hawaii",
     "region": "West",
@@ -1000,6 +1331,10 @@
         "capital": true,
         "lat": 41.586,
         "lon": -93.625,
+        "lookupTerms": [
+          "Des Moines",
+          "Pappajohn Sculpture Park"
+        ],
         "name": "Des Moines",
         "specialties": [
           "Pork tenderloin sandwiches"
@@ -1013,6 +1348,11 @@
         "capital": false,
         "lat": 42.5,
         "lon": -90.665,
+        "lookupTerms": [
+          "Dubuque",
+          "National Mississippi River Museum & Aquarium",
+          "Iowa"
+        ],
         "name": "Dubuque",
         "specialties": [
           "Iowa chops"
@@ -1030,6 +1370,24 @@
         "description": "Limestone bluffs frame winding valleys.",
         "name": "Driftless Area"
       }
+    ],
+    "lookupTerms": [
+      "Iowa",
+      "Madison",
+      "Field of Dreams Movie Site",
+      "Pappajohn Sculpture Park",
+      "National Mississippi River Museum & Aquarium",
+      "Loess Hills",
+      "Driftless Area",
+      "University of Iowa",
+      "Iowa State University",
+      "I-80",
+      "US 20",
+      "Dubuque",
+      "Fort Dodge",
+      "Iowa City",
+      "Iowa Writers' Workshop",
+      "Ames"
     ],
     "name": "Iowa",
     "region": "Midwest",
@@ -1074,6 +1432,11 @@
         "capital": true,
         "lat": 43.616,
         "lon": -116.202,
+        "lookupTerms": [
+          "Boise",
+          "Basque Block",
+          "Boise River Greenbelt"
+        ],
         "name": "Boise",
         "specialties": [
           "Croquetas"
@@ -1087,6 +1450,11 @@
         "capital": false,
         "lat": 43.492,
         "lon": -112.04,
+        "lookupTerms": [
+          "Idaho Falls",
+          "Museum of Idaho",
+          "Snake River Greenbelt"
+        ],
         "name": "Idaho Falls",
         "specialties": [
           "Loaded baked potatoes"
@@ -1104,6 +1472,23 @@
         "description": "Dark basalt surrounds irrigated fields.",
         "name": "Snake River Plain"
       }
+    ],
+    "lookupTerms": [
+      "Idaho",
+      "Sawtooth Peaks",
+      "Craters of the Moon National Monument",
+      "Basque Block",
+      "Museum of Idaho",
+      "Sawtooth Range",
+      "Snake River Plain",
+      "University of Idaho",
+      "Boise State University",
+      "I-84",
+      "Boise",
+      "I-86",
+      "Silver Valley",
+      "Moscow",
+      "Palouse"
     ],
     "name": "Idaho",
     "region": "West",
@@ -1148,6 +1533,11 @@
         "capital": true,
         "lat": 39.8,
         "lon": -89.644,
+        "lookupTerms": [
+          "Springfield",
+          "Lincoln Home",
+          "Amtrak"
+        ],
         "name": "Springfield",
         "specialties": [
           "Horseshoe sandwich"
@@ -1161,6 +1551,12 @@
         "capital": false,
         "lat": 41.88,
         "lon": -87.63,
+        "lookupTerms": [
+          "Chicago",
+          "Art Institute of Chicago",
+          "L",
+          "Loop"
+        ],
         "name": "Chicago",
         "specialties": [
           "Deep-dish pizza"
@@ -1178,6 +1574,22 @@
         "description": "City beaches face an open horizon.",
         "name": "Lake Michigan"
       }
+    ],
+    "lookupTerms": [
+      "Illinois",
+      "Chicago",
+      "Bean",
+      "Starved Rock State Park",
+      "Lincoln Home",
+      "Art Institute of Chicago",
+      "Shawnee Hills",
+      "Lake Michigan",
+      "University of Chicago",
+      "Northwestern University",
+      "University of Illinois Urbana-Champaign",
+      "Amtrak",
+      "Springfield",
+      "Hyde Park"
     ],
     "name": "Illinois",
     "region": "Midwest",
@@ -1226,6 +1638,11 @@
         "capital": true,
         "lat": 39.768,
         "lon": -86.158,
+        "lookupTerms": [
+          "Indianapolis",
+          "Monument Circle",
+          "Cultural Trail"
+        ],
         "name": "Indianapolis",
         "specialties": [
           "Breaded pork tenderloin"
@@ -1239,6 +1656,10 @@
         "capital": false,
         "lat": 39.165,
         "lon": -86.526,
+        "lookupTerms": [
+          "Bloomington",
+          "Indiana University"
+        ],
         "name": "Bloomington",
         "specialties": [
           "Pizza with breadsticks"
@@ -1256,6 +1677,26 @@
         "description": "Forested hills glow gold each October.",
         "name": "Brown County"
       }
+    ],
+    "lookupTerms": [
+      "Indiana",
+      "Indy Speedway Pagoda",
+      "Indianapolis Motor Speedway",
+      "Monument Circle",
+      "Indiana University",
+      "Indiana Dunes",
+      "Brown County",
+      "University of Notre Dame",
+      "Purdue University",
+      "Indiana University Bloomington",
+      "I-65",
+      "Indianapolis",
+      "Bedford",
+      "South Bend",
+      "Golden Dome",
+      "Basilica",
+      "West Lafayette",
+      "Cradle of Astronauts"
     ],
     "name": "Indiana",
     "region": "Midwest",
@@ -1304,6 +1745,11 @@
         "capital": true,
         "lat": 39.048,
         "lon": -95.678,
+        "lookupTerms": [
+          "Topeka",
+          "Brown v. Board of Education National Historical Park",
+          "I-70"
+        ],
         "name": "Topeka",
         "specialties": [
           "Smoked brisket"
@@ -1317,6 +1763,11 @@
         "capital": false,
         "lat": 37.687,
         "lon": -97.33,
+        "lookupTerms": [
+          "Wichita",
+          "Keeper of the Plains",
+          "Arkansas River"
+        ],
         "name": "Wichita",
         "specialties": [
           "Bierocks"
@@ -1334,6 +1785,22 @@
         "description": "White chalk towers punctuate the plains.",
         "name": "Monument Rocks"
       }
+    ],
+    "lookupTerms": [
+      "Kansas",
+      "Tallgrass Prairie National Preserve",
+      "Brown v. Board of Education National Historical Park",
+      "Keeper of the Plains",
+      "Flint Hills",
+      "Monument Rocks",
+      "University of Kansas",
+      "Kansas State University",
+      "I-70",
+      "Flint Hills Scenic Byway",
+      "Hutchinson",
+      "Lawrence",
+      "Mount Oread",
+      "Manhattan"
     ],
     "name": "Kansas",
     "region": "Midwest",
@@ -1378,6 +1845,11 @@
         "capital": true,
         "lat": 38.2,
         "lon": -84.873,
+        "lookupTerms": [
+          "Frankfort",
+          "Old State Capitol",
+          "US 60"
+        ],
         "name": "Frankfort",
         "specialties": [
           "Bourbon balls"
@@ -1391,6 +1863,11 @@
         "capital": false,
         "lat": 38.253,
         "lon": -85.758,
+        "lookupTerms": [
+          "Louisville",
+          "Churchill Downs",
+          "Hot Brown"
+        ],
         "name": "Louisville",
         "specialties": [
           "Hot Brown sandwich"
@@ -1408,6 +1885,23 @@
         "description": "Sandstone arches span wooded ravines.",
         "name": "Red River Gorge"
       }
+    ],
+    "lookupTerms": [
+      "Kentucky",
+      "Bluegrass",
+      "Mammoth Cave National Park",
+      "Old State Capitol",
+      "Churchill Downs",
+      "Red River Gorge",
+      "University of Kentucky",
+      "University of Louisville",
+      "Hot Brown",
+      "I-64",
+      "Louisville",
+      "Frankfort",
+      "Appalachian",
+      "Lexington",
+      "Ohio River"
     ],
     "name": "Kentucky",
     "region": "South",
@@ -1452,6 +1946,11 @@
         "capital": true,
         "lat": 30.451,
         "lon": -91.187,
+        "lookupTerms": [
+          "Baton Rouge",
+          "Old State Capitol",
+          "Mississippi"
+        ],
         "name": "Baton Rouge",
         "specialties": [
           "Crawfish étouffée"
@@ -1465,6 +1964,11 @@
         "capital": false,
         "lat": 29.951,
         "lon": -90.072,
+        "lookupTerms": [
+          "New Orleans",
+          "Jackson Square",
+          "St. Charles streetcar"
+        ],
         "name": "New Orleans",
         "specialties": [
           "Beignets"
@@ -1482,6 +1986,23 @@
         "description": "River sediment builds twisting fingers of land.",
         "name": "Mississippi Delta"
       }
+    ],
+    "lookupTerms": [
+      "Louisiana",
+      "Mississippi",
+      "Cane River Creole National Historical Park",
+      "Old State Capitol",
+      "Jackson Square",
+      "Atchafalaya Basin",
+      "Mississippi Delta",
+      "Tulane University",
+      "Louisiana State University",
+      "LSU",
+      "I-10",
+      "Gulf",
+      "Avery Island",
+      "New Orleans",
+      "Baton Rouge"
     ],
     "name": "Louisiana",
     "region": "South",
@@ -1526,6 +2047,11 @@
         "capital": true,
         "lat": 42.36,
         "lon": -71.058,
+        "lookupTerms": [
+          "Boston",
+          "Freedom Trail",
+          "T"
+        ],
         "name": "Boston",
         "specialties": [
           "Boston cream pie"
@@ -1539,6 +2065,11 @@
         "capital": false,
         "lat": 42.521,
         "lon": -70.896,
+        "lookupTerms": [
+          "Salem",
+          "Peabody Essex Museum",
+          "Boston"
+        ],
         "name": "Salem",
         "specialties": [
           "Salem Gibraltars"
@@ -1556,6 +2087,28 @@
         "description": "Wind combs sand into long dunes.",
         "name": "Cape Cod"
       }
+    ],
+    "lookupTerms": [
+      "Massachusetts",
+      "MIT Great Dome",
+      "Cape Cod National Seashore",
+      "Freedom Trail",
+      "Peabody Essex Museum",
+      "Berkshires",
+      "Cape Cod",
+      "Massachusetts Institute of Technology",
+      "MIT",
+      "Harvard University",
+      "Tufts University",
+      "Boston",
+      "Cape",
+      "New Bedford",
+      "Great Dome",
+      "Cambridge",
+      "America",
+      "Harvard Yard",
+      "Charles River",
+      "Salem"
     ],
     "name": "Massachusetts",
     "region": "Northeast",
@@ -1604,6 +2157,12 @@
         "capital": true,
         "lat": 38.978,
         "lon": -76.492,
+        "lookupTerms": [
+          "Annapolis",
+          "Maryland State House",
+          "Main Street",
+          "City Dock"
+        ],
         "name": "Annapolis",
         "specialties": [
           "Crab cakes"
@@ -1617,6 +2176,10 @@
         "capital": false,
         "lat": 39.29,
         "lon": -76.612,
+        "lookupTerms": [
+          "Baltimore",
+          "National Aquarium"
+        ],
         "name": "Baltimore",
         "specialties": [
           "Pit beef"
@@ -1634,6 +2197,23 @@
         "description": "Broad tidal rivers meet brackish water.",
         "name": "Chesapeake Bay"
       }
+    ],
+    "lookupTerms": [
+      "Maryland",
+      "Chesapeake Bay Bridge",
+      "Fort McHenry",
+      "Maryland State House",
+      "National Aquarium",
+      "Assateague Island",
+      "Chesapeake Bay",
+      "Johns Hopkins University",
+      "U.S. Naval Academy",
+      "University of Maryland, College Park",
+      "Chesapeake",
+      "MARC",
+      "Baltimore",
+      "Washington",
+      "Annapolis"
     ],
     "name": "Maryland",
     "region": "South",
@@ -1682,6 +2262,11 @@
         "capital": true,
         "lat": 44.311,
         "lon": -69.78,
+        "lookupTerms": [
+          "Augusta",
+          "Old Fort Western",
+          "Kennebec River Rail Trail"
+        ],
         "name": "Augusta",
         "specialties": [
           "Blueberry pie"
@@ -1695,6 +2280,11 @@
         "capital": false,
         "lat": 43.657,
         "lon": -70.256,
+        "lookupTerms": [
+          "Portland",
+          "Old Port",
+          "Casco Bay"
+        ],
         "name": "Portland",
         "specialties": [
           "Lobster rolls"
@@ -1712,6 +2302,25 @@
         "description": "Katahdin towers over forest ponds.",
         "name": "Baxter State Park"
       }
+    ],
+    "lookupTerms": [
+      "Maine",
+      "Portland Head Light",
+      "Acadia National Park",
+      "Old Fort Western",
+      "Old Port",
+      "Penobscot Bay",
+      "Baxter State Park",
+      "Bowdoin College",
+      "University of Maine",
+      "Downeaster",
+      "Portland",
+      "US 1",
+      "Katahdin",
+      "Atlantic",
+      "Brunswick",
+      "Arctic",
+      "Orono"
     ],
     "name": "Maine",
     "region": "Northeast",
@@ -1756,6 +2365,11 @@
         "capital": true,
         "lat": 42.733,
         "lon": -84.555,
+        "lookupTerms": [
+          "Lansing",
+          "Michigan State Capitol",
+          "River Trail"
+        ],
         "name": "Lansing",
         "specialties": [
           "Cherry pie"
@@ -1769,6 +2383,12 @@
         "capital": false,
         "lat": 42.332,
         "lon": -83.046,
+        "lookupTerms": [
+          "Detroit",
+          "Detroit Institute of Arts",
+          "QLINE",
+          "Woodward"
+        ],
         "name": "Detroit",
         "specialties": [
           "Detroit-style pizza"
@@ -1786,6 +2406,26 @@
         "description": "Minerals streak cliffs in vivid bands.",
         "name": "Pictured Rocks"
       }
+    ],
+    "lookupTerms": [
+      "Michigan",
+      "Mackinac Bridge",
+      "Mackinac Island",
+      "Michigan State Capitol",
+      "Detroit Institute of Arts",
+      "Sleeping Bear Dunes",
+      "Pictured Rocks",
+      "University of Michigan",
+      "Michigan State University",
+      "Great Lakes",
+      "Detroit",
+      "I-75",
+      "Straits",
+      "Lake Michigan",
+      "Keweenaw",
+      "Ann Arbor",
+      "East Lansing",
+      "Facility for Rare Isotope Beams"
     ],
     "name": "Michigan",
     "region": "Midwest",
@@ -1830,6 +2470,11 @@
         "capital": true,
         "lat": 44.954,
         "lon": -93.09,
+        "lookupTerms": [
+          "Saint Paul",
+          "Cathedral of Saint Paul",
+          "Green Line"
+        ],
         "name": "Saint Paul",
         "specialties": [
           "Wild rice soup"
@@ -1843,6 +2488,12 @@
         "capital": false,
         "lat": 44.978,
         "lon": -93.265,
+        "lookupTerms": [
+          "Minneapolis",
+          "Mill City Museum",
+          "Juicy Lucy",
+          "Blue Line"
+        ],
         "name": "Minneapolis",
         "specialties": [
           "Juicy Lucy burger"
@@ -1860,6 +2511,27 @@
         "description": "Portages link quiet forest lakes.",
         "name": "Boundary Waters"
       }
+    ],
+    "lookupTerms": [
+      "Minnesota",
+      "Split Rock Lighthouse",
+      "Voyageurs National Park",
+      "Cathedral of Saint Paul",
+      "Mill City Museum",
+      "North Shore",
+      "Boundary Waters",
+      "University of Minnesota Twin Cities",
+      "Carleton College",
+      "North Woods",
+      "Juicy Lucy",
+      "Twin Cities",
+      "I-35",
+      "Duluth",
+      "Lake Superior",
+      "Mesabi",
+      "Ojibwe",
+      "Mississippi River",
+      "Northfield"
     ],
     "name": "Minnesota",
     "region": "Midwest",
@@ -1904,6 +2576,12 @@
         "capital": true,
         "lat": 38.577,
         "lon": -92.174,
+        "lookupTerms": [
+          "Jefferson City",
+          "Missouri State Capitol",
+          "Missouri",
+          "Missouri River Runner"
+        ],
         "name": "Jefferson City",
         "specialties": [
           "Missouri pecan pie"
@@ -1917,6 +2595,11 @@
         "capital": false,
         "lat": 38.627,
         "lon": -90.199,
+        "lookupTerms": [
+          "St. Louis",
+          "Gateway Arch",
+          "MetroLink"
+        ],
         "name": "St. Louis",
         "specialties": [
           "Toasted ravioli"
@@ -1930,6 +2613,10 @@
         "capital": false,
         "lat": 39.099,
         "lon": -94.578,
+        "lookupTerms": [
+          "Kansas City",
+          "Nelson-Atkins Museum of Art"
+        ],
         "name": "Kansas City",
         "specialties": [
           "Burnt ends"
@@ -1947,6 +2634,21 @@
         "description": "Vineyards climb sunny river bluffs.",
         "name": "Missouri River Valley"
       }
+    ],
+    "lookupTerms": [
+      "Missouri",
+      "Gateway Arch",
+      "Lake of the Ozarks",
+      "Missouri State Capitol",
+      "Ozarks",
+      "Missouri River Valley",
+      "Washington University in St. Louis",
+      "University of Missouri",
+      "Amtrak",
+      "St. Louis",
+      "Kansas City",
+      "Forest Park",
+      "Columbia"
     ],
     "name": "Missouri",
     "region": "Midwest",
@@ -1992,6 +2694,11 @@
         "capital": true,
         "lat": 32.299,
         "lon": -90.185,
+        "lookupTerms": [
+          "Jackson",
+          "Mississippi Civil Rights Museum",
+          "Amtrak"
+        ],
         "name": "Jackson",
         "specialties": [
           "Fried catfish"
@@ -2005,6 +2712,11 @@
         "capital": false,
         "lat": 30.396,
         "lon": -88.885,
+        "lookupTerms": [
+          "Biloxi",
+          "Biloxi Lighthouse",
+          "US 90"
+        ],
         "name": "Biloxi",
         "specialties": [
           "Shrimp po’boys"
@@ -2022,6 +2734,23 @@
         "description": "Barrier beaches shelter the sound.",
         "name": "Gulf Islands"
       }
+    ],
+    "lookupTerms": [
+      "Mississippi",
+      "Natchez",
+      "Vicksburg National Military Park",
+      "Mississippi Civil Rights Museum",
+      "Biloxi Lighthouse",
+      "Mississippi Delta",
+      "Gulf Islands",
+      "University of Mississippi",
+      "Ole Miss",
+      "Mississippi State University",
+      "US 61",
+      "Delta",
+      "Oxford",
+      "The Grove",
+      "Starkville"
     ],
     "name": "Mississippi",
     "region": "South",
@@ -2066,6 +2795,11 @@
         "capital": true,
         "lat": 46.589,
         "lon": -112.039,
+        "lookupTerms": [
+          "Helena",
+          "Cathedral of Saint Helena",
+          "Last Chance Gulch"
+        ],
         "name": "Helena",
         "specialties": [
           "Huckleberry jam"
@@ -2079,6 +2813,12 @@
         "capital": false,
         "lat": 46.872,
         "lon": -113.994,
+        "lookupTerms": [
+          "Missoula",
+          "Caras Park",
+          "Flathead",
+          "Mountain Line"
+        ],
         "name": "Missoula",
         "specialties": [
           "Flathead cherries"
@@ -2096,6 +2836,25 @@
         "description": "Grasslands stretch past low buttes.",
         "name": "Eastern plains"
       }
+    ],
+    "lookupTerms": [
+      "Montana",
+      "Glacier National Park",
+      "Cathedral of Saint Helena",
+      "Caras Park",
+      "Glacier",
+      "University of Montana",
+      "Montana State University",
+      "Big Sky",
+      "Flathead",
+      "I-90",
+      "Missoula",
+      "Empire Builder",
+      "Whitefish",
+      "Butte",
+      "Mount Sentinel",
+      "Bozeman",
+      "Yellowstone"
     ],
     "name": "Montana",
     "region": "West",
@@ -2140,6 +2899,11 @@
         "capital": true,
         "lat": 35.78,
         "lon": -78.64,
+        "lookupTerms": [
+          "Raleigh",
+          "North Carolina Museum of Natural Sciences",
+          "Union Station"
+        ],
         "name": "Raleigh",
         "specialties": [
           "Chopped pork barbecue"
@@ -2153,6 +2917,11 @@
         "capital": false,
         "lat": 35.595,
         "lon": -82.552,
+        "lookupTerms": [
+          "Asheville",
+          "Biltmore Estate",
+          "I-40"
+        ],
         "name": "Asheville",
         "specialties": [
           "Apple butter"
@@ -2170,6 +2939,27 @@
         "description": "Layered peaks fade into blue haze.",
         "name": "Blue Ridge"
       }
+    ],
+    "lookupTerms": [
+      "North Carolina",
+      "Cape Hatteras Light",
+      "Wright Brothers National Memorial",
+      "North Carolina Museum of Natural Sciences",
+      "Biltmore Estate",
+      "Outer Banks",
+      "Blue Ridge",
+      "Duke University",
+      "University of North Carolina at Chapel Hill",
+      "NC State University",
+      "I-40",
+      "Asheville",
+      "Wilmington",
+      "Durham",
+      "Research Triangle",
+      "Duke Chapel",
+      "Old Well",
+      "Raleigh",
+      "Centennial Campus"
     ],
     "name": "North Carolina",
     "region": "South",
@@ -2218,6 +3008,11 @@
         "capital": true,
         "lat": 46.808,
         "lon": -100.784,
+        "lookupTerms": [
+          "Bismarck",
+          "North Dakota Heritage Center",
+          "I-94"
+        ],
         "name": "Bismarck",
         "specialties": [
           "Knoephla soup"
@@ -2231,6 +3026,11 @@
         "capital": false,
         "lat": 46.877,
         "lon": -96.79,
+        "lookupTerms": [
+          "Fargo",
+          "Plains Art Museum",
+          "Broadway"
+        ],
         "name": "Fargo",
         "specialties": [
           "Lefse"
@@ -2248,6 +3048,22 @@
         "description": "Glacial hollows fill with seasonal ponds.",
         "name": "Prairie potholes"
       }
+    ],
+    "lookupTerms": [
+      "North Dakota",
+      "Theodore Roosevelt Badlands",
+      "Theodore Roosevelt National Park",
+      "North Dakota Heritage Center",
+      "Plains Art Museum",
+      "Badlands",
+      "University of North Dakota",
+      "North Dakota State University",
+      "I-94",
+      "Fargo",
+      "Medora",
+      "Little Missouri",
+      "Bakken",
+      "Grand Forks"
     ],
     "name": "North Dakota",
     "region": "Midwest",
@@ -2292,6 +3108,10 @@
         "capital": true,
         "lat": 40.813,
         "lon": -96.702,
+        "lookupTerms": [
+          "Lincoln",
+          "Sunken Gardens"
+        ],
         "name": "Lincoln",
         "specialties": [
           "Stuffed beef buns"
@@ -2305,6 +3125,10 @@
         "capital": false,
         "lat": 41.257,
         "lon": -95.934,
+        "lookupTerms": [
+          "Omaha",
+          "Old Market"
+        ],
         "name": "Omaha",
         "specialties": [
           "Reuben sandwiches"
@@ -2322,6 +3146,21 @@
         "description": "A slender spire marks the pioneer trail.",
         "name": "Chimney Rock"
       }
+    ],
+    "lookupTerms": [
+      "Nebraska",
+      "Chimney Rock",
+      "Scotts Bluff National Monument",
+      "Sunken Gardens",
+      "Old Market",
+      "Sandhills",
+      "University of Nebraska-Lincoln",
+      "Creighton University",
+      "I-80",
+      "Platte",
+      "High Plains aquifer",
+      "Great Plains",
+      "Omaha"
     ],
     "name": "Nebraska",
     "region": "Midwest",
@@ -2366,6 +3205,11 @@
         "capital": true,
         "lat": 43.208,
         "lon": -71.537,
+        "lookupTerms": [
+          "Concord",
+          "State House",
+          "Main Street"
+        ],
         "name": "Concord",
         "specialties": [
           "Maple candy"
@@ -2379,6 +3223,10 @@
         "capital": false,
         "lat": 43.072,
         "lon": -70.762,
+        "lookupTerms": [
+          "Portsmouth",
+          "Strawbery Banke Museum"
+        ],
         "name": "Portsmouth",
         "specialties": [
           "Fish chowder"
@@ -2396,6 +3244,23 @@
         "description": "Wooded islands break up mountain reflections.",
         "name": "Lake Winnipesaukee"
       }
+    ],
+    "lookupTerms": [
+      "New Hampshire",
+      "Mount Washington",
+      "Mount Washington Cog Railway",
+      "State House",
+      "Strawbery Banke Museum",
+      "White Mountains",
+      "Lake Winnipesaukee",
+      "Dartmouth College",
+      "University of New Hampshire",
+      "I-93",
+      "Franconia Notch",
+      "Hanover",
+      "Ivy",
+      "Connecticut River",
+      "Durham"
     ],
     "name": "New Hampshire",
     "region": "Northeast",
@@ -2440,6 +3305,11 @@
         "capital": true,
         "lat": 40.22,
         "lon": -74.76,
+        "lookupTerms": [
+          "Trenton",
+          "Old Barracks Museum",
+          "NJ Transit"
+        ],
         "name": "Trenton",
         "specialties": [
           "Pork roll"
@@ -2453,6 +3323,11 @@
         "capital": false,
         "lat": 39.364,
         "lon": -74.423,
+        "lookupTerms": [
+          "Atlantic City",
+          "Atlantic City Boardwalk",
+          "Pacific Avenue"
+        ],
         "name": "Atlantic City",
         "specialties": [
           "Salt water taffy"
@@ -2470,6 +3345,23 @@
         "description": "Steep cliffs face the Hudson.",
         "name": "Palisades"
       }
+    ],
+    "lookupTerms": [
+      "New Jersey",
+      "Cape May Lighthouse",
+      "Old Barracks Museum",
+      "Atlantic City Boardwalk",
+      "Pine Barrens",
+      "Palisades",
+      "Princeton University",
+      "Rutgers University",
+      "NJ Transit",
+      "Garden State Parkway",
+      "Hudson",
+      "South Jersey",
+      "Ivy League",
+      "Nassau Hall",
+      "New Brunswick"
     ],
     "name": "New Jersey",
     "region": "Northeast",
@@ -2514,6 +3406,12 @@
         "capital": true,
         "lat": 35.687,
         "lon": -105.938,
+        "lookupTerms": [
+          "Santa Fe",
+          "Georgia O’Keeffe Museum",
+          "Rail Runner",
+          "Railyard"
+        ],
         "name": "Santa Fe",
         "specialties": [
           "Biscochitos"
@@ -2527,6 +3425,12 @@
         "capital": false,
         "lat": 35.084,
         "lon": -106.65,
+        "lookupTerms": [
+          "Albuquerque",
+          "Old Town Plaza",
+          "ART",
+          "Central Avenue"
+        ],
         "name": "Albuquerque",
         "specialties": [
           "Green chile cheeseburgers"
@@ -2544,6 +3448,24 @@
         "description": "A deep rift valley frames dark cliffs.",
         "name": "Rio Grande Gorge"
       }
+    ],
+    "lookupTerms": [
+      "New Mexico",
+      "Albuquerque",
+      "White Sands National Park",
+      "Georgia O’Keeffe Museum",
+      "Old Town Plaza",
+      "White Sands",
+      "Rio Grande Gorge",
+      "University of New Mexico",
+      "New Mexico Tech",
+      "Rail Runner",
+      "Santa Fe",
+      "Carlsbad",
+      "Pueblo Revival",
+      "Southwest",
+      "Socorro",
+      "Very Large Array"
     ],
     "name": "New Mexico",
     "region": "West",
@@ -2588,6 +3510,11 @@
         "capital": true,
         "lat": 39.164,
         "lon": -119.767,
+        "lookupTerms": [
+          "Carson City",
+          "Nevada State Museum",
+          "Kit Carson Trail"
+        ],
         "name": "Carson City",
         "specialties": [
           "Basque lamb stew"
@@ -2601,6 +3528,11 @@
         "capital": false,
         "lat": 36.17,
         "lon": -115.14,
+        "lookupTerms": [
+          "Las Vegas",
+          "Neon Museum",
+          "Deuce"
+        ],
         "name": "Las Vegas",
         "specialties": [
           "Prime rib"
@@ -2618,6 +3550,23 @@
         "description": "Clear water reveals submerged boulders.",
         "name": "Lake Tahoe"
       }
+    ],
+    "lookupTerms": [
+      "Nevada",
+      "Hoover Dam",
+      "Great Basin National Park",
+      "Nevada State Museum",
+      "Neon Museum",
+      "Valley of Fire",
+      "Lake Tahoe",
+      "University of Nevada, Reno",
+      "University of Nevada, Las Vegas",
+      "UNLV",
+      "US 95",
+      "Las Vegas",
+      "Carlin",
+      "Silver Peak",
+      "Sierra"
     ],
     "name": "Nevada",
     "region": "West",
@@ -2662,6 +3611,11 @@
         "capital": true,
         "lat": 42.652,
         "lon": -73.757,
+        "lookupTerms": [
+          "Albany",
+          "Empire State Plaza",
+          "Albany–Rensselaer"
+        ],
         "name": "Albany",
         "specialties": [
           "Mozzarella sticks with raspberry sauce"
@@ -2675,6 +3629,10 @@
         "capital": false,
         "lat": 40.753,
         "lon": -73.984,
+        "lookupTerms": [
+          "New York City",
+          "Central Park"
+        ],
         "name": "New York City",
         "specialties": [
           "Bagels with lox"
@@ -2688,6 +3646,12 @@
         "capital": false,
         "lat": 42.886,
         "lon": -78.878,
+        "lookupTerms": [
+          "Buffalo",
+          "Buffalo AKG Art Museum",
+          "Metro Rail",
+          "Main Street"
+        ],
         "name": "Buffalo",
         "specialties": [
           "Buffalo wings"
@@ -2705,6 +3669,30 @@
         "description": "High peaks overlook mirror lakes.",
         "name": "Adirondacks"
       }
+    ],
+    "lookupTerms": [
+      "New York",
+      "Statue of Liberty",
+      "Niagara Falls",
+      "Empire State Plaza",
+      "Central Park",
+      "Finger Lakes",
+      "Adirondacks",
+      "Columbia University",
+      "Cornell University",
+      "New York University",
+      "NYU",
+      "Buffalo",
+      "Amtrak",
+      "Hudson",
+      "Niagara",
+      "Morningside Heights",
+      "Ivy",
+      "Low Library",
+      "Pulitzer Prizes",
+      "Ithaca",
+      "Manhattan",
+      "Washington Square Arch"
     ],
     "name": "New York",
     "region": "Northeast",
@@ -2754,6 +3742,11 @@
         "capital": true,
         "lat": 39.961,
         "lon": -82.999,
+        "lookupTerms": [
+          "Columbus",
+          "Franklin Park Conservatory",
+          "COTA"
+        ],
         "name": "Columbus",
         "specialties": [
           "Buckeye candies"
@@ -2767,6 +3760,11 @@
         "capital": false,
         "lat": 41.499,
         "lon": -81.694,
+        "lookupTerms": [
+          "Cleveland",
+          "Rock & Roll Hall of Fame",
+          "Red Line"
+        ],
         "name": "Cleveland",
         "specialties": [
           "Polish Boy sandwich"
@@ -2780,6 +3778,10 @@
         "capital": false,
         "lat": 39.103,
         "lon": -84.512,
+        "lookupTerms": [
+          "Cincinnati",
+          "Findlay Market"
+        ],
         "name": "Cincinnati",
         "specialties": [
           "Cincinnati chili"
@@ -2797,6 +3799,24 @@
         "description": "Sandstone shelters hide waterfalls.",
         "name": "Hocking Hills"
       }
+    ],
+    "lookupTerms": [
+      "Ohio",
+      "Rock Hall",
+      "Lake Erie",
+      "Hocking Hills State Park",
+      "Franklin Park Conservatory",
+      "Rock & Roll Hall of Fame",
+      "Lake Erie Islands",
+      "Hocking Hills",
+      "Ohio State University",
+      "Case Western Reserve University",
+      "I-71",
+      "Cleveland",
+      "Columbus",
+      "Cincinnati",
+      "Oval",
+      "University Circle"
     ],
     "name": "Ohio",
     "region": "Midwest",
@@ -2842,6 +3862,10 @@
         "capital": true,
         "lat": 35.467,
         "lon": -97.516,
+        "lookupTerms": [
+          "Oklahoma City",
+          "Oklahoma City National Memorial"
+        ],
         "name": "Oklahoma City",
         "specialties": [
           "Onion burgers"
@@ -2855,6 +3879,11 @@
         "capital": false,
         "lat": 36.154,
         "lon": -95.993,
+        "lookupTerms": [
+          "Tulsa",
+          "Philbrook Museum of Art",
+          "Arkansas River"
+        ],
         "name": "Tulsa",
         "specialties": [
           "Coney dogs"
@@ -2872,6 +3901,22 @@
         "description": "Gypsum crystals sparkle on red mesas.",
         "name": "Gloss Mountains"
       }
+    ],
+    "lookupTerms": [
+      "Oklahoma",
+      "Route 66",
+      "Wichita Mountains Wildlife Refuge",
+      "Oklahoma City National Memorial",
+      "Philbrook Museum of Art",
+      "Tallgrass Prairie",
+      "Gloss Mountains",
+      "University of Oklahoma",
+      "Oklahoma State University",
+      "Tulsa",
+      "Oklahoma City",
+      "Norman",
+      "National Weather Center",
+      "Stillwater"
     ],
     "name": "Oklahoma",
     "region": "South",
@@ -2916,6 +3961,11 @@
         "capital": true,
         "lat": 44.943,
         "lon": -123.035,
+        "lookupTerms": [
+          "Salem",
+          "Riverfront Park",
+          "Amtrak Cascades"
+        ],
         "name": "Salem",
         "specialties": [
           "Marionberry pie"
@@ -2929,6 +3979,11 @@
         "capital": false,
         "lat": 45.515,
         "lon": -122.679,
+        "lookupTerms": [
+          "Portland",
+          "Portland Japanese Garden",
+          "MAX"
+        ],
         "name": "Portland",
         "specialties": [
           "Hazelnut ice cream"
@@ -2946,6 +4001,22 @@
         "description": "Deep blue water fills a volcanic caldera.",
         "name": "Crater Lake"
       }
+    ],
+    "lookupTerms": [
+      "Oregon",
+      "Crater Lake",
+      "Mt. Hood",
+      "Crater Lake National Park",
+      "Riverfront Park",
+      "Portland Japanese Garden",
+      "Columbia River Gorge",
+      "University of Oregon",
+      "Oregon State University",
+      "Amtrak",
+      "Willamette Valley",
+      "US 101",
+      "Eugene",
+      "Corvallis"
     ],
     "name": "Oregon",
     "region": "West",
@@ -2990,6 +4061,11 @@
         "capital": true,
         "lat": 40.273,
         "lon": -76.886,
+        "lookupTerms": [
+          "Harrisburg",
+          "Pennsylvania State Capitol",
+          "Amtrak"
+        ],
         "name": "Harrisburg",
         "specialties": [
           "Soft pretzels"
@@ -3003,6 +4079,12 @@
         "capital": false,
         "lat": 39.952,
         "lon": -75.164,
+        "lookupTerms": [
+          "Philadelphia",
+          "Independence Hall",
+          "SEPTA",
+          "Old City"
+        ],
         "name": "Philadelphia",
         "specialties": [
           "Cheesesteaks"
@@ -3016,6 +4098,11 @@
         "capital": false,
         "lat": 40.44,
         "lon": -79.996,
+        "lookupTerms": [
+          "Pittsburgh",
+          "Point State Park",
+          "Duquesne Incline"
+        ],
         "name": "Pittsburgh",
         "specialties": [
           "Pierogies"
@@ -3033,6 +4120,28 @@
         "description": "Patchwork fields roll past red barns.",
         "name": "Lancaster County"
       }
+    ],
+    "lookupTerms": [
+      "Pennsylvania",
+      "Liberty Bell",
+      "Gettysburg National Military Park",
+      "Pennsylvania State Capitol",
+      "Independence Hall",
+      "Pocono Mountains",
+      "Lancaster County",
+      "University of Pennsylvania",
+      "Carnegie Mellon University",
+      "Penn State University",
+      "Amtrak",
+      "Philadelphia",
+      "Harrisburg",
+      "Pittsburgh",
+      "Allegheny",
+      "Ivy",
+      "Benjamin Franklin",
+      "Wharton",
+      "Penn Medicine",
+      "State College"
     ],
     "name": "Pennsylvania",
     "region": "Northeast",
@@ -3082,6 +4191,10 @@
         "capital": true,
         "lat": 41.824,
         "lon": -71.412,
+        "lookupTerms": [
+          "Providence",
+          "RISD Museum"
+        ],
         "name": "Providence",
         "specialties": [
           "Hot wieners"
@@ -3095,6 +4208,11 @@
         "capital": false,
         "lat": 41.49,
         "lon": -71.312,
+        "lookupTerms": [
+          "Newport",
+          "Cliff Walk",
+          "Bellevue Avenue"
+        ],
         "name": "Newport",
         "specialties": [
           "Stuffed quahogs"
@@ -3112,6 +4230,25 @@
         "description": "Clay bluffs drop to Atlantic beaches.",
         "name": "Block Island"
       }
+    ],
+    "lookupTerms": [
+      "Rhode Island",
+      "Newport",
+      "The Breakers",
+      "RISD Museum",
+      "Cliff Walk",
+      "Narragansett Bay",
+      "Block Island",
+      "Brown University",
+      "Rhode Island School of Design",
+      "RISD",
+      "Providence",
+      "Atlantic",
+      "Westerly",
+      "College Hill",
+      "Ivy",
+      "Open Curriculum",
+      "Providence River"
     ],
     "name": "Rhode Island",
     "region": "Northeast",
@@ -3156,6 +4293,11 @@
         "capital": true,
         "lat": 34.001,
         "lon": -81.034,
+        "lookupTerms": [
+          "Columbia",
+          "Riverbanks Zoo and Garden",
+          "Three Rivers Greenway"
+        ],
         "name": "Columbia",
         "specialties": [
           "Mustard barbecue"
@@ -3169,6 +4311,10 @@
         "capital": false,
         "lat": 32.777,
         "lon": -79.931,
+        "lookupTerms": [
+          "Charleston",
+          "Rainbow Row"
+        ],
         "name": "Charleston",
         "specialties": [
           "Shrimp and grits"
@@ -3186,6 +4332,22 @@
         "description": "A granite face rises over forest.",
         "name": "Table Rock"
       }
+    ],
+    "lookupTerms": [
+      "South Carolina",
+      "Charleston",
+      "Rainbow Row",
+      "Congaree National Park",
+      "Riverbanks Zoo and Garden",
+      "Lowcountry",
+      "Table Rock",
+      "Clemson University",
+      "University of South Carolina",
+      "I-26",
+      "Columbia",
+      "Gullah",
+      "Blue Ridge",
+      "Horseshoe"
     ],
     "name": "South Carolina",
     "region": "South",
@@ -3230,6 +4392,11 @@
         "capital": true,
         "lat": 44.368,
         "lon": -100.35,
+        "lookupTerms": [
+          "Pierre",
+          "South Dakota State Capitol",
+          "Missouri"
+        ],
         "name": "Pierre",
         "specialties": [
           "Walleye"
@@ -3243,6 +4410,12 @@
         "capital": false,
         "lat": 44.081,
         "lon": -103.231,
+        "lookupTerms": [
+          "Rapid City",
+          "Dinosaur Park",
+          "US 16",
+          "Black Hills"
+        ],
         "name": "Rapid City",
         "specialties": [
           "Bison burgers"
@@ -3260,6 +4433,23 @@
         "description": "Pines surround pale granite towers.",
         "name": "Black Hills"
       }
+    ],
+    "lookupTerms": [
+      "South Dakota",
+      "Mount Rushmore",
+      "Mount Rushmore National Memorial",
+      "South Dakota State Capitol",
+      "Dinosaur Park",
+      "Badlands",
+      "Black Hills",
+      "South Dakota Mines",
+      "University of South Dakota",
+      "I-90",
+      "Badlands Loop",
+      "Lead",
+      "Rapid City",
+      "Vermillion",
+      "National Music Museum"
     ],
     "name": "South Dakota",
     "region": "Midwest",
@@ -3304,6 +4494,11 @@
         "capital": true,
         "lat": 36.162,
         "lon": -86.781,
+        "lookupTerms": [
+          "Nashville",
+          "Ryman Auditorium",
+          "Broadway"
+        ],
         "name": "Nashville",
         "specialties": [
           "Hot chicken"
@@ -3317,6 +4512,11 @@
         "capital": false,
         "lat": 35.149,
         "lon": -90.049,
+        "lookupTerms": [
+          "Memphis",
+          "Sun Studio",
+          "Main Street"
+        ],
         "name": "Memphis",
         "specialties": [
           "Dry-rub ribs"
@@ -3334,6 +4534,24 @@
         "description": "Waterfalls plunge over sandstone shelves.",
         "name": "Cumberland Plateau"
       }
+    ],
+    "lookupTerms": [
+      "Tennessee",
+      "Great Smoky Mountains",
+      "Great Smoky Mountains National Park",
+      "Ryman Auditorium",
+      "Sun Studio",
+      "Smokies",
+      "Cumberland Plateau",
+      "Vanderbilt University",
+      "University of Tennessee, Knoxville",
+      "I-40",
+      "Memphis",
+      "Nashville",
+      "Knoxville",
+      "East Tennessee",
+      "Tennessee River",
+      "Oak Ridge National Laboratory"
     ],
     "name": "Tennessee",
     "region": "South",
@@ -3378,6 +4596,10 @@
         "capital": true,
         "lat": 30.267,
         "lon": -97.743,
+        "lookupTerms": [
+          "Austin",
+          "Barton Springs Pool"
+        ],
         "name": "Austin",
         "specialties": [
           "Breakfast tacos"
@@ -3391,6 +4613,10 @@
         "capital": false,
         "lat": 29.76,
         "lon": -95.37,
+        "lookupTerms": [
+          "Houston",
+          "Space Center Houston"
+        ],
         "name": "Houston",
         "specialties": [
           "Viet-Cajun crawfish"
@@ -3404,6 +4630,11 @@
         "capital": false,
         "lat": 29.425,
         "lon": -98.494,
+        "lookupTerms": [
+          "San Antonio",
+          "The Alamo",
+          "River Walk"
+        ],
         "name": "San Antonio",
         "specialties": [
           "Puffy tacos"
@@ -3417,6 +4648,11 @@
         "capital": false,
         "lat": 32.777,
         "lon": -96.797,
+        "lookupTerms": [
+          "Dallas",
+          "Dallas Museum of Art",
+          "DART"
+        ],
         "name": "Dallas",
         "specialties": [
           "Barbecue brisket"
@@ -3434,6 +4670,29 @@
         "description": "The Rio Grande cuts steep canyons.",
         "name": "Big Bend"
       }
+    ],
+    "lookupTerms": [
+      "Texas",
+      "The Alamo",
+      "Big Bend National Park",
+      "Barton Springs Pool",
+      "Space Center Houston",
+      "Hill Country",
+      "Big Bend",
+      "University of Texas at Austin",
+      "Rice University",
+      "Texas A&M University",
+      "I-35",
+      "Dallas",
+      "Austin",
+      "San Antonio",
+      "Rio Grande",
+      "Permian Basin",
+      "West Texas",
+      "Panhandle",
+      "UT Tower",
+      "Houston",
+      "College Station"
     ],
     "name": "Texas",
     "region": "South",
@@ -3483,6 +4742,11 @@
         "capital": true,
         "lat": 40.761,
         "lon": -111.891,
+        "lookupTerms": [
+          "Salt Lake City",
+          "Temple Square",
+          "TRAX"
+        ],
         "name": "Salt Lake City",
         "specialties": [
           "Fry sauce"
@@ -3496,6 +4760,13 @@
         "capital": false,
         "lat": 38.573,
         "lon": -109.55,
+        "lookupTerms": [
+          "Moab",
+          "Moab Museum",
+          "Utah",
+          "US 191",
+          "Arches"
+        ],
         "name": "Moab",
         "specialties": [
           "Utah peach shakes"
@@ -3513,6 +4784,24 @@
         "description": "A white crust stretches to distant mountains.",
         "name": "Bonneville Salt Flats"
       }
+    ],
+    "lookupTerms": [
+      "Utah",
+      "Delicate Arch",
+      "Zion National Park",
+      "Temple Square",
+      "Moab Museum",
+      "Bryce Canyon",
+      "Bonneville Salt Flats",
+      "University of Utah",
+      "Brigham Young University",
+      "I-15",
+      "Zion",
+      "US 191",
+      "Moab",
+      "Bingham Canyon",
+      "Wasatch",
+      "Provo"
     ],
     "name": "Utah",
     "region": "West",
@@ -3557,6 +4846,11 @@
         "capital": true,
         "lat": 37.54,
         "lon": -77.436,
+        "lookupTerms": [
+          "Richmond",
+          "Virginia Museum of Fine Arts",
+          "Capital Trail"
+        ],
         "name": "Richmond",
         "specialties": [
           "Pimento cheese"
@@ -3570,6 +4864,10 @@
         "capital": false,
         "lat": 36.851,
         "lon": -75.98,
+        "lookupTerms": [
+          "Virginia Beach",
+          "Virginia Beach Boardwalk"
+        ],
         "name": "Virginia Beach",
         "specialties": [
           "She-crab soup"
@@ -3587,6 +4885,30 @@
         "description": "Barrier islands shelter quiet lagoons.",
         "name": "Eastern Shore"
       }
+    ],
+    "lookupTerms": [
+      "Virginia",
+      "Blue Ridge",
+      "Rotunda",
+      "Colonial Williamsburg",
+      "Virginia Museum of Fine Arts",
+      "Virginia Beach Boardwalk",
+      "Shenandoah",
+      "Eastern Shore",
+      "University of Virginia",
+      "Virginia Tech",
+      "William & Mary",
+      "Atlantic",
+      "Amtrak",
+      "Richmond",
+      "I-64",
+      "Skyline Drive",
+      "Charlottesville",
+      "UNESCO",
+      "Thomas Jefferson",
+      "Blacksburg",
+      "Hokie Stone",
+      "Williamsburg"
     ],
     "name": "Virginia",
     "region": "South",
@@ -3635,6 +4957,10 @@
         "capital": true,
         "lat": 44.26,
         "lon": -72.576,
+        "lookupTerms": [
+          "Montpelier",
+          "Vermont State House"
+        ],
         "name": "Montpelier",
         "specialties": [
           "Maple creemees"
@@ -3648,6 +4974,10 @@
         "capital": false,
         "lat": 44.476,
         "lon": -73.212,
+        "lookupTerms": [
+          "Burlington",
+          "Church Street Marketplace"
+        ],
         "name": "Burlington",
         "specialties": [
           "Cheddar cheese"
@@ -3665,6 +4995,20 @@
         "description": "Maple forests flare orange in fall.",
         "name": "Green Mountains"
       }
+    ],
+    "lookupTerms": [
+      "Vermont",
+      "Shelburne Museum",
+      "Vermont State House",
+      "Church Street Marketplace",
+      "Champlain Valley",
+      "Green Mountains",
+      "University of Vermont",
+      "Middlebury College",
+      "Route 100",
+      "Burlington",
+      "Lake Champlain",
+      "Green Mountain"
     ],
     "name": "Vermont",
     "region": "Northeast",
@@ -3709,6 +5053,11 @@
         "capital": true,
         "lat": 47.038,
         "lon": -122.901,
+        "lookupTerms": [
+          "Olympia",
+          "Washington State Capitol",
+          "Capitol Lake"
+        ],
         "name": "Olympia",
         "specialties": [
           "Olympia oysters"
@@ -3722,6 +5071,11 @@
         "capital": false,
         "lat": 47.606,
         "lon": -122.332,
+        "lookupTerms": [
+          "Seattle",
+          "Pike Place Market",
+          "Link"
+        ],
         "name": "Seattle",
         "specialties": [
           "Smoked salmon"
@@ -3735,6 +5089,11 @@
         "capital": false,
         "lat": 47.658,
         "lon": -117.426,
+        "lookupTerms": [
+          "Spokane",
+          "Riverfront Park",
+          "Centennial Trail"
+        ],
         "name": "Spokane",
         "specialties": [
           "Huckleberry shakes"
@@ -3752,6 +5111,27 @@
         "description": "Green wheat fields ripple over soft hills.",
         "name": "Palouse"
       }
+    ],
+    "lookupTerms": [
+      "Washington",
+      "Space Needle",
+      "Mt. Rainier",
+      "Mount Rainier National Park",
+      "Washington State Capitol",
+      "Pike Place Market",
+      "Olympic Peninsula",
+      "Palouse",
+      "University of Washington",
+      "Washington State University",
+      "Olympia",
+      "Amtrak Cascades",
+      "Puget Sound",
+      "I-90",
+      "Spokane",
+      "Columbia River",
+      "Seattle",
+      "Mount Rainier",
+      "Pullman"
     ],
     "name": "Washington",
     "region": "West",
@@ -3797,6 +5177,11 @@
         "capital": true,
         "lat": 43.074,
         "lon": -89.384,
+        "lookupTerms": [
+          "Madison",
+          "Capitol Square",
+          "Lake Loop"
+        ],
         "name": "Madison",
         "specialties": [
           "Cheese curds"
@@ -3810,6 +5195,11 @@
         "capital": false,
         "lat": 43.039,
         "lon": -87.906,
+        "lookupTerms": [
+          "Milwaukee",
+          "Milwaukee Art Museum",
+          "Hop"
+        ],
         "name": "Milwaukee",
         "specialties": [
           "Frozen custard"
@@ -3827,6 +5217,22 @@
         "description": "Cold streams cut through green ridges.",
         "name": "Driftless valleys"
       }
+    ],
+    "lookupTerms": [
+      "Wisconsin",
+      "Apostle Caves",
+      "Apostle Islands National Lakeshore",
+      "Capitol Square",
+      "Milwaukee Art Museum",
+      "Door Peninsula",
+      "Driftless",
+      "University of Wisconsin-Madison",
+      "Marquette University",
+      "I-94",
+      "Milwaukee",
+      "Madison",
+      "Bascom Hill",
+      "Wisconsin Idea"
     ],
     "name": "Wisconsin",
     "region": "Midwest",
@@ -3871,6 +5277,11 @@
         "capital": true,
         "lat": 38.35,
         "lon": -81.632,
+        "lookupTerms": [
+          "Charleston",
+          "West Virginia State Museum",
+          "Kanawha Boulevard"
+        ],
         "name": "Charleston",
         "specialties": [
           "Pepperoni rolls"
@@ -3884,6 +5295,11 @@
         "capital": false,
         "lat": 39.325,
         "lon": -77.733,
+        "lookupTerms": [
+          "Harpers Ferry",
+          "John Brown’s Fort",
+          "Amtrak"
+        ],
         "name": "Harpers Ferry",
         "specialties": [
           "Apple cider"
@@ -3901,6 +5317,23 @@
         "description": "Wind shapes spruce along exposed ridges.",
         "name": "Dolly Sods"
       }
+    ],
+    "lookupTerms": [
+      "West Virginia",
+      "New River Gorge Bridge",
+      "West Virginia State Museum",
+      "John Brown’s Fort",
+      "New River Gorge",
+      "Dolly Sods",
+      "West Virginia University",
+      "Marshall University",
+      "US 19",
+      "Amtrak",
+      "Hinton",
+      "Marcellus shale",
+      "Morgantown",
+      "Huntington",
+      "Ohio Valley"
     ],
     "name": "West Virginia",
     "region": "South",
@@ -3945,6 +5378,11 @@
         "capital": true,
         "lat": 41.14,
         "lon": -104.82,
+        "lookupTerms": [
+          "Cheyenne",
+          "Cheyenne Depot Museum",
+          "I-25"
+        ],
         "name": "Cheyenne",
         "specialties": [
           "Bison steak"
@@ -3958,6 +5396,11 @@
         "capital": false,
         "lat": 43.48,
         "lon": -110.762,
+        "lookupTerms": [
+          "Jackson",
+          "Town Square",
+          "START"
+        ],
         "name": "Jackson",
         "specialties": [
           "Elk chili"
@@ -3975,6 +5418,27 @@
         "description": "Colorful hot springs steam beside geysers.",
         "name": "Yellowstone"
       }
+    ],
+    "lookupTerms": [
+      "Wyoming",
+      "Old Faithful",
+      "Tetons",
+      "Yellowstone National Park",
+      "Cheyenne Depot Museum",
+      "Town Square",
+      "Teton Range",
+      "Yellowstone",
+      "University of Wyoming",
+      "Casper College",
+      "Jackson",
+      "Grand Teton",
+      "I-25",
+      "Cheyenne",
+      "Green River",
+      "Powder River Basin",
+      "Laramie",
+      "Central Wyoming",
+      "Tate Geological Museum"
     ],
     "name": "Wyoming",
     "region": "West",
