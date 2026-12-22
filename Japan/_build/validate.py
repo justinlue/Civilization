@@ -80,7 +80,29 @@ ISLANDS = {
 ENTRY_DESCRIPTION_KEYS = ('attractions', 'specialties', 'transport')
 
 
+# The 3D badge labels live alongside the artwork in JP_LANDMARKS.
+def landmark_labels():
+    html = (Path(__file__).parent.parent / 'index.html').read_text(encoding='utf-8')
+    return {pid: (ja, en) for pid, ja, en in re.findall(
+        r"^  (\w+):\s*\{type:'[^']+',\s*ja:'([^']+)',\s*en:'([^']+)'", html, re.M)}
+
+
+def lookup_terms(record, path, fields):
+    if 'lookupTerms' not in record:
+        return
+    terms = record['lookupTerms']
+    check(isinstance(terms, list) and terms, f'{path}: invalid lookupTerms')
+    fields = [*fields, *record['spots'], *record['foods'], record['access']]
+    seen = set()
+    for term in terms:
+        check(text(term) and term == term.strip() and term not in seen
+              and any(term in value for value in fields),
+              f'{path}: invalid lookupTerms entry {term!r}')
+        seen.add(term)
+
+
 def validate(prefs, views):
+    badges = landmark_labels()
     geo_ids = {pid for view in views.values() for pid in view['prefs']}
     check(len(prefs) == len(geo_ids) == 47 and {p['id'] for p in prefs} == geo_ids,
           'Expected exactly the 47 prefecture ids from mapgeo.json')
@@ -94,6 +116,7 @@ def validate(prefs, views):
         check(isinstance(descs, dict), f'{pid}: invalid entryDescriptions')
         for key in ENTRY_DESCRIPTION_KEYS:
             check(text(descs.get(key)), f'{pid}: invalid entryDescriptions.{key}')
+        fields = [p['tagline'], *badges[pid], *(descs[k] for k in ENTRY_DESCRIPTION_KEYS)]
         for field in ('landscapes', 'naturalResources', 'universities'):
             entry = p.get(field)
             check(isinstance(entry, dict), f'{pid}: invalid {field}')
@@ -101,6 +124,8 @@ def validate(prefs, views):
             items = entry.get('items')
             check(isinstance(items, list) and 2 <= len(items) <= 3 and all(map(text, items)),
                   f'{pid}: invalid {field}.items')
+            fields.extend([entry['description'], *items])
+        lookup_terms(p, pid, fields)
         cities = p.get('cities', [])
         check(2 <= len(cities) <= 4, f'{pid}: expected 2–4 cities')
         check(sum(c.get('capital') is True for c in cities) == 1, f'{pid}: expected one capital')
@@ -110,6 +135,7 @@ def validate(prefs, views):
             check(key not in locations, f'{path}: duplicate city')
             locations.add(key)
             profile(c, path, 1)
+            lookup_terms(c, path, [c['kanji'], c['kana'], c['romaji']])
             check(isinstance(c.get('capital', False), bool), f'{path}: invalid capital flag')
             c['view'] = 'okinawa' if pid == 'okinawa' else ISLANDS.get(key, 'main')
             check(near_prefecture(c, pid, views[c['view']]), f'{path}: outside mapped prefecture')
