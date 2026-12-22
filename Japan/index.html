@@ -6,7 +6,8 @@
 <style>
 *{box-sizing:border-box}
 :root{--ink:#183d59;--paper:#fffdf3;--red:#ed5345;--edge:2px solid var(--ink)}
-body{margin:0;color:var(--ink);font:700 15px/1.4 "Segoe UI","Yu Gothic UI",sans-serif;user-select:none}
+body{margin:0;color:var(--ink);font:700 15px/1.4 "Segoe UI","Yu Gothic UI",sans-serif}
+button,svg{-webkit-user-select:none;user-select:none}
 header{display:flex;align-items:center;gap:12px;padding:10px 3%;height:80px;background:linear-gradient(95deg,#fffdf3 0%,#fff7d6 62%,#ffe9b8 100%);border-bottom:var(--edge)}
 h1{font:bold 29px/1.2 "Yu Gothic",sans-serif;margin:0;letter-spacing:-1px}
 h1 b{color:var(--red);font:italic 1000 33px/1 Arial}
@@ -172,7 +173,7 @@ header button:active{transform:translateY(2px);box-shadow:none}
   nav button{width:36px;height:36px;font-size:19px;border-radius:10px}
   #tilt3d{font-size:11px}
 }
-#stampTip{position:fixed;pointer-events:none;background:var(--ink);color:white;border-radius:10px;padding:8px 13px;font-size:14px;box-shadow:0 3px #183d5930}
+#stampTip{position:fixed;cursor:text;background:var(--ink);color:white;border-radius:10px;padding:8px 13px;font-size:14px;box-shadow:0 3px #183d5930}
 :focus-visible{outline:3px solid #ff7a00;outline-offset:2px}
 .map path[data-id]:focus-visible{outline:none;stroke:#ff7a00;stroke-width:4}
 #bonin .land path:focus-visible{stroke-width:6px}
@@ -237,7 +238,7 @@ header button:active{transform:translateY(2px);box-shadow:none}
 .koharu[data-mood=idle] .face-idle,.koharu[data-mood=happy] .face-happy,.koharu[data-mood=excited] .face-excited,.koharu[data-mood=oops] .face-oops{display:inline}
 #mascot{position:absolute;left:18px;bottom:16px;z-index:5;max-width:min(360px,calc(100% - 210px));pointer-events:none}
 #mascot svg{width:82px;height:90px}
-#mascot .bubble{max-width:255px}
+#mascot .bubble{max-width:255px;pointer-events:auto}
 #quizMascot{margin-top:12px;align-items:center}
 #quizMascot svg{width:60px;height:66px}
 #quizMascot .bubble{flex:1;min-width:0;padding:8px 11px;font-size:13px}
@@ -1413,8 +1414,17 @@ function framePrefecture(id,{svg,fly}) {
   fly([x+(width-size)/2,y+(height-size)/2,size,size]);
 }
 const stampTip = document.querySelector('#stampTip');
+let tipOwner;
 document.addEventListener('pointermove',e=>{
+  // Keep the tooltip still while crossing the gap or dragging over its text.
+  if (e.target === stampTip || (!stampTip.hidden && stampTip.contains(getSelection().anchorNode))) return;
   const id = e.target.dataset.id;
+  if (!stampTip.hidden && !e.buttons && e.pointerType !== 'touch') {
+    const r = stampTip.getBoundingClientRect();
+    if (id === tipOwner || (!id && e.clientX >= r.left-16 && e.clientX <= r.right+16 &&
+        e.clientY >= r.top-20 && e.clientY <= r.bottom+14)) return;
+  }
+  tipOwner = id;
   stampTip.hidden = !id || e.pointerType==='touch' || !!e.buttons;
   if (stampTip.hidden) return;
   const pref = byId[id];
@@ -1423,9 +1433,11 @@ document.addEventListener('pointermove',e=>{
   stampTip.style.left = Math.min(innerWidth-stampTip.offsetWidth-8,e.clientX+14)+'px';
   stampTip.style.top = (e.clientY>innerHeight-65 ? e.clientY-stampTip.offsetHeight-12 : e.clientY+18)+'px';
 });
-document.addEventListener('pointerdown',()=>stampTip.hidden=true);
+document.addEventListener('pointerdown',e=>{
+  if (e.target !== stampTip) stampTip.hidden = true;
+});
 document.addEventListener('pointerout',e=>{
-  if (e.target.dataset.id) stampTip.hidden = true;
+  if (!e.relatedTarget && !stampTip.contains(getSelection().anchorNode)) stampTip.hidden = true;
 });
 let pendingVisit;
 function cancelVisit() {

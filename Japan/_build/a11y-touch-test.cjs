@@ -231,6 +231,20 @@ async function dispatchTouch(cdp, type, touchPoints) {
     const expandedBox = await mobileProfile.boundingBox();
     assert.ok(expandedBox.y < 220, `Expanded mobile sheet should rise near 20dvh, got y=${expandedBox.y}`);
 
+    assert.equal(await handle.evaluate(el => getComputedStyle(el).userSelect), "none");
+    const title = mobileProfile.locator("h2");
+    const box = await title.boundingBox();
+    // Desktop Chrome emulation does not supply the OS selection menu.
+    await title.evaluate(el => {
+      el.addEventListener("touchstart", event => el.press = event, {once:true});
+    });
+    await dispatchTouch(cdp, "touchStart", [{x:box.x+12,y:box.y+box.height/2,id:7}]);
+    await page.waitForTimeout(750);
+    await dispatchTouch(cdp, "touchEnd", []);
+    assert.ok(await title.evaluate(el => !el.press.defaultPrevented &&
+      getComputedStyle(el).userSelect !== "none" && getComputedStyle(el).touchAction === "auto"),
+      "Long press leaves native profile selection enabled");
+
     // City card inside expanded sheet works and preserves sheet handle
     await mobileProfile.locator(".cities button").first().click();
     assert.ok(await mobileProfile.getByRole("button",{name:"Back to profile"}).isVisible());
