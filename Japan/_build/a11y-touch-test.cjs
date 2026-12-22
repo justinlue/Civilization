@@ -6,6 +6,41 @@ const assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
 const path = require("node:path");
 
+async function checkLookup(page, touch) {
+  const profile = page.locator("#profile");
+  const panel = profile.getByRole("tabpanel");
+  const link = panel.getByRole("link").first();
+  const term = await link.innerText();
+  const name = "「" + term + "」のGoogle検索を新しいタブで開く";
+  assert.equal(await link.getAttribute("title"), name);
+  assert.ok(await link.and(panel.getByRole("link",{name,exact:true})).isVisible());
+  if (!touch) {
+    await page.keyboard.press("Tab");
+    assert.ok(await link.evaluate(el => {
+      const style = getComputedStyle(el);
+      return el.matches(":focus-visible") && style.outlineStyle !== "none" &&
+        parseFloat(style.outlineWidth) >= 2 && !el.getAnimations().length;
+    }), "Tab should visibly focus the first Lookup link without motion");
+  }
+
+  const state = async () => ({
+    selected: await page.locator("path[data-id][aria-pressed=true]").getAttribute("data-id"),
+    stamps: await page.locator("#rally span").innerText(),
+    tab: await profile.getByRole("tab",{selected:true}).innerText(),
+    content: await profile.innerText()
+  });
+  const before = await state();
+  const url = "https://www.google.com/search?q=" + encodeURIComponent(term);
+  await page.context().route(url, route => route.fulfill({body:"offline"}), {times:1});
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    touch ? link.tap() : page.keyboard.press("Enter")
+  ]);
+  assert.equal(popup.url(), url);
+  await popup.close();
+  assert.deepEqual(await state(), before);
+}
+
 async function dispatchTouch(cdp, type, touchPoints) {
   await cdp.send("Input.dispatchTouchEvent", {type, touchPoints});
 }
@@ -493,6 +528,8 @@ async function dispatchTouch(cdp, type, touchPoints) {
     assert.deepEqual(st.tabs.map(t => t.tabindex), tabKeys.map((_, i) => i === 0 ? "0" : "-1"),
       "focusout from tablist must restore tabindex=0 to the active tab");
 
+    await checkLookup(subPage, false);
+    await subPage.keyboard.press("Shift+Tab");
     // Shift+Tab returns to active tab (index 0); ArrowRight + Enter activates tab 1
     await subPage.keyboard.press("Shift+Tab");
     assert.equal((await readTabState()).focusedKey, tabKeys[0]);
@@ -688,6 +725,7 @@ async function dispatchTouch(cdp, type, touchPoints) {
       assert.notEqual(expInfo.panelContent, peekInfo1.panelContent);
     }
 
+    await checkLookup(page, true);
     // Sheet handle drag-collapse still works cleanly after tapping submenu tabs
     hb = await handle.boundingBox();
     hx = hb.x + hb.width / 2; hy = hb.y + hb.height / 2;

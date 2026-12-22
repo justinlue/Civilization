@@ -1,6 +1,41 @@
 const assert = require('node:assert/strict');
 const offline = require('./offline.cjs');
 
+async function checkLookup(page, touch) {
+  const profile = page.locator('#profile');
+  const panel = profile.getByRole('tabpanel');
+  const link = panel.getByRole('link').first();
+  const term = await link.innerText();
+  const name = 'Open a Google search for ' + term + ' in a new tab';
+  assert.equal(await link.getAttribute('title'), name);
+  assert.ok(await link.and(panel.getByRole('link',{name,exact:true})).isVisible());
+  if (!touch) {
+    await page.keyboard.press('Tab');
+    assert.ok(await link.evaluate(el => {
+      const style = getComputedStyle(el);
+      return el.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+        parseFloat(style.outlineWidth) >= 2 && !el.getAnimations().length;
+    }), 'Tab should visibly focus the first Lookup link without motion');
+  }
+
+  const state = async () => ({
+    selected: await page.locator('.state[aria-pressed=true]').getAttribute('data-id'),
+    stamps: await page.locator('#stamp-count').innerText(),
+    tab: await profile.getByRole('tab',{selected:true}).innerText(),
+    content: await profile.innerText()
+  });
+  const before = await state();
+  const url = 'https://www.google.com/search?q=' + encodeURIComponent(term);
+  await page.context().route(url, route => route.fulfill({body:'offline'}), {times:1});
+  const [popup] = await Promise.all([
+    page.waitForEvent('popup'),
+    touch ? link.tap() : page.keyboard.press('Enter')
+  ]);
+  assert.equal(popup.url(), url);
+  await popup.close();
+  assert.deepEqual(await state(), before);
+}
+
 offline(async ({newPage,url}) => {
   const page = await newPage();
   await page.goto(url);
@@ -62,6 +97,7 @@ offline(async ({newPage,url}) => {
   await press('Space');
   await press('Tab');
   await focused(profile.getByRole('tabpanel',{name:'Universities'}));
+  await checkLookup(page, false);
   await press('Escape');
   await focused(states.nth(1));
 
@@ -125,6 +161,7 @@ offline(async ({newPage,url}) => {
   assert.ok(bounds.width===360 && bounds.y>=340 && bounds.y+bounds.height===680);
   await sheet.getByRole('tab',{name:'Transport'}).tap();
   assert.ok(await sheet.getByRole('tabpanel',{name:'Transport'}).isVisible());
+  await checkLookup(phone, true);
 
   const pin = phone.locator('#markers .pin').first();
   await pin.tap();

@@ -53,6 +53,7 @@ offline(async ({newPage,url}) => {
       }));
       const search = 'https://www.google.com/search?q=Denali%20National%20Park';
       assert.equal(await link.getAttribute('href'),search);
+      await page.context().route(search, route => route.fulfill({body:'offline'}));
       for (const activate of [() => link.press('Enter'), () => link.tap()]) {
         const request = page.context().waitForEvent('request',{timeout:3000});
         const popup = page.waitForEvent('popup');
