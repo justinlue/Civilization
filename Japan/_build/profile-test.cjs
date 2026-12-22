@@ -9,14 +9,17 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
 async function checkLinks(profile, record, inherited = []) {
   const links = await profile.locator("a").evaluateAll(nodes => nodes.map(a => ({
     text:a.textContent, href:a.href, target:a.target, rel:a.rel,
+    title:a.title, label:a.getAttribute("aria-label"),
     onControl:!!a.closest("button,[role=tab]")
   })));
-  for (const {text,href,target,rel,onControl} of links) {
+  for (const {text,href,target,rel,title,label,onControl} of links) {
     assert.ok(record.lookupTerms.includes(text) || inherited.includes(text), record.id + ": " + text);
     assert.equal(onControl, false);
     assert.equal(href, "https://www.google.com/search?q=" + encodeURIComponent(text));
     assert.equal(target, "_blank");
     assert.equal(rel, "noopener noreferrer");
+    assert.ok(title.includes("Google") && title.includes(text));
+    assert.equal(label, title);
     assert.ok(!["味噌ラーメン","りんご","お茶","たこ焼き","海鮮","温泉","新幹線","・"].includes(text));
   }
   return links.map(link => link.text);
@@ -45,6 +48,7 @@ async function checkLinks(profile, record, inherited = []) {
 
       if (pref === prefectures[0]) {
         await assertCopy(page.locator("#mascot .say"));
+        assert.equal(await page.locator("path[data-id]").first().evaluate(el => getComputedStyle(el).userSelect), "none");
         for (const selector of [".tagline",".landmark-pill span",".submenu-desc",".submenu-content"]) {
           await assertCopy(profile.locator(selector));
         }
