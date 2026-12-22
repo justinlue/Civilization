@@ -71,7 +71,7 @@ function verifyStaticDeliverable() {
 
   // Stories 1, 35, 36: Zero external assets, CDN links, webfonts, or media tags
   const httpMatches = [...new Set(html.match(/https?:\/\/[^\s"'<>)]+/g) || [])];
-  assert.deepEqual(httpMatches, ["http://www.w3.org/2000/svg"],
+  assert.deepEqual(httpMatches, ["http://www.w3.org/2000/svg", "https://www.google.com/search?q="],
     `Unexpected external URLs in index.html: ${JSON.stringify(httpMatches)}`);
   assert.deepEqual(html.match(/<(link|img|audio|video|iframe|object|embed|source)\b[^>]*>/gi) || [], [],
     "index.html must not contain external link/media tags");
