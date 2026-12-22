@@ -23,6 +23,8 @@ Domain vocabulary for the USA tourism-map game. Terms are in English, the langua
 - **3D view** — An optional tabletop perspective tilt mode toggled from the map controls (`3D`).
 - **Profile submenu** — The set of selectable entries shown inside a State profile.
 - **Submenu entry** — One selectable category in the Profile submenu (Attractions, Specialties, Transport, Landscapes, Natural resources, Universities). Each Submenu entry pairs an interactive 3D-tilt illustration and a description with its content.
+- **Lookup term** — A curated proper noun stored with a State's or city's content data. Every occurrence in that place's profile text becomes a Lookup link.
+- **Lookup link** — An inline link on a proper noun in profile text that opens a Google search for that term in a new tab. _Avoid_: search link, Google link.
 
 ## Game
 
