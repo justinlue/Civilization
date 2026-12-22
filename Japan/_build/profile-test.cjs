@@ -9,7 +9,7 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
 (async () => {
   const browser = await chromium.launch({channel:"chrome"});
   try {
-    const page = await browser.newPage({offline:true,reducedMotion:"reduce"});
+    const page = await browser.newPage({offline:true,hasTouch:true,reducedMotion:"reduce"});
     page.setDefaultTimeout(1500);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -62,6 +62,22 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
         seenArt[tabSpec.key].add(svgHtml);
         prefArt.add(svgHtml);
 
+        if (pref.id === "hokkaido") {
+          const expected = {
+            attractions:["大通公園","札幌時計台","函館山","旭山動物園"],
+            specialties:["夕張メロン"],
+            transport:["本州","新千歳空港","北海道新幹線","新函館北斗","札幌","JR"],
+            landscapes:["美瑛の丘","釧路湿原","知床連山"],
+            naturalResources:["オホーツク海","太平洋","北海道"],
+            universities:["北海道大学","小樽商科大学","室蘭工業大学"]
+          };
+          assert.deepEqual(await panel.locator("a").allTextContents(), expected[tabSpec.key]);
+          if (tabSpec.key === "attractions") {
+            assert.deepEqual(await profile.locator(".landmark-pill a").allTextContents(),
+              ["札幌時計台","Sapporo Clock Tower"]);
+            assert.equal(await panel.locator("a").first().evaluate(a=>a.nextSibling.data), "・");
+          }
+        }
         const panelText = await panel.innerText();
         const desc = tabSpec.getDescription(pref);
         assert.ok(panelText.includes(desc), `${pref.id}/${tabSpec.key}: missing entry description`);
@@ -90,6 +106,24 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
         await marker.click();
         assert.equal(await profile.getByRole("tablist").count(), 0,
           `${pref.id}/${city.id}: city card must stay compact without submenu`);
+        if (pref.id === "hokkaido") {
+          const links = await profile.locator("a").allTextContents();
+          assert.deepEqual(links.sort(), [...city.lookupTerms].sort());
+          if (city.id === "sapporo") {
+            const link = profile.locator("a").first();
+            const url = "https://www.google.com/search?q=" + encodeURIComponent("札幌");
+            assert.equal(await link.getAttribute("href"), url);
+            assert.equal(await link.getAttribute("target"), "_blank");
+            assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+            await page.context().route(url, route=>route.fulfill({body:"offline"}));
+            for (const activate of [()=>link.press("Enter"), ()=>link.tap()]) {
+              const [popup] = await Promise.all([page.waitForEvent("popup"), activate()]);
+              assert.equal(popup.url(), url);
+              await popup.close();
+              assert.ok(await link.isVisible());
+            }
+          }
+        }
         const card = await profile.innerText();
         for (const field of [city.kanji,city.romaji,...city.spots,...city.foods,city.access]) {
           assert.ok(card.includes(field),field);
