@@ -768,53 +768,53 @@ const SUBMENU_ENTRIES = [
   }
 ];
 const JP_LANDMARKS = {
-  hokkaido:  {type:'clocktower', ja:'札幌時計台と雪山', en:'Sapporo Clock Tower', c1:'#ffffff', c2:'#cf4436', c3:'#7dc4f0'},
-  aomori:    {type:'castle',     ja:'弘前城と桜',       en:'Hirosaki Castle',     c1:'#fffdf7', c2:'#355c7d', c3:'#f79fb6'},
-  iwate:     {type:'pavilion',   ja:'中尊寺金色堂',     en:'Chuson-ji Golden Hall', c1:'#f5c542', c2:'#9c6821', c3:'#5ba87f'},
-  miyagi:    {type:'islands',    ja:'松島湾の多島美',   en:'Matsushima Bay',      c1:'#3d9970', c2:'#2f7eb3', c3:'#f5c542'},
-  akita:     {type:'torii_sea',  ja:'田沢湖と辰子像',   en:'Lake Tazawa',         c1:'#2d7fb8', c2:'#e04f3d', c3:'#f4c95d'},
-  yamagata:  {type:'onsen',      ja:'銀山温泉と蔵王',   en:'Ginzan Onsen',        c1:'#7c4d3a', c2:'#4bb3c8', c3:'#ffdf7a'},
-  fukushima: {type:'castle',     ja:'会津若松・鶴ヶ城', en:'Tsuruga Castle',      c1:'#fffdf7', c2:'#a6423a', c3:'#7bc67b'},
-  ibaraki:   {type:'waterfall',  ja:'袋田の滝と偕楽園', en:'Fukuroda Falls',      c1:'#4a6572', c2:'#64c4ed', c3:'#f48fb1'},
-  tochigi:   {type:'shrine',     ja:'日光東照宮',       en:'Nikko Toshogu',       c1:'#f2c14e', c2:'#c93e32', c3:'#2f6f4e'},
-  gunma:     {type:'onsen',      ja:'草津温泉・湯畑',   en:'Kusatsu Onsen',       c1:'#48a9a6', c2:'#8d5b4c', c3:'#7bc67b'},
-  saitama:   {type:'clocktower', ja:'川越・時の鐘',     en:'Kawagoe Time Bell',   c1:'#5c4033', c2:'#2e3d49', c3:'#f2a65a'},
-  chiba:     {type:'lighthouse', ja:'犬吠埼灯台',       en:'Inubosaki Lighthouse', c1:'#ffffff', c2:'#d94b3d', c3:'#4ea8de'},
-  tokyo:     {type:'tower',      ja:'東京タワー・スカイツリー', en:'Tokyo Tower & Skytree', c1:'#ee4e34', c2:'#4ea8de', c3:'#ffcf48'},
-  kanagawa:  {type:'buddha',     ja:'鎌倉大仏と横浜港', en:'Great Buddha of Kamakura', c1:'#4d8c7a', c2:'#2e5e54', c3:'#5aa9e6'},
-  niigata:   {type:'alps',       ja:'越後の雪山と棚田', en:'Echigo Snow Peaks',   c1:'#5b87b2', c2:'#ffffff', c3:'#7bc67b'},
-  toyama:    {type:'alps',       ja:'立山黒部・雪の大谷', en:'Tateyama Snow Wall', c1:'#4379a6', c2:'#f4fbff', c3:'#9ad5f5'},
-  ishikawa:  {type:'lantern',    ja:'兼六園・徽軫灯籠', en:'Kenroku-en Garden',   c1:'#9aa5ad', c2:'#4ca373', c3:'#5aa9e6'},
-  fukui:     {type:'dino_cliff', ja:'東尋坊と恐竜王国', en:'Tojinbo & Dinosaurs', c1:'#5d6e7e', c2:'#5ca86b', c3:'#4ea8de'},
-  yamanashi: {type:'fuji',       ja:'富士山と河口湖',   en:'Mt. Fuji',            c1:'#3869a3', c2:'#244775', c3:'#ed5345'},
-  nagano:    {type:'castle',     ja:'松本城と北アルプス', en:'Matsumoto Castle',  c1:'#2d3a45', c2:'#1a2630', c3:'#8fc5e8'},
-  gifu:      {type:'gassho',     ja:'白川郷・合掌造り', en:'Shirakawa-go',        c1:'#c49a6c', c2:'#8c6239', c3:'#4f9e73'},
-  shizuoka:  {type:'fuji_tea',   ja:'富士山と茶畑',     en:'Mt. Fuji & Tea Hills', c1:'#3b72ad', c2:'#3f9e5a', c3:'#87cf6b'},
-  aichi:     {type:'castle',     ja:'名古屋城と金鯱',   en:'Nagoya Castle',       c1:'#fffdf7', c2:'#3d9970', c3:'#ffcb3d'},
-  mie:       {type:'shrine',     ja:'伊勢神宮・夫婦岩', en:'Ise Grand Shrine',    c1:'#d8b384', c2:'#9e7442', c3:'#3d8b5f'},
-  shiga:     {type:'torii_sea',  ja:'琵琶湖と白鬚神社', en:'Lake Biwa & Torii',   c1:'#4b9cd3', c2:'#d94336', c3:'#f7c85c'},
-  kyoto:     {type:'pavilion',   ja:'金閣寺・千本鳥居', en:'Kinkaku-ji Pavilion', c1:'#f6c643', c2:'#b57c16', c3:'#e04b3b'},
-  osaka:     {type:'castle',     ja:'大阪城天守閣',     en:'Osaka Castle',        c1:'#fffdf7', c2:'#389472', c3:'#f7c548'},
-  hyogo:     {type:'castle',     ja:'白鷺城・姫路城',   en:'Himeji Castle',       c1:'#ffffff', c2:'#647b8c', c3:'#f7a8b8'},
-  nara:      {type:'shrine',     ja:'東大寺と奈良公園', en:'Todai-ji Temple',     c1:'#8f4a32', c2:'#3b4d5c', c3:'#6bb06e'},
-  wakayama:  {type:'waterfall',  ja:'那智の滝と三重塔', en:'Nachi Falls & Pagoda', c1:'#c93e32', c2:'#5ec2f0', c3:'#3b8054'},
-  tottori:   {type:'dunes',      ja:'鳥取砂丘',         en:'Tottori Sand Dunes',  c1:'#f2c572', c2:'#d49543', c3:'#3f8ec4'},
-  shimane:   {type:'shrine',     ja:'出雲大社',         en:'Izumo Taisha',        c1:'#7c5338', c2:'#c79a63', c3:'#3c785c'},
-  okayama:   {type:'castle',     ja:'烏城・岡山城',     en:'Okayama Castle',      c1:'#2c3742', c2:'#1b232b', c3:'#f5c542'},
-  hiroshima: {type:'torii_sea',  ja:'厳島神社の大鳥居', en:'Itsukushima Shrine',  c1:'#3d9dc4', c2:'#d93b2f', c3:'#ffcf48'},
-  yamaguchi: {type:'bridge',     ja:'岩国・錦帯橋',     en:'Kintaikyo Bridge',    c1:'#b87c4b', c2:'#7d4e29', c3:'#57b0dc'},
-  tokushima: {type:'whirlpool',  ja:'鳴門の渦潮',       en:'Naruto Whirlpools',   c1:'#2478b5', c2:'#6ad1e3', c3:'#d94b3d'},
-  kagawa:    {type:'bridge',     ja:'瀬戸大橋と栗林公園', en:'Seto Ohashi Bridge', c1:'#dce5ec', c2:'#3882b8', c3:'#57a86b'},
-  ehime:     {type:'onsen',      ja:'道後温泉本館',     en:'Dogo Onsen',          c1:'#7d4e3d', c2:'#4db6c7', c3:'#f5c542'},
-  kochi:     {type:'lighthouse', ja:'桂浜と四万十川',   en:'Katsurahama Coast',   c1:'#ffffff', c2:'#2f80b8', c3:'#5cb874'},
-  fukuoka:   {type:'tower',      ja:'福岡タワーと太宰府', en:'Fukuoka Tower',     c1:'#4b9cd3', c2:'#2b6496', c3:'#f59eb4'},
-  saga:      {type:'onsen',      ja:'嬉野温泉と吉野ヶ里', en:'Ureshino & Yoshinogari', c1:'#5ca689', c2:'#9e6d47', c3:'#7bc8e2'},
-  nagasaki:  {type:'bridge',     ja:'眼鏡橋と稲佐山',   en:'Meganebashi Bridge',  c1:'#8f9ba3', c2:'#5d6b75', c3:'#4ea8de'},
-  kumamoto:  {type:'castle',     ja:'熊本城と阿蘇山',   en:'Kumamoto Castle',     c1:'#2a3540', c2:'#19222b', c3:'#52a36a'},
-  oita:      {type:'onsen',      ja:'別府地獄温泉',     en:'Beppu Hot Springs',   c1:'#39b8d4', c2:'#d96b43', c3:'#ffffff'},
-  miyazaki:  {type:'waterfall',  ja:'高千穂峡・真名井の滝', en:'Takachiho Gorge', c1:'#475e56', c2:'#52c4e3', c3:'#4ca862'},
-  kagoshima: {type:'volcano',    ja:'桜島と錦江湾',     en:'Sakurajima Volcano',  c1:'#576574', c2:'#35404d', c3:'#e86f52'},
-  okinawa:   {type:'shuri',      ja:'首里城と珊瑚礁',   en:'Shuri Castle & Reef', c1:'#d93b32', c2:'#f4c542', c3:'#34c6c2'}
+  "hokkaido": {"type": "clocktower", "ja": "札幌時計台と雪山", "en": "Sapporo Clock Tower", "c1": "#ffffff", "c2": "#cf4436", "c3": "#7dc4f0"},
+  "aomori": {"type": "castle", "ja": "弘前城と桜", "en": "Hirosaki Castle", "c1": "#fffdf7", "c2": "#355c7d", "c3": "#f79fb6"},
+  "iwate": {"type": "pavilion", "ja": "中尊寺金色堂", "en": "Chuson-ji Golden Hall", "c1": "#f5c542", "c2": "#9c6821", "c3": "#5ba87f"},
+  "miyagi": {"type": "islands", "ja": "松島湾の多島美", "en": "Matsushima Bay", "c1": "#3d9970", "c2": "#2f7eb3", "c3": "#f5c542"},
+  "akita": {"type": "torii_sea", "ja": "田沢湖と辰子像", "en": "Lake Tazawa", "c1": "#2d7fb8", "c2": "#e04f3d", "c3": "#f4c95d"},
+  "yamagata": {"type": "onsen", "ja": "銀山温泉と蔵王", "en": "Ginzan Onsen", "c1": "#7c4d3a", "c2": "#4bb3c8", "c3": "#ffdf7a"},
+  "fukushima": {"type": "castle", "ja": "会津若松・鶴ヶ城", "en": "Tsuruga Castle", "c1": "#fffdf7", "c2": "#a6423a", "c3": "#7bc67b"},
+  "ibaraki": {"type": "waterfall", "ja": "袋田の滝と偕楽園", "en": "Fukuroda Falls", "c1": "#4a6572", "c2": "#64c4ed", "c3": "#f48fb1"},
+  "tochigi": {"type": "shrine", "ja": "日光東照宮", "en": "Nikko Toshogu", "c1": "#f2c14e", "c2": "#c93e32", "c3": "#2f6f4e"},
+  "gunma": {"type": "onsen", "ja": "草津温泉・湯畑", "en": "Kusatsu Onsen", "c1": "#48a9a6", "c2": "#8d5b4c", "c3": "#7bc67b"},
+  "saitama": {"type": "clocktower", "ja": "川越・時の鐘", "en": "Kawagoe Time Bell", "c1": "#5c4033", "c2": "#2e3d49", "c3": "#f2a65a"},
+  "chiba": {"type": "lighthouse", "ja": "犬吠埼灯台", "en": "Inubosaki Lighthouse", "c1": "#ffffff", "c2": "#d94b3d", "c3": "#4ea8de"},
+  "tokyo": {"type": "tower", "ja": "東京タワー・スカイツリー", "en": "Tokyo Tower & Skytree", "c1": "#ee4e34", "c2": "#4ea8de", "c3": "#ffcf48"},
+  "kanagawa": {"type": "buddha", "ja": "鎌倉大仏と横浜港", "en": "Great Buddha of Kamakura", "c1": "#4d8c7a", "c2": "#2e5e54", "c3": "#5aa9e6"},
+  "niigata": {"type": "alps", "ja": "越後の雪山と棚田", "en": "Echigo Snow Peaks", "c1": "#5b87b2", "c2": "#ffffff", "c3": "#7bc67b"},
+  "toyama": {"type": "alps", "ja": "立山黒部・雪の大谷", "en": "Tateyama Snow Wall", "c1": "#4379a6", "c2": "#f4fbff", "c3": "#9ad5f5"},
+  "ishikawa": {"type": "lantern", "ja": "兼六園・徽軫灯籠", "en": "Kenroku-en Garden", "c1": "#9aa5ad", "c2": "#4ca373", "c3": "#5aa9e6"},
+  "fukui": {"type": "dino_cliff", "ja": "東尋坊と恐竜王国", "en": "Tojinbo & Dinosaurs", "c1": "#5d6e7e", "c2": "#5ca86b", "c3": "#4ea8de"},
+  "yamanashi": {"type": "fuji", "ja": "富士山と河口湖", "en": "Mt. Fuji", "c1": "#3869a3", "c2": "#244775", "c3": "#ed5345"},
+  "nagano": {"type": "castle", "ja": "松本城と北アルプス", "en": "Matsumoto Castle", "c1": "#2d3a45", "c2": "#1a2630", "c3": "#8fc5e8"},
+  "gifu": {"type": "gassho", "ja": "白川郷・合掌造り", "en": "Shirakawa-go", "c1": "#c49a6c", "c2": "#8c6239", "c3": "#4f9e73"},
+  "shizuoka": {"type": "fuji_tea", "ja": "富士山と茶畑", "en": "Mt. Fuji & Tea Hills", "c1": "#3b72ad", "c2": "#3f9e5a", "c3": "#87cf6b"},
+  "aichi": {"type": "castle", "ja": "名古屋城と金鯱", "en": "Nagoya Castle", "c1": "#fffdf7", "c2": "#3d9970", "c3": "#ffcb3d"},
+  "mie": {"type": "shrine", "ja": "伊勢神宮・夫婦岩", "en": "Ise Grand Shrine", "c1": "#d8b384", "c2": "#9e7442", "c3": "#3d8b5f"},
+  "shiga": {"type": "torii_sea", "ja": "琵琶湖と白鬚神社", "en": "Lake Biwa & Torii", "c1": "#4b9cd3", "c2": "#d94336", "c3": "#f7c85c"},
+  "kyoto": {"type": "pavilion", "ja": "金閣寺・千本鳥居", "en": "Kinkaku-ji Pavilion", "c1": "#f6c643", "c2": "#b57c16", "c3": "#e04b3b"},
+  "osaka": {"type": "castle", "ja": "大阪城天守閣", "en": "Osaka Castle", "c1": "#fffdf7", "c2": "#389472", "c3": "#f7c548"},
+  "hyogo": {"type": "castle", "ja": "白鷺城・姫路城", "en": "Himeji Castle", "c1": "#ffffff", "c2": "#647b8c", "c3": "#f7a8b8"},
+  "nara": {"type": "shrine", "ja": "東大寺と奈良公園", "en": "Todai-ji Temple", "c1": "#8f4a32", "c2": "#3b4d5c", "c3": "#6bb06e"},
+  "wakayama": {"type": "waterfall", "ja": "那智の滝と三重塔", "en": "Nachi Falls & Pagoda", "c1": "#c93e32", "c2": "#5ec2f0", "c3": "#3b8054"},
+  "tottori": {"type": "dunes", "ja": "鳥取砂丘", "en": "Tottori Sand Dunes", "c1": "#f2c572", "c2": "#d49543", "c3": "#3f8ec4"},
+  "shimane": {"type": "shrine", "ja": "出雲大社", "en": "Izumo Taisha", "c1": "#7c5338", "c2": "#c79a63", "c3": "#3c785c"},
+  "okayama": {"type": "castle", "ja": "烏城・岡山城", "en": "Okayama Castle", "c1": "#2c3742", "c2": "#1b232b", "c3": "#f5c542"},
+  "hiroshima": {"type": "torii_sea", "ja": "厳島神社の大鳥居", "en": "Itsukushima Shrine", "c1": "#3d9dc4", "c2": "#d93b2f", "c3": "#ffcf48"},
+  "yamaguchi": {"type": "bridge", "ja": "岩国・錦帯橋", "en": "Kintaikyo Bridge", "c1": "#b87c4b", "c2": "#7d4e29", "c3": "#57b0dc"},
+  "tokushima": {"type": "whirlpool", "ja": "鳴門の渦潮", "en": "Naruto Whirlpools", "c1": "#2478b5", "c2": "#6ad1e3", "c3": "#d94b3d"},
+  "kagawa": {"type": "bridge", "ja": "瀬戸大橋と栗林公園", "en": "Seto Ohashi Bridge", "c1": "#dce5ec", "c2": "#3882b8", "c3": "#57a86b"},
+  "ehime": {"type": "onsen", "ja": "道後温泉本館", "en": "Dogo Onsen", "c1": "#7d4e3d", "c2": "#4db6c7", "c3": "#f5c542"},
+  "kochi": {"type": "lighthouse", "ja": "桂浜と四万十川", "en": "Katsurahama Coast", "c1": "#ffffff", "c2": "#2f80b8", "c3": "#5cb874"},
+  "fukuoka": {"type": "tower", "ja": "福岡タワーと太宰府", "en": "Fukuoka Tower", "c1": "#4b9cd3", "c2": "#2b6496", "c3": "#f59eb4"},
+  "saga": {"type": "onsen", "ja": "嬉野温泉と吉野ヶ里", "en": "Ureshino & Yoshinogari", "c1": "#5ca689", "c2": "#9e6d47", "c3": "#7bc8e2"},
+  "nagasaki": {"type": "bridge", "ja": "眼鏡橋と稲佐山", "en": "Meganebashi Bridge", "c1": "#8f9ba3", "c2": "#5d6b75", "c3": "#4ea8de"},
+  "kumamoto": {"type": "castle", "ja": "熊本城と阿蘇山", "en": "Kumamoto Castle", "c1": "#2a3540", "c2": "#19222b", "c3": "#52a36a"},
+  "oita": {"type": "onsen", "ja": "別府地獄温泉", "en": "Beppu Hot Springs", "c1": "#39b8d4", "c2": "#d96b43", "c3": "#ffffff"},
+  "miyazaki": {"type": "waterfall", "ja": "高千穂峡・真名井の滝", "en": "Takachiho Gorge", "c1": "#475e56", "c2": "#52c4e3", "c3": "#4ca862"},
+  "kagoshima": {"type": "volcano", "ja": "桜島と錦江湾", "en": "Sakurajima Volcano", "c1": "#576574", "c2": "#35404d", "c3": "#e86f52"},
+  "okinawa": {"type": "shuri", "ja": "首里城と珊瑚礁", "en": "Shuri Castle & Reef", "c1": "#d93b32", "c2": "#f4c542", "c3": "#34c6c2"}
 };
 function renderLandmark3D(id) {
   const lm = JP_LANDMARKS[id] || {type:'fuji', ja:'名勝', en:'Scenic Landmark', c1:'#3869a3', c2:'#244775', c3:'#ed5345'};
@@ -1060,7 +1060,7 @@ function submenuHtml(pref) {
 function placeHeaderHtml(place) {
   const lm = place.tagline ? JP_LANDMARKS[place.id] : null;
   const name = (value, lang) => place.tagline ? value : lookupHtml(place, value, lang);
-  return `<h2 lang="ja">${name(place.kanji)}</h2>${name(place.romaji, 'en')} · ${name(place.kana)}
+  return `<h2 lang="ja">${name(place.kanji)}</h2><span class="place-reading">${name(place.romaji, 'en')} · ${name(place.kana)}</span>
     ${place.tagline ? '<p class="tagline">'+lookupHtml(place, place.tagline)+'</p>' : ''}
     ${lm ? `<div class="landmark-pill" lang="ja"><b>3D 名勝</b><span>${lookupHtml(place, lm.ja)}</span><small lang="en" style="margin-left:auto;color:#bfe6f5;letter-spacing:.4px">${lookupHtml(place, lm.en, 'en')}</small></div>` : ''}`;
 }
@@ -1417,27 +1417,30 @@ const stampTip = document.querySelector('#stampTip');
 let tipOwner;
 document.addEventListener('pointermove',e=>{
   // Keep the tooltip still while crossing the gap or dragging over its text.
-  if (e.target === stampTip || (!stampTip.hidden && stampTip.contains(getSelection().anchorNode))) return;
+  if (e.pointerType === 'touch' || e.target === stampTip || (!stampTip.hidden && stampTip.contains(getSelection().anchorNode))) return;
   const id = e.target.dataset.id;
-  if (!stampTip.hidden && !e.buttons && e.pointerType !== 'touch') {
+  if (!stampTip.hidden && !e.buttons) {
     const r = stampTip.getBoundingClientRect();
     if (id === tipOwner || (!id && e.clientX >= r.left-16 && e.clientX <= r.right+16 &&
         e.clientY >= r.top-20 && e.clientY <= r.bottom+14)) return;
   }
+  stampTip.hidden = !id || !!e.buttons;
+  if (!stampTip.hidden) showStampTip(id,e);
+});
+function showStampTip(id,e) {
   tipOwner = id;
-  stampTip.hidden = !id || e.pointerType==='touch' || !!e.buttons;
-  if (stampTip.hidden) return;
+  stampTip.hidden = false;
   const pref = byId[id];
   const capital = pref.cities.find(c=>c.capital);
   stampTip.textContent = pref.kanji+' · '+capital.kanji+' · '+(stamps.has(id)?'✓ Collected':'Uncollected');
   stampTip.style.left = Math.min(innerWidth-stampTip.offsetWidth-8,e.clientX+14)+'px';
   stampTip.style.top = (e.clientY>innerHeight-65 ? e.clientY-stampTip.offsetHeight-12 : e.clientY+18)+'px';
-});
+}
 document.addEventListener('pointerdown',e=>{
   if (e.target !== stampTip) stampTip.hidden = true;
 });
 document.addEventListener('pointerout',e=>{
-  if (!e.relatedTarget && !stampTip.contains(getSelection().anchorNode)) stampTip.hidden = true;
+  if (e.pointerType !== "touch" && !e.relatedTarget && !stampTip.contains(getSelection().anchorNode)) stampTip.hidden = true;
 });
 let pendingVisit;
 function cancelVisit() {
@@ -1499,12 +1502,20 @@ function setupMap(svg,key,home) {
   },{passive:false});
   svg.addEventListener('dblclick',e => zoom(1.65,e));
   const pointers = new Map();
-  let moved = false;
+  let moved = false, holdTimer, held;
   svg.addEventListener('pointerdown',e => {
     if (e.pointerType==='mouse' && e.button!==0) return;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    clearTimeout(holdTimer);
     if (pointers.size===1) {
-      moved = false;
+      moved = held = false;
+      const id = e.target.dataset.id;
+      if (e.pointerType === 'touch' && id) {
+        holdTimer = setTimeout(() => {
+          held = true;
+          showStampTip(id,e);
+        },500);
+      }
     } else {
       moved = true;
       cancelVisit();
@@ -1545,6 +1556,8 @@ function setupMap(svg,key,home) {
     }
     const dx = e.clientX-prev.x, dy = e.clientY-prev.y;
     if (!moved && Math.hypot(dx,dy)<4) return;
+    clearTimeout(holdTimer);
+    stampTip.hidden = true;
     moved = true;
     try { svg.setPointerCapture(e.pointerId); } catch {}
     activeMap = svg;
@@ -1556,11 +1569,14 @@ function setupMap(svg,key,home) {
     prev.y = e.clientY;
   });
   for (const type of ['pointerup','pointercancel']) {
-    svg.addEventListener(type,e => pointers.delete(e.pointerId));
+    svg.addEventListener(type,e => {
+      clearTimeout(holdTimer);
+      pointers.delete(e.pointerId);
+    });
   }
   svg.addEventListener('focusin',() => activeMap = svg);
   svg.addEventListener('click',e => {
-    if (moved && e.detail) return;
+    if ((moved || held) && e.detail) return;
     if (e.target.dataset.city) {
       showCity(byId[selectedId].cities.find(c=>c.id===e.target.dataset.city));
       return;

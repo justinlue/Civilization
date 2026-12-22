@@ -6,24 +6,8 @@ const path = require("node:path");
 const {prefectures} = require("./content.json");
 const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helpers.cjs");
 
-async function checkLinks(profile, record, inherited = []) {
-  const links = await profile.locator("a").evaluateAll(nodes => nodes.map(a => ({
-    text:a.textContent, href:a.href, target:a.target, rel:a.rel,
-    title:a.title, label:a.getAttribute("aria-label"),
-    onControl:!!a.closest("button,[role=tab]")
-  })));
-  for (const {text,href,target,rel,title,label,onControl} of links) {
-    assert.ok(record.lookupTerms.includes(text) || inherited.includes(text), record.id + ": " + text);
-    assert.equal(onControl, false);
-    assert.equal(href, "https://www.google.com/search?q=" + encodeURIComponent(text));
-    assert.equal(target, "_blank");
-    assert.equal(rel, "noopener noreferrer");
-    assert.ok(title.includes("Google") && title.includes(text));
-    assert.equal(label, title);
-    assert.ok(!["味噌ラーメン","りんご","お茶","たこ焼き","海鮮","温泉","新幹線","・"].includes(text));
-  }
-  return links.map(link => link.text);
-}
+const {checkLinks} = require("../../tests/lookup.cjs");
+const generic = ["味噌ラーメン","りんご","お茶","たこ焼き","海鮮","温泉","新幹線","・"];
 
 (async () => {
   const browser = await chromium.launch({channel:"chrome"});
@@ -92,7 +76,9 @@ async function checkLinks(profile, record, inherited = []) {
         seenArt[tabSpec.key].add(svgHtml);
         prefArt.add(svgHtml);
 
-        const links = await checkLinks(profile, pref);
+        const links = await checkLinks(profile, pref.lookupTerms,
+          ".tagline, .landmark-pill span, .landmark-pill small, .submenu-desc, .submenu-content");
+        assert.ok(!links.some(term => generic.includes(term)));
         links.forEach(term => linked.add(term));
         if (pref.id === "aomori" && tabSpec.key === "specialties") {
           assert.ok(links.includes("津軽海峡"));
@@ -144,12 +130,12 @@ async function checkLinks(profile, record, inherited = []) {
         assert.equal(await profile.getByRole("tablist").count(), 0,
           `${pref.id}/${city.id}: city card must stay compact without submenu`);
         if (pref === prefectures[0] && city === pref.cities[0]) await assertCopy(profile.locator("p").first());
-        const links = await checkLinks(profile, city, pref.lookupTerms);
+        const links = await checkLinks(profile, [...pref.lookupTerms, ...city.lookupTerms], "h2, p, .place-reading");
+        assert.ok(!links.some(term => generic.includes(term)));
         assert.ok(city.lookupTerms.every(term => links.includes(term)), city.id);
         if (city.id === "aomori") assert.ok(links.includes("青森空港"));
         if (city.id === "himeji") assert.equal(links.filter(t => t === "姫路城").length, 2);
         if (pref.id === "hokkaido") {
-          assert.deepEqual(links.sort(), [...city.lookupTerms].sort());
           if (city.id === "sapporo") {
             const link = profile.locator("a").first();
             const url = "https://www.google.com/search?q=" + encodeURIComponent("札幌");

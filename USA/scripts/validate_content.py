@@ -79,7 +79,8 @@ def contains(ring, lon, lat):
 
 def validate(states):
     shell = (ROOT / "src/index.html").read_text("utf8")
-    landmarks = dict(re.findall(r"([A-Z]{2}):\{type:'[^']+',\s*name:'([^']+)'", shell))
+    start = re.search(r"\bconst\s+US_LANDMARKS\s*=\s*", shell).end()
+    landmarks, _ = json.JSONDecoder().raw_decode(shell, start)
     geometry = json.loads((ROOT / "data/map.json").read_text("utf8"), object_pairs_hook=unique_keys)
     if geometry.keys() != states.keys():
         raise ValueError("Map and profile ids differ")
@@ -89,7 +90,7 @@ def validate(states):
         shape = geometry[code]
         if state["name"] != shape["name"] or state["region"] != shape["region"]:
             raise ValueError(f"{code}: profile and map labels differ")
-        check_profile(state, code, landmark=landmarks[code])
+        check_profile(state, code, landmark=landmarks[code]["name"])
         for city in state["cities"]:
             check_profile(city, f"{code}.{city.get('name')}", city=True)
             lon, lat = city["lon"], city["lat"]

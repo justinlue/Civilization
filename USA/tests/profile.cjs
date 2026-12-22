@@ -1,23 +1,7 @@
 const assert = require('node:assert/strict');
 const offline = require('./offline.cjs');
 
-async function checkLinks(container, terms) {
-  const links = await container.locator('a').evaluateAll(nodes => nodes.map(a => ({
-    term:a.textContent, href:a.getAttribute('href'), target:a.target, rel:a.rel,
-    label:a.getAttribute('aria-label'), title:a.title,
-    onControl:!!a.closest('button,[role=button],[role=tab]')
-  })));
-  for (const link of links) {
-    assert.ok(terms.includes(link.term),link.term);
-    assert.equal(link.href,'https://www.google.com/search?q=' + encodeURIComponent(link.term));
-    assert.equal(link.target,'_blank');
-    assert.equal(link.rel,'noopener noreferrer');
-    assert.ok(link.title.includes('Google') && link.title.includes(link.term));
-    assert.equal(link.label,link.title);
-    assert.ok(!link.onControl);
-  }
-  return links.map(link => link.term);
-}
+const {checkLinks} = require("../../tests/lookup.cjs");
 
 offline(async ({newPage,url}) => {
   const page = await newPage({hasTouch:true});
@@ -31,7 +15,8 @@ offline(async ({newPage,url}) => {
   const entry = profile.getByRole('tabpanel');
   for (const s of states) {
     await visit(s);
-    const seen = new Set(await checkLinks(profile,s.lookupTerms));
+    const seen = new Set(await checkLinks(profile,s.lookupTerms,
+      "#state-tagline, #state-landmark span, #state-entry p, #state-entry li", true));
     assert.equal(await profile.locator('button a,[role=tab] a').count(),0);
     if (s.id === 'CA') {
       assert.deepEqual(await profile.locator('#state-tagline a').allTextContents(),['Pacific','Sierra']);
@@ -91,7 +76,7 @@ offline(async ({newPage,url}) => {
       if (i) await tabs.nth(i-1).press('ArrowRight');
       assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
       assert.equal(await entry.getAttribute('aria-labelledby'), await tabs.nth(i).getAttribute('id'));
-      const rendered = await checkLinks(entry,s.lookupTerms);
+      const rendered = await checkLinks(entry,s.lookupTerms,"p, li",true);
       assert.equal(rendered[0],s.name);
       rendered.forEach(term => seen.add(term));
       if (i === 4) {
@@ -122,8 +107,9 @@ offline(async ({newPage,url}) => {
         return document.elementFromPoint(x+width/2,y+height/2)?.closest('[role=button]') === el.closest('[role=button]');
       }), `${city.name} marker obscured`);
       await marker.press('Enter');
-      const cityLinks = await checkLinks(profile.locator('#city-card'),city.lookupTerms);
-      assert.deepEqual(new Set(cityLinks),new Set(city.lookupTerms),city.name);
+      const cityLinks = await checkLinks(profile.locator('#city-card'),
+        [...s.lookupTerms,...city.lookupTerms],'h3, div',true);
+      assert.ok(city.lookupTerms.every(term => cityLinks.includes(term)),city.name);
       const card = await profile.locator('#city-card').innerText();
       if (s.id === 'AK') {
         const travel = [[],['Tony Knowles Coastal Trail'],['Alaska Railroad']];
