@@ -4,16 +4,20 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Alaska and each of its city records have curated Lookup-term lists in the content data.
-- [ ] The content validator validates Lookup-term lists that are present: rejects non-string, empty, duplicate, placeholder, and absent-from-text terms.
-- [ ] Proper nouns render as Lookup links across the Profile tagline, 3D landmark badge, Submenu entry descriptions and lists, and City cards; every occurrence is linked.
-- [ ] Generic terms are not turned into links.
-- [ ] Matching is longest-first, so a longer proper noun is not split into shorter terms.
-- [ ] Each Lookup link points to `https://www.google.com/search?q=<encoded exact term>`, opens in a new tab, and carries `rel="noopener noreferrer"`.
-- [ ] Lookup links have inline link styling, pointer cursor, a descriptive tooltip and accessible name, a visible keyboard focus ring, and work with keyboard activation and touch.
-- [ ] Clicking a Lookup link does not trigger map selection, close the Profile, or switch Submenu entries.
-- [ ] No Lookup links appear on map labels, buttons, tabs, quiz choices, or modal controls.
-- [ ] Loading the USA app still produces zero network requests; only activating a Lookup link opens the external Google URL.
-- [ ] USA profile, accessibility, and offline tests pass, and the generated HTML is rebuilt in sync with the content data.
+- [x] Alaska and each of its city records have curated Lookup-term lists in the content data.
+- [x] The content validator validates Lookup-term lists that are present: rejects non-string, empty, duplicate, placeholder, and absent-from-text terms.
+- [x] Proper nouns render as Lookup links across the Profile tagline, 3D landmark badge, Submenu entry descriptions and lists, and City cards; every occurrence is linked.
+- [x] Generic terms are not turned into links.
+- [x] Matching is longest-first, so a longer proper noun is not split into shorter terms.
+- [x] Each Lookup link points to `https://www.google.com/search?q=<encoded exact term>`, opens in a new tab, and carries `rel="noopener noreferrer"`.
+- [x] Lookup links have inline link styling, pointer cursor, a descriptive tooltip and accessible name, a visible keyboard focus ring, and work with keyboard activation and touch.
+- [x] Clicking a Lookup link does not trigger map selection, close the Profile, or switch Submenu entries.
+- [x] No Lookup links appear on map labels, buttons, tabs, quiz choices, or modal controls.
+- [x] Loading the USA app still produces zero network requests; only activating a Lookup link opens the external Google URL.
+- [x] USA profile, accessibility, and offline tests pass, and the generated HTML is rebuilt in sync with the content data.
+
+## Comments
+
+c0e5469 added Alaska terms, validation and longest-first rendering. Profile tests covered linked names and generic exclusions. 00a2fc5 checked keyboard and touch activation with external navigation intercepted.

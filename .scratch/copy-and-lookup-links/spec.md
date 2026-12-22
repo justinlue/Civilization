@@ -1,6 +1,6 @@
 # Spec: Copyable Japan Entries and Proper-Noun Lookup Links
 
-> Status: ready-for-agent
+> Status: resolved
 > Scope: USA and Japan tour-map apps
 > Vocabulary: see `USA/GLOSSARY.md` and `Japan/GLOSSARY.md`.
 
@@ -253,9 +253,9 @@ keeping the app offline and self-contained.
 
 - The grilling sessions for this feature were answered "yes to all" across three rounds.
 - Both glossaries already record **Lookup term** and **Lookup link**.
-- The Japan app currently sets `user-select: none` on the whole body; the USA app only sets it on
-  the map canvas. That difference explains the reported copy behavior.
-- The existing validators accept additional fields today, but they will be extended so the new
-  Lookup-term lists are required and validated rather than silently accepted.
 - Offline tests must remain offline. External navigation happens only when a player clicks a
   Lookup link, and it opens in a new tab.
+
+## Comments
+
+All six tickets are resolved in c97ef4d. Offline verification passed for 42 USA stories and 36 plus 16 Japan stories. See tickets 01 and 06 for native clipboard and touch testing limits.

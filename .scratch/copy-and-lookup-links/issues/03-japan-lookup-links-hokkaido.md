@@ -4,17 +4,21 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Hokkaido and each of its city records have curated Lookup-term lists in the content data.
-- [ ] The content validator validates Lookup-term lists that are present: rejects non-string, empty, duplicate, placeholder, and absent-from-text terms.
-- [ ] Proper nouns render as Lookup links across the Profile tagline, 3D landmark badge, Submenu entry descriptions and lists, and City cards; every occurrence is linked.
-- [ ] Compound list items joined by `・` render each proper noun as its own link while the separator remains plain text.
-- [ ] Generic terms are not turned into links.
-- [ ] Matching is longest-first, so 北海道大学 is linked as one term.
-- [ ] Each Lookup link points to `https://www.google.com/search?q=<encoded exact term>`, opens in a new tab, and carries `rel="noopener noreferrer"`.
-- [ ] Lookup links have inline link styling, pointer cursor, a descriptive tooltip and accessible name, a visible keyboard focus ring, and work with keyboard activation and touch.
-- [ ] Clicking a Lookup link does not trigger map selection, close the Profile, or switch Submenu entries.
-- [ ] No Lookup links appear on map labels, buttons, tabs, quiz choices, or modal controls.
-- [ ] Loading the Japan app still produces zero network requests; only activating a Lookup link opens the external Google URL.
-- [ ] Japan profile, accessibility, and offline tests pass, and the generated HTML is rebuilt in sync with the content data.
+- [x] Hokkaido and each of its city records have curated Lookup-term lists in the content data.
+- [x] The content validator validates Lookup-term lists that are present: rejects non-string, empty, duplicate, placeholder, and absent-from-text terms.
+- [x] Proper nouns render as Lookup links across the Profile tagline, 3D landmark badge, Submenu entry descriptions and lists, and City cards; every occurrence is linked.
+- [x] Compound list items joined by `・` render each proper noun as its own link while the separator remains plain text.
+- [x] Generic terms are not turned into links.
+- [x] Matching is longest-first, so 北海道大学 is linked as one term.
+- [x] Each Lookup link points to `https://www.google.com/search?q=<encoded exact term>`, opens in a new tab, and carries `rel="noopener noreferrer"`.
+- [x] Lookup links have inline link styling, pointer cursor, a descriptive tooltip and accessible name, a visible keyboard focus ring, and work with keyboard activation and touch.
+- [x] Clicking a Lookup link does not trigger map selection, close the Profile, or switch Submenu entries.
+- [x] No Lookup links appear on map labels, buttons, tabs, quiz choices, or modal controls.
+- [x] Loading the Japan app still produces zero network requests; only activating a Lookup link opens the external Google URL.
+- [x] Japan profile, accessibility, and offline tests pass, and the generated HTML is rebuilt in sync with the content data.
+
+## Comments
+
+5c6f1dd added Hokkaido terms, validation and rendering. Profile tests covered 北海道大学 and separate links around ・. 00a2fc5 checked keyboard and touch activation offline.
