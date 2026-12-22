@@ -14,6 +14,23 @@ offline(async ({newPage,url}) => {
   for (const s of states) {
     await visit(s);
     if (await page.getByRole('dialog').isVisible()) await page.keyboard.press('Escape');
+    if (s === states[0]) {
+      const tagline = profile.locator("#state-tagline");
+      const {x,y} = await tagline.boundingBox();
+      await page.mouse.move(x-1,y+9);
+      await page.mouse.down();
+      await page.mouse.move(x+70,y+9,{steps:5});
+      await page.mouse.up();
+      const selected = await page.evaluate(() => getSelection().toString());
+      assert.ok(selected.trim() && s.tagline.includes(selected));
+      await page.keyboard.press("ControlOrMeta+c");
+      await page.evaluate(() => document.body.appendChild(document.createElement("textarea")).focus());
+      await page.keyboard.press("ControlOrMeta+v");
+      const field = page.locator("textarea");
+      assert.equal(await field.inputValue(), selected);
+      await field.evaluate(el => el.remove());
+      assert.equal(await page.locator("#map").evaluate(el => getComputedStyle(el).userSelect), "none");
+    }
     const text = await profile.innerText();
     for (const value of [s.name,s.tagline,...s.cities.map(c => c.name),...s.attractions])
       assert.ok(text.includes(value), `${s.id} missing ${value}`);

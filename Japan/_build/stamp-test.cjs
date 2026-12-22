@@ -43,6 +43,7 @@ const path = require("node:path");
       if (!await album.isVisible()) await home.click();
     }
     assert.ok(await album.getByText("日本一周 制覇",{exact:true}).isVisible());
+    await require("./copy.cjs")(album.locator("#certificate strong"));
     assert.match(await album.innerText(),/47 \/ 47/);
     await album.getByRole("button",{name:"Back to map"}).click();
     await home.click();
@@ -57,6 +58,7 @@ const path = require("node:path");
     await page.getByRole("button",{name:"Reset view"}).click();
     await page.mouse.move(...coords);
     assert.match(await tooltip.innerText(),/北海道.*札幌.*Collected/s);
+    await require("./copy.cjs")(tooltip);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 })().catch(error => {console.error(error); process.exitCode = 1;});

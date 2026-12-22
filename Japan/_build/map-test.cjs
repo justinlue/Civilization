@@ -56,6 +56,7 @@ const path = require("node:path");
     await page.mouse.move(coords[0]-60,coords[1]+40,{steps:6});
     await page.mouse.up();
     assert.ok(Math.abs((await hokkaido.boundingBox()).x-zoomed.x+60)<1);
+    assert.equal(await page.evaluate(() => getSelection().toString()), "", "Map drag does not select text");
     await page.mouse.dblclick(400,180);
     await page.waitForTimeout(430);
     assert.ok((await hokkaido.boundingBox()).width > zoomed.width);

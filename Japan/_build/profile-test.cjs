@@ -16,6 +16,7 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
     page.on("request", r => { if (!r.url().startsWith("file:")) errors.push(r.url()); });
     await page.clock.install();
     await page.goto(pathToFileURL(path.join(__dirname,"../index.html")).href);
+    const assertCopy = require("./copy.cjs");
     const profile = page.locator("#profile");
     const reset = page.getByRole("button",{name:"Reset view"});
     const back = page.getByRole("button",{name:"Back to map"});
@@ -25,6 +26,14 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
       const view = pref.id==="okinawa" ? "okinawa" : "main";
       await visit(page,view,pref.id);
       if (await back.isVisible()) await back.click();
+
+      if (pref === prefectures[0]) {
+        await assertCopy(page.locator("#mascot .say"));
+        for (const selector of [".tagline",".landmark-pill span",".submenu-desc",".submenu-content"]) {
+          await assertCopy(profile.locator(selector));
+        }
+        assert.equal(await profile.getByRole("tab").first().evaluate(el => getComputedStyle(el).userSelect), "none");
+      }
 
       // Default header and cities remain visible
       const initialText = await profile.innerText();
@@ -90,6 +99,7 @@ const {SUBMENU_ENTRIES, assertInlineSubmenuSvg} = require("./submenu-test-helper
         await marker.click();
         assert.equal(await profile.getByRole("tablist").count(), 0,
           `${pref.id}/${city.id}: city card must stay compact without submenu`);
+        if (pref === prefectures[0] && city === pref.cities[0]) await assertCopy(profile.locator("p").first());
         const card = await profile.innerText();
         for (const field of [city.kanji,city.romaji,...city.spots,...city.foods,city.access]) {
           assert.ok(card.includes(field),field);
