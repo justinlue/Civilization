@@ -1,6 +1,24 @@
 const assert = require('node:assert/strict');
 const offline = require('./offline.cjs');
 
+async function checkLinks(container, terms) {
+  const links = await container.locator('a').evaluateAll(nodes => nodes.map(a => ({
+    term:a.textContent, href:a.getAttribute('href'), target:a.target, rel:a.rel,
+    label:a.getAttribute('aria-label'), title:a.title,
+    onControl:!!a.closest('button,[role=button],[role=tab]')
+  })));
+  for (const link of links) {
+    assert.ok(terms.includes(link.term),link.term);
+    assert.equal(link.href,'https://www.google.com/search?q=' + encodeURIComponent(link.term));
+    assert.equal(link.target,'_blank');
+    assert.equal(link.rel,'noopener noreferrer');
+    assert.ok(link.title.includes('Google') && link.title.includes(link.term));
+    assert.equal(link.label,link.title);
+    assert.ok(!link.onControl);
+  }
+  return links.map(link => link.term);
+}
+
 offline(async ({newPage,url}) => {
   const page = await newPage({hasTouch:true});
   await page.goto(url);
@@ -13,6 +31,12 @@ offline(async ({newPage,url}) => {
   const entry = profile.getByRole('tabpanel');
   for (const s of states) {
     await visit(s);
+    const seen = new Set(await checkLinks(profile,s.lookupTerms));
+    assert.equal(await profile.locator('button a,[role=tab] a').count(),0);
+    if (s.id === 'CA') {
+      assert.deepEqual(await profile.locator('#state-tagline a').allTextContents(),['Pacific','Sierra']);
+      assert.deepEqual(await entry.locator('li a').allTextContents(),s.attractions);
+    }
     if (s.id === 'AK') {
       assert.deepEqual(await profile.locator('a').allTextContents(),
         ['Denali','Alaska','Denali National Park','Mendenhall Glacier','Anchorage Museum']);
@@ -49,6 +73,13 @@ offline(async ({newPage,url}) => {
       if (i) await tabs.nth(i-1).press('ArrowRight');
       assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');
       assert.equal(await entry.getAttribute('aria-labelledby'), await tabs.nth(i).getAttribute('id'));
+      const rendered = await checkLinks(entry,s.lookupTerms);
+      assert.equal(rendered[0],s.name);
+      rendered.forEach(term => seen.add(term));
+      if (i === 4) {
+        const resources = await entry.locator('li strong a').allTextContents();
+        assert.deepEqual(resources,s.id === 'DC' ? ['Potomac River','Anacostia'] : []);
+      }
       const description = await entry.innerText();
       if (s.id === 'AK') {
         const expected = [s.attractions,[],['Juneau','Anchorage','Fairbanks'],
@@ -60,6 +91,7 @@ offline(async ({newPage,url}) => {
         assert.ok(description.includes(value), `${s.id} missing ${value}`);
       art.add(await entry.locator('svg').evaluate(svg => svg.outerHTML));
     }
+    assert.deepEqual(seen,new Set(s.lookupTerms),s.id);
     await tabs.last().press('Home');
     const markers = page.locator('#markers [role=button]');
     assert.equal(await markers.count(),s.cities.length);
@@ -72,6 +104,8 @@ offline(async ({newPage,url}) => {
         return document.elementFromPoint(x+width/2,y+height/2)?.closest('[role=button]') === el.closest('[role=button]');
       }), `${city.name} marker obscured`);
       await marker.press('Enter');
+      const cityLinks = await checkLinks(profile.locator('#city-card'),city.lookupTerms);
+      assert.deepEqual(new Set(cityLinks),new Set(city.lookupTerms),city.name);
       const card = await profile.locator('#city-card').innerText();
       if (s.id === 'AK') {
         const travel = [[],['Tony Knowles Coastal Trail'],['Alaska Railroad']];
