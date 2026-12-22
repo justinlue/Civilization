@@ -16,25 +16,21 @@ def load_fixture():
     for source in sorted(BUILD.glob('content_*.json')):
         prefs.extend(json.loads(source.read_text(encoding='utf-8')))
     views = json.loads((BUILD / 'mapgeo.json').read_text(encoding='utf-8'))['views']
-    for p in prefs:
-        p['entryDescriptions'] = {
-            'attractions': f"{p['kanji']}の代表的な名所や観光地を紹介します。",
-            'specialties': f"{p['kanji']}で親しまれる名物や特産品を紹介します。",
-            'transport': f"{p['kanji']}への主なアクセスと移動手段を紹介します。",
-        }
-        p['landscapes'] = {
-            'description': f"{p['kanji']}ならではの海や山の景観が広がります。",
-            'items': [f"{p['kanji']}の海岸", f"{p['kanji']}の山並み"],
-        }
-        p['naturalResources'] = {
-            'description': f"{p['kanji']}の自然が育む代表的な資源や恵みを紹介します。",
-            'items': ['森林資源', '湧水・温泉', '水産資源'],
-        }
-        p['universities'] = {
-            'description': f"{p['kanji']}を代表する高等学府と学術文化を紹介します。",
-            'items': [f"{p['kanji']}大学", f"{p['kanji']}県立大学"],
-        }
     return prefs, views
+
+
+class LookupTermsValidationTest(unittest.TestCase):
+    def test_rejects_invalid_or_unrelated_terms(self):
+        for city in (False, True):
+            valid = '新千歳空港'
+            for bad in (None, valid, [], [' '], [42], ['TBD'], [valid, valid],
+                        ['弘前城'], ['本州' if city else '白い時計台']):
+                with self.subTest(city=city, bad=bad):
+                    prefs, views = load_fixture()
+                    record = prefs[0]['cities'][0] if city else prefs[0]
+                    record['lookupTerms'] = bad
+                    with self.assertRaisesRegex(ValueError, 'lookupTerms'):
+                        validate(prefs, views)
 
 
 class EntryDescriptionsValidationTest(unittest.TestCase):
@@ -88,6 +84,8 @@ class SubmenuFieldValidationTest(unittest.TestCase):
         for field in SUBMENU_FIELDS:
             with self.subTest(field=field):
                 prefs, views = load_fixture()
+                for p in prefs[:2]:
+                    p['lookupTerms'] = ['新千歳空港'] if p['id'] == 'hokkaido' else ['弘前城']
                 prefs[0][field]['items'] = ['項目A', '項目B']
                 prefs[1][field]['items'] = ['項目C', '項目D', '項目E']
                 count = validate(prefs, views)

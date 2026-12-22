@@ -1,6 +1,7 @@
 [
  {
   "id": "hokkaido",
+  "lookupTerms": ["北海道", "大通公園", "札幌時計台", "函館山", "旭山動物園", "夕張メロン", "本州", "新千歳空港", "北海道新幹線", "新函館北斗", "札幌", "JR", "美瑛の丘", "釧路湿原", "知床連山", "オホーツク海", "太平洋", "北海道大学", "小樽商科大学", "室蘭工業大学", "Sapporo Clock Tower"],
   "kanji": "北海道",
   "kana": "ほっかいどう",
   "romaji": "Hokkaido",
@@ -41,6 +42,7 @@
   "cities": [
    {
     "id": "sapporo",
+    "lookupTerms": ["札幌", "さっぽろ", "Sapporo", "大通公園", "白い時計台", "新千歳空港", "JR"],
     "kanji": "札幌",
     "kana": "さっぽろ",
     "romaji": "Sapporo",
@@ -59,6 +61,7 @@
    },
    {
     "id": "hakodate",
+    "lookupTerms": ["函館", "はこだて", "Hakodate", "函館山", "元町", "北海道新幹線", "新函館北斗駅", "函館本線"],
     "kanji": "函館",
     "kana": "はこだて",
     "romaji": "Hakodate",
@@ -76,6 +79,7 @@
    },
    {
     "id": "asahikawa",
+    "lookupTerms": ["旭川", "あさひかわ", "Asahikawa", "旭山動物園", "旭川ラーメン村", "札幌", "JR", "旭川空港"],
     "kanji": "旭川",
     "kana": "あさひかわ",
     "romaji": "Asahikawa",
@@ -93,6 +97,7 @@
    },
    {
     "id": "otaru",
+    "lookupTerms": ["小樽", "おたる", "Otaru", "小樽運河", "堺町通り", "札幌", "JR"],
     "kanji": "小樽",
     "kana": "おたる",
     "romaji": "Otaru",

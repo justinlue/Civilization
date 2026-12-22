@@ -122,6 +122,8 @@ async function playRound(page, dialog, rightMask, { verifyFeedback = false } = {
     if (pickRight) score++;
 
     if (verifyFeedback && i === 0) {
+      await require("./copy.cjs")(dialog.locator(".quiz-prompt"));
+      assert.equal(await q.choices.first().evaluate(el => getComputedStyle(el).userSelect), "none");
       // Hovering a quiz option must not trigger the map's #stampTip tooltip
       await q.choices.nth(0).hover();
       assert.ok(await page.locator("#stampTip").isHidden(), "Hovering quiz choice must not show map tooltip");
