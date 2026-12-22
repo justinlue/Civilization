@@ -10,6 +10,9 @@
   border:1.5px solid; padding:6px 9px; border-radius:14px; min-height:36px }
 #profile button:hover { background:#ffefbb }
 #profile :focus-visible { outline:3px solid #005fc4; outline-offset:2px }
+#profile a { color:#00529b; cursor:pointer; text-decoration:underline; text-underline-offset:2px }
+#state-landmark a { color:#ffdf80 }
+#state-landmark a:focus-visible { outline-color:#ffdf80 }
 #profile h2 { font-size:26px; line-height:1.1; margin:4px 0; letter-spacing:-.6px }
 #profile p { margin:6px 0 12px }
 #state-landmark { display:flex; align-items:center; gap:7px; margin:0 0 12px; padding:6px 10px;
@@ -73,6 +76,29 @@
   ];
   const tablist = panel.querySelector('[role=tablist]');
   let state, active = 0;
+  function linkedText(text, city) {
+    const terms = [...(state.lookupTerms || []), ...(city?.lookupTerms || [])];
+    if (!terms.length) return text;
+    const names = terms.sort((a,b) => b.length - a.length).map(RegExp.escape).join('|');
+    const pattern = new RegExp('(?<![A-Za-z0-9_])(?:' + names + ')(?![A-Za-z0-9_])','gu');
+    const fragment = document.createDocumentFragment();
+    let start = 0;
+    for (const match of text.matchAll(pattern)) {
+      const term = match[0];
+      const link = document.createElement('a');
+      link.textContent = term;
+      link.href = 'https://www.google.com/search?q=' + encodeURIComponent(term);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = 'Open a Google search for ' + term + ' in a new tab';
+      link.setAttribute('aria-label',link.title);
+      link.onclick = event => event.stopPropagation();
+      fragment.append(text.slice(start, match.index), link);
+      start = match.index + term.length;
+    }
+    fragment.append(text.slice(start));
+    return fragment;
+  }
   function postcard(art) {
     const hue = Object.keys(profiles).indexOf(state.id) * 137.5;
     return `<svg viewBox="0 0 300 102" aria-hidden="true" style="background:hsl(${hue} 80% 84%)">
@@ -111,16 +137,16 @@
       };
     }
     const intro = document.createElement('p');
-    intro.textContent = caption + ' in ' + state.name;
+    intro.append(linkedText(caption + ' in ' + state.name));
     entry.append(intro);
     const list = document.createElement('ul');
     for (const item of [state[key]].flat()) {
       const row = document.createElement('li');
-      if (typeof item === 'string') row.textContent = item;
+      if (typeof item === 'string') row.append(linkedText(item));
       else {
         const title = document.createElement('strong');
-        title.textContent = item.name;
-        row.append(title,' — ',item.description);
+        title.append(linkedText(item.name));
+        row.append(title,' — ',linkedText(item.description));
       }
       list.append(row);
     }
@@ -171,13 +197,13 @@
       opener.focus();
     };
     const heading = document.createElement('h3');
-    heading.textContent = city.name + (city.capital ? ' ★ Capital' : '');
+    heading.append(linkedText(city.name,city),city.capital ? ' ★ Capital' : '');
     card.append(close,heading);
     for (const [label,value] of [['Visit',city.attractions.join(' • ')],['Try',city.specialties.join(' • ')],['Travel',city.transport]]) {
       const line = document.createElement('div');
       const title = document.createElement('strong');
       title.textContent = label;
-      line.append(title,' · ',value);
+      line.append(title,' · ',linkedText(value,city));
       card.append(line);
     }
     card.scrollIntoView({block:'nearest'});
@@ -267,11 +293,14 @@
     document.body.classList.add('profile-open');
     panel.querySelector('#state-region').textContent = id + ' / ' + state.region;
     panel.querySelector('#state-name').textContent = state.name;
-    panel.querySelector('#state-tagline').textContent = state.tagline;
+    panel.querySelector('#state-tagline').replaceChildren(linkedText(state.tagline));
     const lm = window.tour.landmark?.(id);
     const lmEl = panel.querySelector('#state-landmark');
     lmEl.hidden = !lm;
-    if (lm) lmEl.innerHTML = `<b>3D Landmark</b><span>${lm.name}</span>`;
+    if (lm) {
+      lmEl.innerHTML = '<b>3D Landmark</b><span></span>';
+      lmEl.querySelector('span').append(linkedText(lm.name));
+    }
     cities.replaceChildren();
     markerParts.length = 0;
     markers.replaceChildren();
