@@ -88,9 +88,7 @@ def landmark_labels():
 
 
 def lookup_terms(record, path, fields):
-    if 'lookupTerms' not in record:
-        return
-    terms = record['lookupTerms']
+    terms = record.get('lookupTerms')
     check(isinstance(terms, list) and terms, f'{path}: invalid lookupTerms')
     fields = [*fields, *record['spots'], *record['foods'], record['access']]
     seen = set()

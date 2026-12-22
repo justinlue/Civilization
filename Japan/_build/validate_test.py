@@ -20,6 +20,15 @@ def load_fixture():
 
 
 class LookupTermsValidationTest(unittest.TestCase):
+    def test_requires_terms_on_each_prefecture_and_city(self):
+        for city in (False, True):
+            with self.subTest(city=city):
+                prefs, views = load_fixture()
+                record = prefs[-1]['cities'][-1] if city else prefs[-1]
+                record.pop('lookupTerms', None)
+                with self.assertRaisesRegex(ValueError, record['id'] + ': invalid lookupTerms'):
+                    validate(prefs, views)
+
     def test_rejects_invalid_or_unrelated_terms(self):
         for city in (False, True):
             valid = '新千歳空港'
