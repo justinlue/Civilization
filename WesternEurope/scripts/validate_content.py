@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP_FILE = ROOT / "data" / "map.json"
@@ -22,16 +23,78 @@ EXPECTED_COUNTRIES = {
     "Monaco": 1,
 }
 
-# Official non-English languages permitted in `localNames` per Country.
+# Official non-English languages permitted in `localNames` per Destination.
 OFFICIAL_LOCAL_LANGS = {
-    "France": {"fr"},
-    "Netherlands": {"nl", "fy"},
-    "Belgium": {"nl", "fr", "de"},
-    "Luxembourg": {"lb", "fr", "de"},
-    "United Kingdom": {"cy", "gd", "ga"},
-    "Ireland": {"ga"},
-    "Monaco": {"fr"},
+    # France (13)
+    "FR-ARA": frozenset({"fr"}),
+    "FR-BFC": frozenset({"fr"}),
+    "FR-BRE": frozenset({"fr"}),
+    "FR-COR": frozenset({"fr"}),
+    "FR-CVL": frozenset({"fr"}),
+    "FR-GES": frozenset({"fr"}),
+    "FR-HDF": frozenset({"fr"}),
+    "FR-IDF": frozenset({"fr"}),
+    "FR-NAQ": frozenset({"fr"}),
+    "FR-NOR": frozenset({"fr"}),
+    "FR-OCC": frozenset({"fr"}),
+    "FR-PAC": frozenset({"fr"}),
+    "FR-PDL": frozenset({"fr"}),
+    # Netherlands (12): Dutch everywhere; West Frisian (fy) only in Friesland
+    "NL-DR": frozenset({"nl"}),
+    "NL-FL": frozenset({"nl"}),
+    "NL-FR": frozenset({"nl", "fy"}),
+    "NL-GE": frozenset({"nl"}),
+    "NL-GR": frozenset({"nl"}),
+    "NL-LI": frozenset({"nl"}),
+    "NL-NB": frozenset({"nl"}),
+    "NL-NH": frozenset({"nl"}),
+    "NL-OV": frozenset({"nl"}),
+    "NL-UT": frozenset({"nl"}),
+    "NL-ZE": frozenset({"nl"}),
+    "NL-ZH": frozenset({"nl"}),
+    # Belgium (11): Brussels bilingual (fr/nl), Flanders (nl), Wallonia (fr), Liège (fr/de)
+    "BE-BRU": frozenset({"nl", "fr"}),
+    "BE-VAN": frozenset({"nl"}),
+    "BE-VBR": frozenset({"nl"}),
+    "BE-VLI": frozenset({"nl"}),
+    "BE-VOV": frozenset({"nl"}),
+    "BE-VWV": frozenset({"nl"}),
+    "BE-WBR": frozenset({"fr"}),
+    "BE-WHT": frozenset({"fr"}),
+    "BE-WLG": frozenset({"fr", "de"}),
+    "BE-WLX": frozenset({"fr"}),
+    "BE-WNA": frozenset({"fr"}),
+    # Luxembourg (1)
+    "LU": frozenset({"lb", "fr", "de"}),
+    # United Kingdom (12): English regions have no official non-English local languages
+    "GB-EE": frozenset(),
+    "GB-EMD": frozenset(),
+    "GB-LND": frozenset(),
+    "GB-NEE": frozenset(),
+    "GB-NIR": frozenset({"ga"}),
+    "GB-NWE": frozenset(),
+    "GB-SCT": frozenset({"gd"}),
+    "GB-SEE": frozenset(),
+    "GB-SWE": frozenset(),
+    "GB-WLS": frozenset({"cy"}),
+    "GB-WMD": frozenset(),
+    "GB-YTH": frozenset(),
+    # Ireland (4)
+    "IE-C": frozenset({"ga"}),
+    "IE-L": frozenset({"ga"}),
+    "IE-M": frozenset({"ga"}),
+    "IE-U": frozenset({"ga"}),
+    # Monaco (1)
+    "MC": frozenset({"fr"}),
 }
+
+# Generic directional, function, and Country tokens excluded from Specialty leak matching.
+GENERIC_PLACE_TOKENS = frozenset({
+    "north", "northern", "south", "southern", "east", "eastern", "west", "western",
+    "est", "grand", "centre", "nouvelle", "hauts", "pays", "val", "ile",
+    "of", "and", "the", "de", "du", "la", "le", "les",
+    "england", "france", "belgium", "netherlands",
+})
 
 # Nine Capital Destinations whose Capital shares the Destination's name (skipped by Quiz).
 SELF_NAMING_CAPITALS = frozenset({
@@ -93,13 +156,13 @@ def check_text(text, where):
         raise ValueError(f"{where}: use neutral 'Derry/Londonderry' instead of {derry.group(0)!r}")
 
 
-def check_local_names(record, where, country, english_name):
+def check_local_names(record, where, code, english_name):
     if "localNames" not in record or record["localNames"] is None:
         return
     entries = record["localNames"]
     if not isinstance(entries, list) or not entries:
         raise ValueError(f"{where}.localNames: omit when empty or provide a non-empty list")
-    allowed = OFFICIAL_LOCAL_LANGS[country]
+    allowed = OFFICIAL_LOCAL_LANGS[code]
     seen = set()
     for item in entries:
         if not isinstance(item, dict):
@@ -113,7 +176,7 @@ def check_local_names(record, where, country, english_name):
             raise ValueError(f"{where}.localNames: invalid BCP-47 lang code {lang!r}")
         if lang not in allowed:
             raise ValueError(
-                f"{where}.localNames: lang {lang!r} is not an official language for {country}"
+                f"{where}.localNames: lang {lang!r} is not an official language for {code}"
             )
         if name.casefold() == english_name.casefold():
             raise ValueError(
@@ -190,13 +253,13 @@ def contains(rings, lon, lat):
     return sum(point_in_ring(ring, lon, lat) for ring in rings) % 2 == 1
 
 
-def check_record(record, where, country, *, city=False, landmark="", extra_terms=()):
+def check_record(record, where, code, *, city=False, landmark="", extra_terms=()):
     texts = [landmark] if landmark else []
     fields = ("name", "transport") if city else ("name", "tagline", "transport")
     for field in fields:
         check_text(record.get(field), f"{where}.{field}")
         texts.append(record[field])
-    check_local_names(record, where, country, record["name"])
+    check_local_names(record, where, code, record["name"])
 
     if city:
         bounds = {
@@ -235,6 +298,24 @@ def base_place_name(name):
     return name.split(" (", 1)[0].strip()
 
 
+def fold_text(text):
+    """Strip diacritics and casefold for accent-insensitive leak checks."""
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch)
+    ).casefold()
+
+
+def distinctive_place_tokens(name):
+    """Extract distinctive non-generic word tokens from a Destination name."""
+    base = base_place_name(name)
+    tokens = []
+    for raw in re.findall(r"[^\W\d_]+", base):
+        folded = fold_text(raw)
+        if len(folded) >= 3 and folded not in GENERIC_PLACE_TOKENS:
+            tokens.append((raw, folded))
+    return tokens
+
+
 def validate(destinations, *, allow_partial=False):
     if not isinstance(destinations, dict):
         raise ValueError("destinations must be a JSON object keyed by Destination ID")
@@ -268,7 +349,7 @@ def validate(destinations, *, allow_partial=False):
         dest_texts = check_record(
             dest,
             code,
-            shape["country"],
+            code,
             city=False,
             landmark=dest["landmark"]["name"],
         )
@@ -296,7 +377,7 @@ def validate(destinations, *, allow_partial=False):
             check_record(
                 city,
                 f"{code}.{cname}",
-                shape["country"],
+                code,
                 city=True,
                 extra_terms=dest["lookupTerms"],
             )
@@ -352,13 +433,21 @@ def validate(destinations, *, allow_partial=False):
                 )
 
         # Quiz clue safety: Specialties
+        folded_base = fold_text(base_place_name(dest["name"]))
+        leak_tokens = distinctive_place_tokens(dest["name"])
         norm_specs = []
         for spec in dest["specialties"]:
             low = spec.casefold()
-            if base_dest in low:
+            folded_spec = fold_text(spec)
+            if base_dest in low or folded_base in folded_spec:
                 raise ValueError(
                     f"{code}: specialty clue {spec!r} must not contain destination name {dest['name']!r}"
                 )
+            for raw_tok, folded_tok in leak_tokens:
+                if re.search(r"(?<!\w)" + re.escape(folded_tok) + r"(?!\w)", folded_spec):
+                    raise ValueError(
+                        f"{code}: specialty clue {spec!r} leaks destination token {raw_tok!r} from {dest['name']!r}"
+                    )
             norm_specs.append(low)
         if len(set(norm_specs)) != len(norm_specs):
             raise ValueError(f"{code}: duplicate specialty in profile")

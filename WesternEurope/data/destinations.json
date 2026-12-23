@@ -2052,7 +2052,7 @@
     ],
     "specialties": [
       "Dijon mustard",
-      "Comté cheese",
+      "Morbier ash-veined cheese",
       "Boeuf bourguignon"
     ],
     "transport": "TGV Rhin-Rhône and Paris–Lyon high-speed lines connect Dijon, Besançon and Belfort, alongside scenic canal cruising routes.",
@@ -2172,6 +2172,7 @@
       "Morvan Regional Natural Park",
       "Burgundy",
       "Jura",
+      "Morbier",
       "Université de Bourgogne",
       "Université de Franche-Comté"
     ]
@@ -3046,7 +3047,7 @@
     "specialties": [
       "Brie de Meaux",
       "Paris-Brest pastry",
-      "Traditional baguette"
+      "Gâtinais forest honey"
     ],
     "transport": "Charles de Gaulle and Orly airports, six mainline rail termini, Paris Métro and RER suburban lines radiate across the region.",
     "landscapes": [
@@ -3099,7 +3100,7 @@
           "Louvre Museum"
         ],
         "specialties": [
-          "Traditional baguette",
+          "Saint-Honoré pastry",
           "Paris-Brest pastry"
         ],
         "transport": "Sixteen Métro lines, five RER lines and Vélib' cycle stations connect every arrondissement.",
@@ -6414,7 +6415,7 @@
     "specialties": [
       "Dry stout",
       "Wexford strawberries",
-      "Irish soda bread"
+      "Dublin coddle stew"
     ],
     "transport": "Dublin Airport, DART coastal trains, Luas trams and Rosslare Europort ferries connect the east coast.",
     "landscapes": [
@@ -8419,9 +8420,9 @@
       "Teylers Museum"
     ],
     "specialties": [
-      "Edam waxed cheese",
-      "Stroopwafel caramel waffles",
-      "Alkmaar gouda wheels"
+      "Edam red-waxed cheese",
+      "Beemster polder cheese",
+      "Ossenworst spiced beef sausage"
     ],
     "transport": "Amsterdam Airport Schiphol, Eurostar services and dense NS rail link Haarlem, Amsterdam, Alkmaar and Den Helder's Texel ferry.",
     "landscapes": [
@@ -8496,7 +8497,7 @@
           "Anne Frank House"
         ],
         "specialties": [
-          "Stroopwafel caramel waffles",
+          "Ossenworst spiced beef sausage",
           "Raw herring with onions"
         ],
         "transport": "Trams, metros, free IJ ferries and direct trains to Schiphol Airport serve the city centre.",
@@ -8517,8 +8518,8 @@
           "Stedelijk Museum Alkmaar"
         ],
         "specialties": [
-          "Alkmaar gouda wheels",
-          "Edam waxed cheese"
+          "Beemster polder cheese",
+          "Edam red-waxed cheese"
         ],
         "transport": "Frequent intercity trains run north from Amsterdam and Haarlem through Alkmaar.",
         "lookupTerms": [

@@ -106,11 +106,21 @@ offline(async ({ newPage, url, file }) => {
   const countAtMid = await checkVisibleLabelsDoNotOverlap(page, 'zoom mid');
   assert.ok(countAtMid > countAt1, `Expected more labels at mid zoom (${countAtMid} vs ${countAt1})`);
 
-  // Zoom in further (~5x) -> even more labels appear, still zero overlaps
+  // Zoom in further (~5x) -> even more labels appear, still zero overlaps;
+  // both Limburgs and Belgian Luxembourg carry Country-qualified map labels.
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await page.getByRole('button', { name: 'Zoom in' }).click();
   const countAtClose = await checkVisibleLabelsDoNotOverlap(page, 'zoom close');
   assert.ok(countAtClose >= countAtMid, `Expected >= labels at close zoom (${countAtClose} vs ${countAtMid})`);
+  for (const [id, expectedLabel] of [
+    ['NL-LI', 'Limburg (NL)'],
+    ['BE-VLI', 'Limburg (BE)'],
+    ['BE-WLX', 'Lux. (BE)'],
+  ]) {
+    const label = page.locator(`#labels text[data-id="${id}"]`);
+    assert.equal(await label.textContent(), expectedLabel, `${id}: expected Country-qualified map label`);
+    assert.ok(await label.isVisible(), `${id}: expected label visible at close zoom`);
+  }
 
   // Reset back to 1x
   await page.getByRole('button', { name: 'Reset view' }).click();
@@ -159,6 +169,55 @@ offline(async ({ newPage, url, file }) => {
     await page.getByRole('button', { name: 'Reset view' }).click();
     assert.equal(await dest(id).getAttribute('aria-pressed'), 'false', `${id}: reset should clear selection`);
     assert.ok(Math.abs((await widthOf('FR-NAQ')) - startWidth) < 0.2, `${id}: reset should restore framing`);
+  }
+
+  // 5b. Brussels leader line is hoverable & selectable; small Destinations and their
+  // adjacent neighbours are cleanly selectable at 1x zoom without precise aiming.
+  const bruLineBox = await page.locator('#labels line[data-id="BE-BRU"]').boundingBox();
+  const bruMidX = bruLineBox.x + bruLineBox.width / 2;
+  const bruMidY = bruLineBox.y + bruLineBox.height / 2;
+  await page.mouse.move(bruMidX, bruMidY);
+  assert.ok((await page.getByRole('tooltip').innerText()).includes('Brussels'),
+    'Hovering Brussels leader line must show Brussels tooltip');
+  await page.mouse.click(bruMidX, bruMidY);
+  await page.waitForTimeout(450);
+  assert.equal(await dest('BE-BRU').getAttribute('aria-pressed'), 'true',
+    'Clicking Brussels leader line must select BE-BRU');
+  await page.getByRole('button', { name: 'Reset view' }).click();
+
+  async function clickDestinationAnchorAt1x(id) {
+    const pt = await page.evaluate(targetId => {
+      const label = document.querySelector(`#labels text[data-id="${targetId}"]`);
+      const pad = document.querySelector(`#hit-targets circle[data-id="${targetId}"]`);
+      const path = document.querySelector(`path.state[data-id="${targetId}"]`);
+      const el = pad || path;
+      const r = el.getBoundingClientRect();
+      // For larger polygons whose bbox centre may lie outside (or over an enclave),
+      // use the projected labelAnchor stored in #labels text x/y.
+      if (!pad && label) {
+        const pan = document.getElementById('pan');
+        const svg = document.getElementById('map');
+        const ptSvg = svg.createSVGPoint();
+        ptSvg.x = parseFloat(label.getAttribute('x'));
+        ptSvg.y = parseFloat(label.getAttribute('y'));
+        const screen = ptSvg.matrixTransform(pan.getScreenCTM());
+        return { x: screen.x, y: screen.y };
+      }
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }, id);
+    await page.mouse.move(pt.x, pt.y);
+    await page.mouse.click(pt.x, pt.y);
+    await page.waitForTimeout(450);
+    assert.equal(await dest(id).getAttribute('aria-pressed'), 'true',
+      `${id}: clicking at 1x zoom (${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) must select ${id}`);
+    await page.getByRole('button', { name: 'Reset view' }).click();
+  }
+
+  for (const id of ['GB-LND', 'BE-WBR', 'NL-UT', 'LU', 'BE-BRU', 'MC']) {
+    await clickDestinationAnchorAt1x(id);
+  }
+  for (const neighbour of ['BE-VBR', 'BE-VOV', 'GB-SEE', 'NL-NH', 'NL-ZH']) {
+    await clickDestinationAnchorAt1x(neighbour);
   }
 
   // 6. Reload persistence restores via tour:restore (not tour:select)

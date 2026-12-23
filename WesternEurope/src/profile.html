@@ -53,7 +53,7 @@
 </style>
 <aside hidden id="profile" aria-labelledby="state-name">
   <button type="button" id="profile-close" aria-label="Back to map">✕</button>
-  <small id="state-region"></small>
+  <small id="dest-country"></small>
   <h2 id="state-name"></h2>
   <p hidden id="state-local-names"></p>
   <p id="state-tagline"></p>
@@ -244,12 +244,38 @@
     markers.firstElementChild?.focus({ preventScroll: true });
   });
 
-  function cityAriaLabel(city) {
-    if (city.capital) return city.name + ', capital';
-    if (city.mainCity) return city.name + ', main city';
-    if (city.district) return city.name + ', district';
-    return city.name;
-  }
+  const CITY_KIND = {
+    capital: {
+      aria: ', capital',
+      heading: ' ★ Capital',
+      button: name => '★ ' + name,
+      lead: true,
+      mark: '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>',
+    },
+    main: {
+      aria: ', main city',
+      heading: ' ★ Main city',
+      button: name => '★ ' + name,
+      lead: true,
+      mark: '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>',
+    },
+    district: {
+      aria: ', district',
+      heading: ' · District',
+      button: name => name + ' (district)',
+      lead: false,
+      mark: '<rect x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)" fill="#ffdc59"/>',
+    },
+    city: {
+      aria: '',
+      heading: '',
+      button: name => name,
+      lead: false,
+      mark: '<circle r="3.5" fill="white"/>',
+    },
+  };
+  const cityKind = city =>
+    city.capital ? 'capital' : city.mainCity ? 'main' : city.district ? 'district' : 'city';
 
   function showCity(index, opener) {
     for (const group of [cities, markers]) {
@@ -268,14 +294,7 @@
       opener?.focus();
     };
     const heading = document.createElement('h3');
-    const suffix = city.capital
-      ? ' ★ Capital'
-      : city.mainCity
-        ? ' ★ Main city'
-        : city.district
-          ? ' · District'
-          : '';
-    heading.append(linkedText(city.name, city), suffix);
+    heading.append(linkedText(city.name, city), CITY_KIND[cityKind(city)].heading);
     card.append(close, heading);
     if (city.localNames && city.localNames.length) {
       const localP = document.createElement('p');
@@ -336,24 +355,19 @@
   function addMarker(city, index) {
     const marker = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     const [x, y] = window.tour.project(state.id, city.lat, city.lon);
-    const isLead = Boolean(city.capital || city.mainCity);
+    const meta = CITY_KIND[cityKind(city)];
     marker.setAttribute('transform', `translate(${x} ${y})`);
     marker.setAttribute('class', 'city');
     marker.setAttribute('tabindex', '0');
     marker.setAttribute('role', 'button');
     marker.setAttribute('aria-pressed', 'false');
-    marker.setAttribute('aria-label', cityAriaLabel(city));
-    const innerMark = isLead
-      ? '<path fill="#153656" d="M0-9 2.5-3 9-3 4 1 5.5 7.5 0 4-5.5 7.5-4 1-9-3-2.5-3Z"/>'
-      : city.district
-        ? '<rect x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)" fill="#ffdc59"/>'
-        : '<circle r="3.5" fill="white"/>';
+    marker.setAttribute('aria-label', city.name + meta.aria);
     marker.innerHTML = `<g class="scaled">
       <path class="leader" stroke="#153656" stroke-width="2" pointer-events="none"/>
       <circle r="2" fill="#153656" pointer-events="none"/>
       <g class="symbol"><circle r="16" fill="transparent"/>
-      <circle class="pin" r="${isLead ? 12 : 9}" fill="${isLead ? '#ffdc59' : '#153656'}" stroke="white" stroke-width="2"/>
-      ${innerMark}
+      <circle class="pin" r="${meta.lead ? 12 : 9}" fill="${meta.lead ? '#ffdc59' : '#153656'}" stroke="white" stroke-width="2"/>
+      ${meta.mark}
       </g>
     </g>`;
     const title = document.createElementNS(marker.namespaceURI, 'title');
@@ -405,7 +419,7 @@
       const pathEl = document.querySelector(`.state[data-id="${id}"]`);
       const label = name || pathEl?.getAttribute('aria-label') || id;
       const country = pathEl?.dataset.country || 'Western Europe';
-      panel.querySelector('#state-region').textContent = id + ' / ' + country;
+      panel.querySelector('#dest-country').textContent = id + ' / ' + country;
       panel.querySelector('#state-name').textContent = label;
       localNamesEl.hidden = true;
       localNamesEl.replaceChildren();
@@ -430,7 +444,7 @@
     cities.hidden = false;
     tablist.hidden = false;
 
-    panel.querySelector('#state-region').textContent = id + ' / ' + state.country;
+    panel.querySelector('#dest-country').textContent = id + ' / ' + state.country;
     panel.querySelector('#state-name').textContent = state.name;
     renderLocalNames(localNamesEl, state.localNames);
     taglineEl.replaceChildren(linkedText(state.tagline));
@@ -438,7 +452,7 @@
     const lm = window.tour.landmark?.(id);
     landmarkEl.hidden = !lm;
     if (lm) {
-      landmarkEl.innerHTML = '<b>3D Landmark</b><span></span>';
+      landmarkEl.innerHTML = '<b>Landmark</b><span></span>';
       landmarkEl.querySelector('span').append(linkedText(lm.name));
     }
 
@@ -447,16 +461,13 @@
 
     for (const [i, city] of state.cities.entries()) {
       addMarker(city, i);
-      const isLead = Boolean(city.capital || city.mainCity);
+      const kind = cityKind(city);
+      const meta = CITY_KIND[kind];
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = isLead
-        ? '★ ' + city.name
-        : city.district
-          ? city.name + ' (district)'
-          : city.name;
-      button.classList.toggle('lead-city', isLead);
-      button.classList.toggle('district', Boolean(city.district));
+      button.textContent = meta.button(city.name);
+      button.classList.toggle('lead-city', meta.lead);
+      button.classList.toggle('district', kind === 'district');
       button.setAttribute('aria-pressed', 'false');
       button.onclick = () => showCity(i, button);
       cities.append(button);

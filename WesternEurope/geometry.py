@@ -41,7 +41,7 @@ METADATA = {
     'NL-FR': ('Friesland', 'Netherlands', 'Friesland', 1.8, 'Leeuwarden', 'capital'),
     'NL-GE': ('Gelderland', 'Netherlands', 'Gelderland', 2.2, 'Arnhem', 'capital'),
     'NL-GR': ('Groningen', 'Netherlands', 'Groningen', 2.8, 'Groningen', 'capital'),
-    'NL-LI': ('Limburg (Netherlands)', 'Netherlands', 'Limburg', 3.2, 'Maastricht', 'capital'),
+    'NL-LI': ('Limburg (Netherlands)', 'Netherlands', 'Limburg (NL)', 3.2, 'Maastricht', 'capital'),
     'NL-NB': ('North Brabant', 'Netherlands', 'N. Brabant', 2.2, "'s-Hertogenbosch", 'capital'),
     'NL-NH': ('North Holland', 'Netherlands', 'N. Holland', 2.4, 'Haarlem', 'capital'),
     'NL-OV': ('Overijssel', 'Netherlands', 'Overijssel', 2.8, 'Zwolle', 'capital'),
@@ -55,7 +55,7 @@ METADATA = {
     'BE-VBR': ('Flemish Brabant', 'Belgium', 'Fl. Brabant', 3.8, 'Leuven', 'capital'),
     'BE-WHT': ('Hainaut', 'Belgium', 'Hainaut', 2.4, 'Mons', 'capital'),
     'BE-WLG': ('Liège', 'Belgium', 'Liège', 2.6, 'Liège', 'capital'),
-    'BE-VLI': ('Limburg (Belgium)', 'Belgium', 'Limburg', 3.4, 'Hasselt', 'capital'),
+    'BE-VLI': ('Limburg (Belgium)', 'Belgium', 'Limburg (BE)', 3.4, 'Hasselt', 'capital'),
     'BE-WLX': ('Luxembourg (Belgium)', 'Belgium', 'Lux. (BE)', 2.4, 'Arlon', 'capital'),
     'BE-WNA': ('Namur', 'Belgium', 'Namur', 3.0, 'Namur', 'capital'),
     'BE-WBR': ('Walloon Brabant', 'Belgium', 'W. Brabant', 4.2, 'Wavre', 'capital'),
@@ -227,8 +227,14 @@ def merc(lat):
     return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * 180.0 / math.pi
 
 
-def inv_merc(my):
-    return math.degrees(math.atan(math.sinh(math.radians(my))))
+def point_to_segment_sq(px, py, ax, ay, bx, by):
+    """Squared Euclidean distance from point (px, py) to segment (ax, ay)-(bx, by)."""
+    dx, dy = bx - ax, by - ay
+    den = dx * dx + dy * dy
+    if den == 0.0:
+        return (px - ax) ** 2 + (py - ay) ** 2
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / den))
+    return (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2
 
 
 def signed_area(ring):
@@ -257,25 +263,26 @@ def clean_ring(raw_ring, want_ccw):
     return ring
 
 
+def cancel_ring_edges(directed, ring):
+    """Add ring edges to a directed edge counter, cancelling opposite shared edges."""
+    for a, b in zip(ring, ring[1:]):
+        if directed[(b, a)] > 0:
+            directed[(b, a)] -= 1
+        else:
+            directed[(a, b)] += 1
+
+
 def dissolve_polygons(polygons, min_outer_area=0.0004, min_hole_area=0.0005):
     """Merge polygons by cancelling opposite directed edges and tracing simple cycles."""
     directed = Counter()
     for poly in polygons:
         outer = clean_ring(poly[0], want_ccw=True)
         if outer:
-            for a, b in zip(outer, outer[1:]):
-                if directed[(b, a)] > 0:
-                    directed[(b, a)] -= 1
-                else:
-                    directed[(a, b)] += 1
+            cancel_ring_edges(directed, outer)
         for hole_raw in poly[1:]:
             hole = clean_ring(hole_raw, want_ccw=False)
             if hole:
-                for a, b in zip(hole, hole[1:]):
-                    if directed[(b, a)] > 0:
-                        directed[(b, a)] -= 1
-                    else:
-                        directed[(a, b)] += 1
+                cancel_ring_edges(directed, hole)
 
     adj = defaultdict(list)
     for (a, b), count in directed.items():
@@ -344,17 +351,11 @@ def dp_merc(points, tol):
         a, b = stack.pop()
         ax, ay = mpts[a]
         bx, by = mpts[b]
-        dx, dy = bx - ax, by - ay
-        den = dx * dx + dy * dy
         md = -1.0
         mi = -1
         for i in range(a + 1, b):
             px, py = mpts[i]
-            if den == 0.0:
-                d = (px - ax) ** 2 + (py - ay) ** 2
-            else:
-                t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / den))
-                d = (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2
+            d = point_to_segment_sq(px, py, ax, ay, bx, by)
             if d > md:
                 md, mi = d, i
         if md > t2 and mi > 0:
@@ -444,14 +445,11 @@ def simplify_topology(dest_rings):
             # Keep farthest interior point if the loop could collapse
             ax, ay = canon[0]
             bx, by = canon[-1]
-            dx, dy = bx - ax, by - ay
-            den = dx * dx + dy * dy
             best_i = 1
             best_d = -1.0
             for i in range(1, len(canon) - 1):
                 px, py = canon[i]
-                t = 0.0 if den == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / den))
-                d = (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2
+                d = point_to_segment_sq(px, py, ax, ay, bx, by)
                 if d > best_d:
                     best_d, best_i = d, i
             if best_d > 0:
@@ -500,10 +498,7 @@ def dist_to_rings(rings, lon, lat):
     best = float('inf')
     for ring in rings:
         for (ax, ay), (bx, by) in zip(ring, ring[1:]):
-            dx, dy = bx - ax, by - ay
-            den = dx * dx + dy * dy
-            t = 0.0 if den == 0 else max(0.0, min(1.0, ((lon - ax) * dx + (lat - ay) * dy) / den))
-            d = (lon - ax - t * dx) ** 2 + (lat - ay - t * dy) ** 2
+            d = point_to_segment_sq(lon, lat, ax, ay, bx, by)
             if d < best:
                 best = d
     return best
