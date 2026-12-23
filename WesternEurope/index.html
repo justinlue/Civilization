@@ -454,6 +454,122 @@ body.profile-open #legend{display:none}
 })();
 </script>
 
+<style>
+#rally{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
+#rally [role=status]{display:flex;align-items:center;gap:6px}
+#stamp-count,#reset-stamps,#certificate button{background:var(--gold);border:2px solid var(--ink);border-radius:15px;box-shadow:0 2px var(--ink);padding:8px 12px}
+#stamp-count{font-variant-numeric:tabular-nums}
+#stamp-count:disabled{cursor:default}
+#stamp-count:enabled{background:#a5f2ca;text-decoration:underline}
+#reset-stamps{background:white;font-size:14px}
+#stamp-toast{position:fixed;top:84px;left:50%;translate:-50%;transform:rotate(-5deg);pointer-events:none;z-index:12;
+  background:var(--paper);color:#b93130;border:5px double;border-radius:10px;padding:8px 14px;
+  font-weight:1000;text-align:center;white-space:nowrap;box-shadow:0 4px 0 #15365633}
+#certificate{width:min(92vw,460px);background:var(--paper);color:var(--ink);border:9px double;border-radius:20px;
+  text-align:center;padding:24px;box-shadow:0 0 0 6px var(--gold),0 18px 60px #142b4980;user-select:text}
+#certificate::backdrop{background:#123651ba}
+#certificate b{letter-spacing:3px;color:#bd3238}
+#certificate h2{font:italic bold clamp(25px,6vw,37px)/1 Georgia,serif;margin:14px auto}
+#certificate p{line-height:1.45}
+#certificate strong{display:block;width:100px;line-height:88px;margin:20px auto;background:var(--gold);border:6px double;border-radius:50%;transform:rotate(-10deg);font-size:20px}
+#certificate-guide:not(:empty){margin-bottom:20px}
+@media(max-width:760px){
+ #rally{gap:4px;font-size:14px}
+ #rally [role=status]{flex-direction:column;gap:2px}
+ #rally span{font-size:11px}
+ #stamp-count,#reset-stamps{padding:6px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #certificate[open]{animation:celebrate .45s ease-out}
+ #certificate[open] strong,#stamp-toast{animation:postmark .45s ease-out}
+ @keyframes celebrate{0%{scale:.92;opacity:0}65%{scale:1.03;opacity:1}100%{scale:1}}
+ @keyframes postmark{0%{scale:1.8;opacity:0}45%{scale:.85;opacity:1}70%{scale:1.1}}
+}
+</style>
+<div id="rally">
+  <div role="status"><span>Stamps </span><button id="stamp-count" type="button" disabled></button></div>
+  <button id="reset-stamps" type="button" aria-label="Reset stamps" title="Reset stamps">Reset</button>
+</div>
+<div id="stamp-toast" hidden></div>
+<dialog id="certificate" aria-labelledby="certificate-title">
+  <div id="certificate-guide"></div>
+  <b>★ &nbsp; WESTERN EUROPE TOUR &nbsp; ★</b>
+  <h2 id="certificate-title">Certificate of Exploration</h2>
+  <p>You collected every stamp across all 54 destinations in seven Western European countries: France, the Netherlands, Belgium, Luxembourg, the United Kingdom, Ireland and Monaco.</p>
+  <strong>54 / 54</strong>
+  <form method="dialog"><button>Back to map</button></form>
+</dialog>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  get('hud').append(get('rally'));
+  const pathMap = new Map(Array.from(document.querySelectorAll('path.state'), p => [p.dataset.id, p]));
+  const stamps = new Set();
+  const key = 'western-europe-tour.stamps';
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) {
+      for (const id of saved) if (pathMap.has(id)) stamps.add(id);
+    }
+  } catch { /* File storage can be unavailable or malformed. */ }
+  tour.hasStamp = id => stamps.has(id);
+  const count = get('stamp-count');
+  const toast = get('stamp-toast');
+  const certificate = get('certificate');
+  let hideToast;
+
+  count.onclick = () => {
+    if (!certificate.open) certificate.showModal();
+  };
+  certificate.onkeydown = event => event.stopPropagation();
+
+  function render() {
+    count.textContent = stamps.size + ' / ' + pathMap.size;
+    count.disabled = stamps.size < pathMap.size;
+    count.title = count.disabled ? '' : 'View certificate';
+    if (count.disabled) count.removeAttribute('aria-label');
+    else count.setAttribute('aria-label', count.title);
+    for (const [id, path] of pathMap) {
+      if (stamps.has(id)) path.setAttribute('data-stamped', 'true');
+      else path.removeAttribute('data-stamped');
+    }
+  }
+  function save() {
+    render();
+    try {
+      if (stamps.size) localStorage.setItem(key, JSON.stringify([...stamps]));
+      else localStorage.removeItem(key);
+    } catch { /* Keep playing in memory. */ }
+  }
+  render();
+
+  get('reset-stamps').onclick = () => {
+    if (!confirm('Erase all your Western Europe stamps and start again?')) return;
+    if (certificate.open) certificate.close();
+    tour.reset();
+    stamps.clear();
+    clearTimeout(hideToast);
+    toast.hidden = true;
+    save();
+  };
+
+  window.addEventListener('tour:select', ({ detail }) => {
+    if (!detail || !pathMap.has(detail.id) || stamps.has(detail.id)) return;
+    stamps.add(detail.id);
+    save();
+    clearTimeout(hideToast);
+    toast.textContent = detail.name + ' stamped!';
+    toast.hidden = false;
+    for (const animation of toast.getAnimations()) animation.currentTime = 0;
+    hideToast = setTimeout(() => { toast.hidden = true; }, 1500);
+    window.dispatchEvent(new CustomEvent('tour:stamp', { detail }));
+    if (stamps.size === pathMap.size) {
+      certificate.showModal();
+      window.dispatchEvent(new CustomEvent('tour:complete'));
+    }
+  });
+})();
+</script>
 
 
 
