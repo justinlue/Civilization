@@ -1,4 +1,1861 @@
 {
+  "BE-BRU": {
+    "id": "BE-BRU",
+    "name": "Brussels",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Bruxelles",
+        "lang": "fr"
+      },
+      {
+        "name": "Brussel",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Gilded guild squares, Art Nouveau townhouses and Europe's bilingual crossroads",
+    "landmark": {
+      "name": "Atomium",
+      "type": "atomium",
+      "c1": "#cfd9e0",
+      "c2": "#4b7da1",
+      "c3": "#d6a447"
+    },
+    "attractions": [
+      "Grand-Place",
+      "Atomium",
+      "Magritte Museum"
+    ],
+    "specialties": [
+      "Crisp rectangular waffles",
+      "Spontaneous lambic beer",
+      "Hand-filled chocolate pralines"
+    ],
+    "transport": "Eurostar, TGV and ICE trains converge at Brussels-South, backed by STIB/MIVB metro, trams and fast rail links to Brussels Airport.",
+    "landscapes": [
+      {
+        "name": "Sonian Forest",
+        "description": "Cathedral-like ancient beech woodland framing the south-eastern edge of the capital."
+      },
+      {
+        "name": "Mont des Arts",
+        "description": "Terraced neoclassical garden staircase overlooking the Gothic spire of the Town Hall."
+      },
+      {
+        "name": "Ixelles Ponds",
+        "description": "Leafy chain of urban lakes surrounded by Art Nouveau facades and weekend markets."
+      }
+    ],
+    "resources": [
+      {
+        "name": "European diplomatic quarter",
+        "description": "Headquarters of major European Union institutions and international agencies."
+      },
+      {
+        "name": "Art Nouveau heritage",
+        "description": "Pioneering townhouses designed by Victor Horta and Paul Hankar across central communes."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université libre de Bruxelles",
+        "description": "French-speaking research university in Ixelles with a strong tradition of free inquiry."
+      },
+      {
+        "name": "Vrije Universiteit Brussel",
+        "description": "Dutch-speaking research university with campuses in Etterbeek and Jette."
+      },
+      {
+        "name": "UCLouvain Saint-Louis Bruxelles",
+        "description": "Central bilingual humanities, law and social sciences campus."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Brussels",
+        "localNames": [
+          {
+            "name": "Bruxelles",
+            "lang": "fr"
+          },
+          {
+            "name": "Brussel",
+            "lang": "nl"
+          }
+        ],
+        "lat": 50.8503,
+        "lon": 4.3517,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Grand-Place",
+          "Atomium"
+        ],
+        "specialties": [
+          "Hand-filled chocolate pralines",
+          "Crisp rectangular waffles"
+        ],
+        "transport": "Brussels-Central and Brussels-South connect metro lines directly with European high-speed rail.",
+        "lookupTerms": [
+          "Brussels",
+          "Brussels-Central"
+        ]
+      },
+      {
+        "name": "Ixelles",
+        "localNames": [
+          {
+            "name": "Elsene",
+            "lang": "nl"
+          }
+        ],
+        "lat": 50.827,
+        "lon": 4.372,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Flagey Cultural Centre",
+          "Abbey of La Cambre"
+        ],
+        "specialties": [
+          "Artisan sourdough pastries",
+          "Craft coffee roasters"
+        ],
+        "transport": "Frequent trams and Brussels-Luxembourg station serve the European Quarter and Flagey.",
+        "lookupTerms": [
+          "Ixelles",
+          "Flagey Cultural Centre",
+          "Abbey of La Cambre",
+          "Brussels-Luxembourg"
+        ]
+      },
+      {
+        "name": "Anderlecht",
+        "lat": 50.8366,
+        "lon": 4.3082,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Cantillon Brewery",
+          "Erasmus House"
+        ],
+        "specialties": [
+          "Spontaneous lambic beer",
+          "Gueuze blended ales"
+        ],
+        "transport": "Metro lines 5 and 6 and tram 81 run directly from Brussels-South to Anderlecht.",
+        "lookupTerms": [
+          "Anderlecht",
+          "Cantillon Brewery",
+          "Erasmus House"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Brussels",
+      "Art Nouveau",
+      "Grand-Place",
+      "Atomium",
+      "Magritte Museum",
+      "Eurostar",
+      "TGV",
+      "Brussels-South",
+      "Brussels Airport",
+      "Sonian Forest",
+      "Mont des Arts",
+      "Ixelles Ponds",
+      "European Union",
+      "Victor Horta",
+      "Paul Hankar",
+      "Université libre de Bruxelles",
+      "Ixelles",
+      "Vrije Universiteit Brussel",
+      "Etterbeek",
+      "UCLouvain Saint-Louis Bruxelles"
+    ]
+  },
+  "BE-VAN": {
+    "id": "BE-VAN",
+    "name": "Antwerp",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Antwerpen",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Baroque guildhouses, global diamond ateliers and quiet Kempen pine woods",
+    "landmark": {
+      "name": "Cathedral of Our Lady",
+      "type": "cathedral",
+      "c1": "#dfd3be",
+      "c2": "#546b7d",
+      "c3": "#c99642"
+    },
+    "attractions": [
+      "Cathedral of Our Lady",
+      "MAS Museum",
+      "Rubenshuis"
+    ],
+    "specialties": [
+      "Handjes butter biscuits",
+      "Elixir d'Anvers herbal liqueur",
+      "Bolleke amber ale"
+    ],
+    "transport": "High-speed Eurostar and IC trains call at ornate Antwerpen-Centraal, connecting Mechelen, Turnhout, Brussels and Rotterdam.",
+    "landscapes": [
+      {
+        "name": "Kalmthoutse Heide",
+        "description": "Cross-border heathland reserve of inland dunes, shallow fens and purple heather."
+      },
+      {
+        "name": "Scheldt Estuary",
+        "description": "Wide tidal river sweeping past shipyards, polders and riverfront promenades."
+      },
+      {
+        "name": "Kempen Woodlands",
+        "description": "Sandy pine forests, cycling canals and abbey meadows across the eastern Campine."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Port of Antwerp-Bruges",
+        "description": "Major European maritime and petrochemical complex along the River Scheldt."
+      },
+      {
+        "name": "Diamond trading quarter",
+        "description": "Centuries-old cutting, grading and trading hub beside Antwerpen-Centraal."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Antwerp",
+        "description": "Multi-campus urban research university strong in maritime economics, design and life sciences."
+      },
+      {
+        "name": "Thomas More University of Applied Sciences",
+        "description": "Applied sciences campuses in Mechelen, Geel and Turnhout."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Antwerp",
+        "localNames": [
+          {
+            "name": "Antwerpen",
+            "lang": "nl"
+          }
+        ],
+        "lat": 51.2194,
+        "lon": 4.4025,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Cathedral of Our Lady",
+          "Antwerpen-Centraal"
+        ],
+        "specialties": [
+          "Handjes butter biscuits",
+          "Bolleke amber ale"
+        ],
+        "transport": "Trams, river ferries and international rail radiate from Antwerpen-Centraal.",
+        "lookupTerms": [
+          "Antwerp"
+        ]
+      },
+      {
+        "name": "Mechelen",
+        "lat": 51.0259,
+        "lon": 4.4776,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "St Rumbold's Tower",
+          "Kazerne Dossin"
+        ],
+        "specialties": [
+          "Gouden Carolus beer",
+          "Mechelse koekoek poultry"
+        ],
+        "transport": "Direct twenty-minute IC trains link Mechelen with both Antwerp and Brussels.",
+        "lookupTerms": [
+          "Mechelen",
+          "St Rumbold's Tower",
+          "Kazerne Dossin",
+          "Gouden Carolus"
+        ]
+      },
+      {
+        "name": "Turnhout",
+        "lat": 51.3225,
+        "lon": 4.9447,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "National Playing Card Museum",
+          "Beguinage of Turnhout"
+        ],
+        "specialties": [
+          "Playing-card craft heritage",
+          "Kempen buckwheat honey"
+        ],
+        "transport": "Hourly SNCB trains terminate in Turnhout from Antwerp and Brussels.",
+        "lookupTerms": [
+          "Turnhout",
+          "National Playing Card Museum",
+          "Beguinage of Turnhout",
+          "SNCB"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Antwerp",
+      "Kempen",
+      "Cathedral of Our Lady",
+      "MAS Museum",
+      "Rubenshuis",
+      "Eurostar",
+      "Antwerpen-Centraal",
+      "Mechelen",
+      "Turnhout",
+      "Brussels",
+      "Rotterdam",
+      "Kalmthoutse Heide",
+      "Scheldt Estuary",
+      "Port of Antwerp-Bruges",
+      "River Scheldt",
+      "University of Antwerp",
+      "Thomas More University of Applied Sciences",
+      "Geel"
+    ]
+  },
+  "BE-VBR": {
+    "id": "BE-VBR",
+    "name": "Flemish Brabant",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Vlaams-Brabant",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Centuries-old university libraries, cherry-blossom hills and greenbelt castles",
+    "landmark": {
+      "name": "Leuven Town Hall",
+      "type": "town_hall",
+      "c1": "#dfd2ba",
+      "c2": "#526f82",
+      "c3": "#c99642"
+    },
+    "attractions": [
+      "Leuven Town Hall",
+      "Gaasbeek Castle",
+      "Meise Botanic Garden"
+    ],
+    "specialties": [
+      "Geuze wild-fermented ale",
+      "Chicory witloof",
+      "Hageland table grapes"
+    ],
+    "transport": "Brussels Airport lies within the province at Zaventem, with fast SNCB rail fanning through Leuven, Tienen and Diest.",
+    "landscapes": [
+      {
+        "name": "Pajottenland",
+        "description": "Undulating farmland, heritage orchards and traditional lambic breweries west of Brussels."
+      },
+      {
+        "name": "Hageland",
+        "description": "Ironstone-capped hills, sunken lanes and hillside vineyards rising east of Leuven."
+      },
+      {
+        "name": "Hallerbos",
+        "description": "Ancient woodland carpeted each spring with vivid wild bluebells."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Chicory and fruit farms",
+        "description": "Loamy soils renowned for forced white witloof chicory, pears and greenhouse table grapes."
+      },
+      {
+        "name": "Life-sciences innovation",
+        "description": "Biotechnology, nanoelectronics and brewing research clustered around Leuven and imec."
+      }
+    ],
+    "universities": [
+      {
+        "name": "KU Leuven",
+        "description": "Founded in 1425, the oldest university in the Low Countries and a European research powerhouse."
+      },
+      {
+        "name": "UC Leuven-Limburg",
+        "description": "Applied sciences institution with major campuses in Heverlee and Diest."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Leuven",
+        "lat": 50.8798,
+        "lon": 4.7005,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Leuven Town Hall",
+          "Great Beguinage"
+        ],
+        "specialties": [
+          "Stella Artois pilsner",
+          "Chicory witloof"
+        ],
+        "transport": "Direct fifteen-minute trains connect Leuven with Brussels Airport and Brussels-North.",
+        "lookupTerms": [
+          "Leuven",
+          "Great Beguinage",
+          "Stella Artois",
+          "Brussels-North"
+        ]
+      },
+      {
+        "name": "Tienen",
+        "lat": 50.8075,
+        "lon": 4.9381,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Sugar Museum",
+          "Church of Our Lady of the Lake"
+        ],
+        "specialties": [
+          "Tienen beet sugar",
+          "Kweikers biscuits"
+        ],
+        "transport": "Mainline IC trains link Tienen directly with Leuven, Brussels and Liège.",
+        "lookupTerms": [
+          "Tienen",
+          "Sugar Museum",
+          "Liège"
+        ]
+      },
+      {
+        "name": "Diest",
+        "lat": 50.985,
+        "lon": 5.0511,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Diest Beguinage",
+          "Citadel of Diest"
+        ],
+        "specialties": [
+          "Hageland table grapes",
+          "Gildenbier dark ale"
+        ],
+        "transport": "Hourly trains run along the Leuven to Hasselt line beside the River Demer.",
+        "lookupTerms": [
+          "Diest",
+          "Diest Beguinage",
+          "Hasselt",
+          "River Demer"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Flemish Brabant",
+      "Leuven Town Hall",
+      "Gaasbeek Castle",
+      "Meise Botanic Garden",
+      "Hageland",
+      "Brussels Airport",
+      "Zaventem",
+      "SNCB",
+      "Leuven",
+      "Tienen",
+      "Diest",
+      "Pajottenland",
+      "Brussels",
+      "Hallerbos",
+      "imec",
+      "KU Leuven",
+      "UC Leuven-Limburg",
+      "Heverlee"
+    ]
+  },
+  "BE-VLI": {
+    "id": "BE-VLI",
+    "name": "Limburg (Belgium)",
+    "country": "Belgium",
+    "tagline": "Blossoming Haspengouw orchards, cycling paths through water and Roman foundations",
+    "landmark": {
+      "name": "Alden Biesen Castle",
+      "type": "castle",
+      "c1": "#c76c52",
+      "c2": "#5b8a62",
+      "c3": "#5387a6"
+    },
+    "attractions": [
+      "Bokrijk Open-Air Museum",
+      "Alden Biesen Castle",
+      "Hoge Kempen National Park"
+    ],
+    "specialties": [
+      "Hasselt jenever gin",
+      "Loonse stroop fruit syrup",
+      "Haspengouw Conference pears"
+    ],
+    "transport": "SNCB trains link Hasselt, Genk, Tongeren and Sint-Truiden with Leuven and Antwerp, alongside Belgium's numbered cycle-node network.",
+    "landscapes": [
+      {
+        "name": "Hoge Kempen",
+        "description": "Pine woods, purple heathlands and sparkling former gravel lakes forming Flanders's first national park."
+      },
+      {
+        "name": "Haspengouw",
+        "description": "Rolling loam hills covered in apple and pear blossoms each spring around Sint-Truiden and Borgloon."
+      },
+      {
+        "name": "De Wijers",
+        "description": "Patchwork of over a thousand man-made fishponds and cycling bridges around Bokrijk."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Fruit-growing orchards",
+        "description": "Fertile Hesbaye loam soils producing Belgium's largest harvests of apples, pears and cherries."
+      },
+      {
+        "name": "Clean-tech energy parks",
+        "description": "Repurposed Kempen coalfield sites around Genk hosting battery, solar and circular-economy hubs."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Hasselt University",
+        "description": "Research university with campuses in Hasselt and Diepenbeek noted for statistics, architecture and mobility."
+      },
+      {
+        "name": "PXL University of Applied Sciences and Arts",
+        "description": "Multidisciplinary applied sciences college centred in Hasselt."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Hasselt",
+        "lat": 50.9307,
+        "lon": 5.3325,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Jenever Museum",
+          "Japanese Garden Hasselt"
+        ],
+        "specialties": [
+          "Hasselt jenever gin",
+          "Soft spiced speculaas"
+        ],
+        "transport": "Central rail hub with direct trains to Antwerp, Leuven, Brussels and Liège.",
+        "lookupTerms": [
+          "Hasselt",
+          "Jenever Museum",
+          "Japanese Garden Hasselt",
+          "Brussels",
+          "Liège"
+        ]
+      },
+      {
+        "name": "Tongeren",
+        "lat": 50.7805,
+        "lon": 5.4648,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Gallo-Roman Museum",
+          "Basilica of Our Lady"
+        ],
+        "specialties": [
+          "Haspengouw Conference pears",
+          "Artisan orchard cider"
+        ],
+        "transport": "Direct trains run along the Hasselt to Liège railway line past Belgium's oldest town.",
+        "lookupTerms": [
+          "Tongeren",
+          "Gallo-Roman Museum",
+          "Basilica of Our Lady",
+          "Liège"
+        ]
+      },
+      {
+        "name": "Genk",
+        "lat": 50.9655,
+        "lon": 5.5008,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "C-mine Cultural Centre",
+          "Bokrijk Open-Air Museum"
+        ],
+        "specialties": [
+          "Coal-miner spiced pastries",
+          "Hoge Kempen honey"
+        ],
+        "transport": "Direct IC trains terminate in Genk from Hasselt, Leuven and Brussels.",
+        "lookupTerms": [
+          "Genk",
+          "C-mine Cultural Centre",
+          "Brussels"
+        ]
+      },
+      {
+        "name": "Sint-Truiden",
+        "lat": 50.8167,
+        "lon": 5.1864,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Grote Markt Belfry",
+          "St Agnes Beguinage"
+        ],
+        "specialties": [
+          "Loonse stroop fruit syrup",
+          "Blossom-season cherry tart"
+        ],
+        "transport": "Hourly SNCB trains connect Sint-Truiden with Hasselt, Landen and Brussels.",
+        "lookupTerms": [
+          "Sint-Truiden",
+          "St Agnes Beguinage",
+          "Landen",
+          "Brussels"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Limburg (Belgium)",
+      "Haspengouw",
+      "Alden Biesen Castle",
+      "Bokrijk Open-Air Museum",
+      "Bokrijk",
+      "Hoge Kempen National Park",
+      "Hoge Kempen",
+      "Hasselt",
+      "SNCB",
+      "Genk",
+      "Tongeren",
+      "Sint-Truiden",
+      "Leuven",
+      "Antwerp",
+      "Borgloon",
+      "De Wijers",
+      "Hesbaye",
+      "Hasselt University",
+      "Diepenbeek",
+      "PXL University of Applied Sciences and Arts"
+    ]
+  },
+  "BE-VOV": {
+    "id": "BE-VOV",
+    "name": "East Flanders",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Oost-Vlaanderen",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Medieval riverside quays, cobbled cycling hills and historic Flemish textile towns",
+    "landmark": {
+      "name": "Gravensteen Castle",
+      "type": "castle",
+      "c1": "#8f9499",
+      "c2": "#507891",
+      "c3": "#c99642"
+    },
+    "attractions": [
+      "Gravensteen Castle",
+      "St Bavo's Cathedral",
+      "Flemish Ardennes"
+    ],
+    "specialties": [
+      "Waterzooi creamy stew",
+      "Cuberdon raspberry cones",
+      "Mattentaart almond pastries"
+    ],
+    "transport": "Gent-Sint-Pieters is one of Belgium's busiest stations, linking Ghent with Aalst, Oudenaarde, Sint-Niklaas, Bruges and Brussels.",
+    "landscapes": [
+      {
+        "name": "Flemish Ardennes",
+        "description": "Rolling wooded hills and steep cobbled lanes around Oudenaarde famed for spring cycling classics."
+      },
+      {
+        "name": "Leie Valley",
+        "description": "Scenic river bends dotted with artists' villages such as Sint-Martens-Latem."
+      },
+      {
+        "name": "Meetjesland",
+        "description": "Quiet polder creeks, poplar-lined dykes and canal meadows north-west of Ghent."
+      }
+    ],
+    "resources": [
+      {
+        "name": "North Sea Port",
+        "description": "Cross-border Ghent-Terneuzen maritime canal supporting steel, bio-energy and clean logistics."
+      },
+      {
+        "name": "Ornamental horticulture",
+        "description": "Centuries-old azalea and begonia nurseries flourishing around Lochristi and Ghent."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Ghent University",
+        "description": "Leading public research university founded in 1817 excelling in biotechnology and humanities."
+      },
+      {
+        "name": "HOGENT University of Applied Sciences and Arts",
+        "description": "Large university college with campuses in Ghent and Aalst, including the Royal Academy of Fine Arts."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ghent",
+        "localNames": [
+          {
+            "name": "Gent",
+            "lang": "nl"
+          }
+        ],
+        "lat": 51.0543,
+        "lon": 3.7174,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Gravensteen Castle",
+          "Graslei and Korenlei"
+        ],
+        "specialties": [
+          "Waterzooi creamy stew",
+          "Cuberdon raspberry cones"
+        ],
+        "transport": "Frequent IC trains arrive at Gent-Sint-Pieters with tram 1 running straight to the medieval core.",
+        "lookupTerms": [
+          "Ghent",
+          "Graslei",
+          "Korenlei"
+        ]
+      },
+      {
+        "name": "Aalst",
+        "lat": 50.9378,
+        "lon": 4.0409,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Aalst Belfry",
+          "St Martin's Church"
+        ],
+        "specialties": [
+          "Aalsterse vlaai custard tart",
+          "Hop-flavoured local beers"
+        ],
+        "transport": "Direct commuter trains follow the Dender valley between Ghent and Brussels.",
+        "lookupTerms": [
+          "Aalst",
+          "Aalst Belfry",
+          "Dender"
+        ]
+      },
+      {
+        "name": "Oudenaarde",
+        "lat": 50.8439,
+        "lon": 3.6083,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Tour of Flanders Centre",
+          "Gothic Town Hall"
+        ],
+        "specialties": [
+          "Oudenaarde brown ale",
+          "Mattentaart almond pastries"
+        ],
+        "transport": "Hourly trains link Oudenaarde along the Scheldt valley with Ghent and Ronse.",
+        "lookupTerms": [
+          "Oudenaarde",
+          "Tour of Flanders Centre",
+          "Ronse"
+        ]
+      },
+      {
+        "name": "Sint-Niklaas",
+        "lat": 51.1647,
+        "lon": 4.1391,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Grote Markt Square",
+          "Mercatormuseum"
+        ],
+        "specialties": [
+          "Waasland asparagus",
+          "Artisan speculoos"
+        ],
+        "transport": "Direct rail on the Antwerp to Ghent line reaches the broad market square in minutes.",
+        "lookupTerms": [
+          "Sint-Niklaas",
+          "Mercatormuseum",
+          "Waasland",
+          "Antwerp"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "East Flanders",
+      "Gravensteen Castle",
+      "St Bavo's Cathedral",
+      "Flemish Ardennes",
+      "Gent-Sint-Pieters",
+      "Ghent",
+      "Aalst",
+      "Oudenaarde",
+      "Sint-Niklaas",
+      "Bruges",
+      "Brussels",
+      "Leie Valley",
+      "Sint-Martens-Latem",
+      "Meetjesland",
+      "North Sea Port",
+      "Lochristi",
+      "Ghent University",
+      "HOGENT University of Applied Sciences and Arts"
+    ]
+  },
+  "BE-VWV": {
+    "id": "BE-VWV",
+    "name": "West Flanders",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "West-Vlaanderen",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Canalside medieval belfries, North Sea tramways and poignant Flanders Fields",
+    "landmark": {
+      "name": "Belfry of Bruges",
+      "type": "belfry",
+      "c1": "#c9956b",
+      "c2": "#546e7d",
+      "c3": "#d6b05c"
+    },
+    "attractions": [
+      "Belfry of Bruges",
+      "Menin Gate",
+      "Zwin Nature Park"
+    ],
+    "specialties": [
+      "Brugse Zot blond beer",
+      "North Sea grey shrimp croquettes",
+      "Westvleteren Trappist ale"
+    ],
+    "transport": "SNCB intercity rail links Bruges, Ostend, Kortrijk and Ypres, while the 67-kilometre Kusttram runs along the entire North Sea coast.",
+    "landscapes": [
+      {
+        "name": "North Sea Coast",
+        "description": "Broad golden beaches, dune reserves and the tidal Zwin salt marshes bordering Zeeland."
+      },
+      {
+        "name": "Westhoek Polders",
+        "description": "Flat canal-crossed farmland and quiet remembrance landscapes surrounding Ypres and Diksmuide."
+      },
+      {
+        "name": "Kemmelberg Hills",
+        "description": "Wooded viewpoints and hillside vineyards rising above the southern frontier near France."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Zeebrugge maritime hub",
+        "description": "Deep-sea port supporting coastal ferries, offshore North Sea wind farms and clean energy."
+      },
+      {
+        "name": "Flax and textile heritage",
+        "description": "Historic River Lys retting meadows and modern technical-textile industries around Kortrijk."
+      }
+    ],
+    "universities": [
+      {
+        "name": "College of Europe",
+        "description": "Renowned postgraduate institute of European studies based in historic Bruges since 1949."
+      },
+      {
+        "name": "KU Leuven Kulak",
+        "description": "Named Kortrijk branch campus of KU Leuven focusing on sciences, law and biomedical studies."
+      },
+      {
+        "name": "Howest University of Applied Sciences",
+        "description": "Applied sciences campuses in Bruges and Kortrijk noted for digital design and cybersecurity."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Bruges",
+        "localNames": [
+          {
+            "name": "Brugge",
+            "lang": "nl"
+          }
+        ],
+        "lat": 51.2093,
+        "lon": 3.2247,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Belfry of Bruges",
+          "Groeningemuseum"
+        ],
+        "specialties": [
+          "Brugse Zot blond beer",
+          "Hand-crafted bobbin lace"
+        ],
+        "transport": "Frequent IC trains connect Bruges directly with Ghent, Brussels, Antwerp and Ostend.",
+        "lookupTerms": [
+          "Bruges",
+          "Groeningemuseum",
+          "Ghent",
+          "Brussels",
+          "Antwerp"
+        ]
+      },
+      {
+        "name": "Ostend",
+        "localNames": [
+          {
+            "name": "Oostende",
+            "lang": "nl"
+          }
+        ],
+        "lat": 51.2154,
+        "lon": 2.9287,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "James Ensor House",
+          "Mercator Tall Ship"
+        ],
+        "specialties": [
+          "North Sea grey shrimp croquettes",
+          "Fresh Dover sole"
+        ],
+        "transport": "Mainline trains terminate right beside the harbour and the Kusttram coastal tramway.",
+        "lookupTerms": [
+          "Ostend",
+          "James Ensor House",
+          "Mercator Tall Ship"
+        ]
+      },
+      {
+        "name": "Ypres",
+        "localNames": [
+          {
+            "name": "Ieper",
+            "lang": "nl"
+          }
+        ],
+        "lat": 50.8511,
+        "lon": 2.8853,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Menin Gate",
+          "In Flanders Fields Museum"
+        ],
+        "specialties": [
+          "Kattenklauwen chocolates",
+          "Poperinge hoppy ales"
+        ],
+        "transport": "Hourly SNCB trains link Ypres through Kortrijk with Ghent and Antwerp.",
+        "lookupTerms": [
+          "Ypres",
+          "In Flanders Fields Museum",
+          "Poperinge",
+          "Ghent",
+          "Antwerp"
+        ]
+      },
+      {
+        "name": "Kortrijk",
+        "lat": 50.8279,
+        "lon": 3.2649,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Broel Towers",
+          "Texture Flax Museum"
+        ],
+        "specialties": [
+          "Kalletaart apple pastry",
+          "Omer blond ale"
+        ],
+        "transport": "Direct trains connect Kortrijk across the border to Lille as well as Ghent and Bruges.",
+        "lookupTerms": [
+          "Kortrijk",
+          "Broel Towers",
+          "Texture Flax Museum",
+          "Lille",
+          "Ghent"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "West Flanders",
+      "Flanders Fields",
+      "Belfry of Bruges",
+      "Menin Gate",
+      "Zwin Nature Park",
+      "Westvleteren",
+      "SNCB",
+      "Bruges",
+      "Ostend",
+      "Kortrijk",
+      "Ypres",
+      "Kusttram",
+      "North Sea Coast",
+      "Zeeland",
+      "Westhoek Polders",
+      "Diksmuide",
+      "Kemmelberg Hills",
+      "Zeebrugge",
+      "River Lys",
+      "College of Europe",
+      "KU Leuven Kulak",
+      "Howest University of Applied Sciences"
+    ]
+  },
+  "BE-WBR": {
+    "id": "BE-WBR",
+    "name": "Walloon Brabant",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Brabant wallon",
+        "lang": "fr"
+      }
+    ],
+    "tagline": "Historic battlefields, pedestrian university plazas and serene abbey ruins",
+    "landmark": {
+      "name": "Lion's Mound",
+      "type": "monument",
+      "c1": "#648a54",
+      "c2": "#b58b43",
+      "c3": "#8f9499"
+    },
+    "attractions": [
+      "Waterloo Battlefield",
+      "Villers Abbey",
+      "Hergé Museum"
+    ],
+    "specialties": [
+      "Tarte al djote",
+      "Tarte au sucre brown-sugar pie",
+      "Abbey wheat beer"
+    ],
+    "transport": "Brussels suburban S-train routes link Waterloo, Nivelles, Wavre and Louvain-la-Neuve rapidly with the Belgian capital.",
+    "landscapes": [
+      {
+        "name": "Hesbaye Brabançonne",
+        "description": "Sweeping golden wheat fields and whitewashed square farmsteads stretching east of Wavre."
+      },
+      {
+        "name": "Thyle Valley",
+        "description": "Wooded streams framing the atmospheric Cistercian stone ruins of Villers Abbey."
+      },
+      {
+        "name": "Waterloo Plain",
+        "description": "Gentle open ridges crowned by the monumental Lion's Mound south of the Sonian Forest."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Biotech science parks",
+        "description": "Research and pharmaceutical campuses flourishing around Louvain-la-Neuve and Wavre."
+      },
+      {
+        "name": "Loamy arable plateaus",
+        "description": "Deep fertile silt soils growing winter wheat, sugar beet and chicory across central Belgium."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université catholique de Louvain",
+        "description": "Major French-speaking research university centred on the purpose-built pedestrian town of Louvain-la-Neuve."
+      },
+      {
+        "name": "EPHEC University College",
+        "description": "Applied higher-education campus in Louvain-la-Neuve specialising in business and technology."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Wavre",
+        "lat": 50.7172,
+        "lon": 4.6014,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Church of St John the Baptist",
+          "Walibi Belgium"
+        ],
+        "specialties": [
+          "Tarte au sucre brown-sugar pie",
+          "Maca spiced biscuits"
+        ],
+        "transport": "Frequent S-trains follow the Dyle valley connecting Wavre with Leuven and Ottignies.",
+        "lookupTerms": [
+          "Wavre",
+          "Walibi Belgium",
+          "Leuven",
+          "Ottignies"
+        ]
+      },
+      {
+        "name": "Louvain-la-Neuve",
+        "lat": 50.6681,
+        "lon": 4.6118,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Hergé Museum",
+          "Musée L"
+        ],
+        "specialties": [
+          "Craft student ales",
+          "Artisan Belgian waffles"
+        ],
+        "transport": "Underground railway station places pedestrians directly beneath the car-free university centre.",
+        "lookupTerms": [
+          "Louvain-la-Neuve",
+          "Musée L"
+        ]
+      },
+      {
+        "name": "Nivelles",
+        "lat": 50.5981,
+        "lon": 4.3286,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Collegiate Church of St Gertrude",
+          "Parc de la Dodaine"
+        ],
+        "specialties": [
+          "Tarte al djote",
+          "Double-fermented local ale"
+        ],
+        "transport": "Direct IC and S1 trains reach Brussels-South in thirty minutes.",
+        "lookupTerms": [
+          "Nivelles",
+          "Collegiate Church of St Gertrude",
+          "Parc de la Dodaine",
+          "Brussels-South"
+        ]
+      },
+      {
+        "name": "Waterloo",
+        "lat": 50.7147,
+        "lon": 4.3991,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Waterloo Battlefield",
+          "Wellington Museum"
+        ],
+        "specialties": [
+          "Waterloo abbey beer",
+          "Handmade praline truffles"
+        ],
+        "transport": "Regular suburban trains from Brussels-South link with local buses to the Lion's Mound.",
+        "lookupTerms": [
+          "Waterloo",
+          "Wellington Museum",
+          "Brussels-South"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Walloon Brabant",
+      "Lion's Mound",
+      "Waterloo Battlefield",
+      "Villers Abbey",
+      "Hergé Museum",
+      "Brussels",
+      "Waterloo",
+      "Nivelles",
+      "Wavre",
+      "Louvain-la-Neuve",
+      "Hesbaye Brabançonne",
+      "Thyle Valley",
+      "Waterloo Plain",
+      "Sonian Forest",
+      "Université catholique de Louvain",
+      "EPHEC University College"
+    ]
+  },
+  "BE-WHT": {
+    "id": "BE-WHT",
+    "name": "Hainaut",
+    "country": "Belgium",
+    "tagline": "UNESCO belfries, historic boat lifts and Walloon industrial heritage",
+    "landmark": {
+      "name": "Belfry of Mons",
+      "type": "belfry",
+      "c1": "#d6c8b2",
+      "c2": "#4d6778",
+      "c3": "#c99a45"
+    },
+    "attractions": [
+      "Belfry of Mons",
+      "Canal du Centre Boat Lifts",
+      "Tournai Cathedral"
+    ],
+    "specialties": [
+      "Chimay Trappist cheese",
+      "Saison farmhouse ale",
+      "Tarte à masteilles"
+    ],
+    "transport": "SNCB intercity trains run along the Sambre-Haine axis connecting Tournai, Mons and Charleroi, with Charleroi Airport nearby.",
+    "landscapes": [
+      {
+        "name": "Pays des Collines",
+        "description": "Rolling green hills, wooden windmills and folkloric villages north of Tournai."
+      },
+      {
+        "name": "Eau d'Heure Lakes",
+        "description": "Belgium's largest artificial lake complex framed by wooded cycling and sailing shores."
+      },
+      {
+        "name": "Black Country Terrils",
+        "description": "Rewilded conical coal-spoil heaps around Charleroi now forming scenic urban nature trails."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Blue limestone quarries",
+        "description": "Soignies and Écaussinnes petit granit stone prized across European architecture."
+      },
+      {
+        "name": "Historic canal network",
+        "description": "Hydraulic boat lifts and the monumental Strépy-Thieu lift carrying inland barges."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Mons",
+        "description": "Research university noted for engineering, translation studies and materials science."
+      },
+      {
+        "name": "UCLouvain FUCaM Mons",
+        "description": "Named Mons branch campus specialising in management, political science and communications."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Mons",
+        "lat": 50.4542,
+        "lon": 3.9567,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Belfry of Mons",
+          "Grand-Place de Mons"
+        ],
+        "specialties": [
+          "Saison farmhouse ale",
+          "Abbey honey pastries"
+        ],
+        "transport": "Direct IC trains connect Mons with Brussels in under an hour and continue west towards Lille.",
+        "lookupTerms": [
+          "Mons",
+          "Grand-Place de Mons",
+          "Brussels",
+          "Lille"
+        ]
+      },
+      {
+        "name": "Charleroi",
+        "lat": 50.4108,
+        "lon": 4.4446,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bois du Cazier",
+          "Musée de la Photographie"
+        ],
+        "specialties": [
+          "Vitoulet spiced meatballs",
+          "Artisan street waffles"
+        ],
+        "transport": "Charleroi-Central station links metro trams and shuttle buses to Charleroi Airport.",
+        "lookupTerms": [
+          "Charleroi",
+          "Bois du Cazier",
+          "Musée de la Photographie",
+          "Charleroi-Central"
+        ]
+      },
+      {
+        "name": "Tournai",
+        "lat": 50.6056,
+        "lon": 3.3883,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Tournai Cathedral",
+          "Belfry of Tournai"
+        ],
+        "specialties": [
+          "Mutiau seasoned pork",
+          "Lapin à la tournaisienne"
+        ],
+        "transport": "Direct trains cross from Tournai into Lille in under thirty minutes as well as to Brussels.",
+        "lookupTerms": [
+          "Tournai",
+          "Belfry of Tournai",
+          "Lille",
+          "Brussels"
+        ]
+      },
+      {
+        "name": "Binche",
+        "lat": 50.4108,
+        "lon": 4.1656,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "International Carnival and Mask Museum",
+          "Medieval City Ramparts"
+        ],
+        "specialties": [
+          "Binche carnival oranges",
+          "La Binchoise craft beer"
+        ],
+        "transport": "Direct hourly SNCB trains link Binche with Braine-le-Comte and Brussels.",
+        "lookupTerms": [
+          "Binche",
+          "International Carnival and Mask Museum",
+          "Braine-le-Comte",
+          "Brussels"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Hainaut",
+      "Belfry of Mons",
+      "Canal du Centre Boat Lifts",
+      "Tournai Cathedral",
+      "Chimay",
+      "SNCB",
+      "Tournai",
+      "Mons",
+      "Charleroi",
+      "Charleroi Airport",
+      "Pays des Collines",
+      "Eau d'Heure Lakes",
+      "Soignies",
+      "Écaussinnes",
+      "Strépy-Thieu",
+      "University of Mons",
+      "UCLouvain FUCaM Mons"
+    ]
+  },
+  "BE-WLG": {
+    "id": "BE-WLG",
+    "name": "Liège",
+    "country": "Belgium",
+    "localNames": [
+      {
+        "name": "Lüttich",
+        "lang": "de"
+      }
+    ],
+    "tagline": "Meuse valley bridges, mineral thermal springs and High Fens peat plateaus",
+    "landmark": {
+      "name": "Liège-Guillemins Station",
+      "type": "arch_station",
+      "c1": "#e6edf2",
+      "c2": "#5a7d95",
+      "c3": "#c99642"
+    },
+    "attractions": [
+      "Liège-Guillemins Station",
+      "Montagne de Bueren",
+      "High Fens Nature Park"
+    ],
+    "specialties": [
+      "Caramelised pearl-sugar waffles",
+      "Sirop de Herve fruit spread",
+      "Boulets sauce lapin meatballs"
+    ],
+    "transport": "ICE, Eurostar and SNCB intercity trains call at Liège-Guillemins, linking the Meuse valley with Brussels, Aachen, Maastricht and Spa.",
+    "landscapes": [
+      {
+        "name": "High Fens",
+        "description": "Sub-alpine raised peat bogs and wooden boardwalks rising to Signal de Botrange, Belgium's highest point."
+      },
+      {
+        "name": "Pays de Herve",
+        "description": "Hedgerow-lined dairy pastures dotted with cider orchards between the Meuse and Vesdre valleys."
+      },
+      {
+        "name": "Amblève Valley",
+        "description": "Wooded Ardennes river gorge tumbling past Coo waterfalls and Remouchamps caves."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Thermal mineral springs",
+        "description": "Naturally carbonated ferruginous springs around Spa and Chaudfontaine bottled since the sixteenth century."
+      },
+      {
+        "name": "Meuse inland waterways",
+        "description": "Major river port and Albert Canal corridor connecting Wallonia with Antwerp and Rotterdam."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Liège",
+        "description": "Comprehensive public research university founded in 1817 with campuses in central Liège and Sart Tilman."
+      },
+      {
+        "name": "HEPL Haute École de la Province de Liège",
+        "description": "Provincial university college offering engineering, agronomy and health programmes across Liège and Seraing."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Liège",
+        "lat": 50.6326,
+        "lon": 5.5797,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Liège-Guillemins Station",
+          "Montagne de Bueren"
+        ],
+        "specialties": [
+          "Caramelised pearl-sugar waffles",
+          "Boulets sauce lapin meatballs"
+        ],
+        "transport": "High-speed rail at Liège-Guillemins connects directly with Brussels, Cologne and Paris.",
+        "lookupTerms": [
+          "Liège",
+          "Cologne",
+          "Paris"
+        ]
+      },
+      {
+        "name": "Spa",
+        "lat": 50.4919,
+        "lon": 5.8644,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Thermes de Spa",
+          "Pouhon Pierre-le-Grand"
+        ],
+        "specialties": [
+          "Spa mineral water",
+          "Bobeline abbey beer"
+        ],
+        "transport": "Scenic branch-line trains climb from Pepinster into Spa-Géronstère.",
+        "lookupTerms": [
+          "Spa",
+          "Thermes de Spa",
+          "Pouhon Pierre-le-Grand",
+          "Pepinster"
+        ]
+      },
+      {
+        "name": "Huy",
+        "lat": 50.5186,
+        "lon": 5.2389,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Fort de Huy",
+          "Collegiate Church of Notre-Dame"
+        ],
+        "specialties": [
+          "Meuse valley white wines",
+          "Gaufres aux fruits"
+        ],
+        "transport": "Direct trains run along the Meuse line between Liège and Namur.",
+        "lookupTerms": [
+          "Huy",
+          "Fort de Huy",
+          "Namur"
+        ]
+      },
+      {
+        "name": "Eupen",
+        "lat": 50.628,
+        "lon": 6.0365,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Wesertalsperre Dam",
+          "IKOB Contemporary Art Museum"
+        ],
+        "specialties": [
+          "Eupen chocolate pralines",
+          "Sirop de Herve fruit spread"
+        ],
+        "transport": "Hourly IC trains terminate in Eupen, seat of Belgium's German-speaking Community.",
+        "lookupTerms": [
+          "Eupen",
+          "Wesertalsperre Dam",
+          "IKOB Contemporary Art Museum"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Liège",
+      "Liège-Guillemins Station",
+      "Liège-Guillemins",
+      "Montagne de Bueren",
+      "High Fens Nature Park",
+      "High Fens",
+      "Eurostar",
+      "SNCB",
+      "Brussels",
+      "Aachen",
+      "Maastricht",
+      "Spa",
+      "Signal de Botrange",
+      "Pays de Herve",
+      "Amblève Valley",
+      "Remouchamps",
+      "Chaudfontaine",
+      "Albert Canal",
+      "Antwerp",
+      "Rotterdam",
+      "University of Liège",
+      "Sart Tilman",
+      "HEPL Haute École de la Province de Liège",
+      "Seraing"
+    ]
+  },
+  "BE-WLX": {
+    "id": "BE-WLX",
+    "name": "Luxembourg (Belgium)",
+    "country": "Belgium",
+    "tagline": "Deep Ardennes forests, clifftop river fortresses and quiet Trappist valleys",
+    "landmark": {
+      "name": "Bouillon Castle",
+      "type": "castle",
+      "c1": "#7f878c",
+      "c2": "#4b7a52",
+      "c3": "#4c82a3"
+    },
+    "attractions": [
+      "Bouillon Castle",
+      "Orval Abbey",
+      "Bastogne War Museum"
+    ],
+    "specialties": [
+      "Orval Trappist beer",
+      "Ardennes smoked ham",
+      "Maitrank woodruff wine"
+    ],
+    "transport": "SNCB Line 162 links Namur with Libramont and Arlon towards the Grand Duchy, with regional TEC buses reaching Bastogne, Bouillon and Durbuy.",
+    "landscapes": [
+      {
+        "name": "Semois Valley",
+        "description": "Tight forested river loops and cliff viewpoints such as Tombeau du Géant near Bouillon."
+      },
+      {
+        "name": "Belgian Ardennes",
+        "description": "Dense spruce and beech highlands crossed by winding rivers and misty ridges."
+      },
+      {
+        "name": "Gaume",
+        "description": "Warmer southern sandstone hills of golden-stone villages and sheltered valleys near Orval."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Ardennes timberlands",
+        "description": "Extensive sustainably managed forests supporting sawmills, woodcraft and wildlife corridors."
+      },
+      {
+        "name": "Cold upland springs",
+        "description": "Pure woodland streams feeding traditional abbey breweries and trout fisheries."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Liège Arlon Campus Environnement",
+        "description": "Named environmental sciences branch campus in Arlon researching water, energy and climate."
+      },
+      {
+        "name": "Haute École Robert Schuman",
+        "description": "University college with campuses in Arlon, Libramont and Virton teaching engineering and healthcare."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Arlon",
+        "lat": 49.6833,
+        "lon": 5.8167,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Archaeological Museum of Arlon",
+          "St Donatus Church"
+        ],
+        "specialties": [
+          "Maitrank woodruff wine",
+          "Gaume pâté"
+        ],
+        "transport": "Frequent IC trains connect Arlon with Namur, Brussels and the neighbouring Grand Duchy.",
+        "lookupTerms": [
+          "Arlon",
+          "Archaeological Museum of Arlon",
+          "St Donatus Church",
+          "Brussels"
+        ]
+      },
+      {
+        "name": "Bastogne",
+        "lat": 50.0005,
+        "lon": 5.7183,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bastogne War Museum",
+          "Mardasson Memorial"
+        ],
+        "specialties": [
+          "Ardennes smoked ham",
+          "Nuts-fair spiced biscuits"
+        ],
+        "transport": "Regional TEC express buses link Bastogne with Libramont railway station.",
+        "lookupTerms": [
+          "Bastogne",
+          "Mardasson Memorial"
+        ]
+      },
+      {
+        "name": "Bouillon",
+        "lat": 49.7942,
+        "lon": 5.0672,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bouillon Castle",
+          "Archeoscope Godefroid de Bouillon"
+        ],
+        "specialties": [
+          "Orval Trappist beer",
+          "Smoked Semois trout"
+        ],
+        "transport": "Scenic buses wind down to the Semois valley from Libramont and Paliseul stations.",
+        "lookupTerms": [
+          "Bouillon",
+          "Archeoscope Godefroid de Bouillon",
+          "Paliseul"
+        ]
+      },
+      {
+        "name": "Durbuy",
+        "lat": 50.3522,
+        "lon": 5.4561,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Old Town Cobblestones",
+          "Topiary Park"
+        ],
+        "specialties": [
+          "Wild boar charcuterie",
+          "Durbuy artisanal jam"
+        ],
+        "transport": "Local buses connect the riverside town with Barvaux station on the Liège to Marloie line.",
+        "lookupTerms": [
+          "Durbuy",
+          "Topiary Park",
+          "Barvaux",
+          "Liège"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Luxembourg (Belgium)",
+      "Ardennes",
+      "Bouillon Castle",
+      "Orval Abbey",
+      "Orval",
+      "Bastogne War Museum",
+      "SNCB",
+      "Namur",
+      "Libramont",
+      "Arlon",
+      "Grand Duchy",
+      "Bastogne",
+      "Bouillon",
+      "Durbuy",
+      "Semois Valley",
+      "Tombeau du Géant",
+      "Belgian Ardennes",
+      "Gaume",
+      "University of Liège Arlon Campus Environnement",
+      "Haute École Robert Schuman",
+      "Virton"
+    ]
+  },
+  "BE-WNA": {
+    "id": "BE-WNA",
+    "name": "Namur",
+    "country": "Belgium",
+    "tagline": "Cliffside river citadels, limestone grottoes and abbey valleys along the Meuse",
+    "landmark": {
+      "name": "Citadel of Namur",
+      "type": "citadel",
+      "c1": "#a69c8e",
+      "c2": "#507855",
+      "c3": "#4b82a6"
+    },
+    "attractions": [
+      "Citadel of Namur",
+      "Dinant Collegiate Church",
+      "Caves of Han"
+    ],
+    "specialties": [
+      "Couque de Dinant honey biscuit",
+      "Biétrumé caramel sweets",
+      "Rochefort Trappist ale"
+    ],
+    "transport": "Namur is Wallonia's central rail hub, with SNCB lines following the Meuse and Sambre towards Dinant, Rochefort, Brussels and Liège.",
+    "landscapes": [
+      {
+        "name": "Upper Meuse Cliffs",
+        "description": "Sheer grey limestone escarpments towering above riverboats between Namur and Dinant."
+      },
+      {
+        "name": "Lesse Valley",
+        "description": "Winding karst river carving subterranean caverns through Han-sur-Lesse and wooded châteaux."
+      },
+      {
+        "name": "Condroz",
+        "description": "Alternating limestone ridges and fertile valleys dotted with stone farmhouses and castles."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Karst limestone aquifers",
+        "description": "Sculpted Devonian limestone strata supporting caves, natural springs and heritage stonework."
+      },
+      {
+        "name": "Hesbaye and Condroz farmland",
+        "description": "Productive arable plateaus around Gembloux sustaining cereal crops and agronomy research."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Namur",
+        "description": "Urban research university in central Namur known for computer science, law and life sciences."
+      },
+      {
+        "name": "Gembloux Agro-Bio Tech",
+        "description": "Historic agricultural and bioengineering faculty of the University of Liège set in Gembloux Abbey."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Namur",
+        "lat": 50.4674,
+        "lon": 4.872,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Citadel of Namur",
+          "Félicien Rops Museum"
+        ],
+        "specialties": [
+          "Biétrumé caramel sweets",
+          "Avisance puff-pastry sausage"
+        ],
+        "transport": "Direct IC trains and the Citadel cable car connect Namur station with the hilltop fortress.",
+        "lookupTerms": [
+          "Namur",
+          "Félicien Rops Museum"
+        ]
+      },
+      {
+        "name": "Dinant",
+        "lat": 50.2608,
+        "lon": 4.9122,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Citadel of Dinant",
+          "Maison de Monsieur Sax"
+        ],
+        "specialties": [
+          "Couque de Dinant honey biscuit",
+          "Flamiche cheese tart"
+        ],
+        "transport": "Hourly scenic trains hug the River Meuse directly from Namur into Dinant.",
+        "lookupTerms": [
+          "Dinant",
+          "Citadel of Dinant",
+          "Maison de Monsieur Sax",
+          "River Meuse"
+        ]
+      },
+      {
+        "name": "Rochefort",
+        "lat": 50.1619,
+        "lon": 5.2219,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Caves of Han",
+          "Comtal Castle Ruins"
+        ],
+        "specialties": [
+          "Rochefort Trappist ale",
+          "Famenne game stew"
+        ],
+        "transport": "Regional buses link Rochefort and Han-sur-Lesse with Rochefort-Jemelle mainline station.",
+        "lookupTerms": [
+          "Rochefort",
+          "Comtal Castle Ruins",
+          "Famenne",
+          "Rochefort-Jemelle"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Namur",
+      "Citadel of Namur",
+      "Dinant Collegiate Church",
+      "Caves of Han",
+      "Rochefort",
+      "Wallonia",
+      "SNCB",
+      "Dinant",
+      "Brussels",
+      "Liège",
+      "Upper Meuse Cliffs",
+      "Lesse Valley",
+      "Han-sur-Lesse",
+      "Condroz",
+      "Hesbaye",
+      "Gembloux",
+      "University of Namur",
+      "Gembloux Agro-Bio Tech",
+      "University of Liège",
+      "Gembloux Abbey"
+    ]
+  },
   "FR-ARA": {
     "id": "FR-ARA",
     "name": "Auvergne-Rhône-Alpes",
@@ -5401,6 +7258,1996 @@
       "Larvotto Marine Reserve",
       "International University of Monaco",
       "Condamine"
+    ]
+  },
+  "NL-DR": {
+    "id": "NL-DR",
+    "name": "Drenthe",
+    "country": "Netherlands",
+    "tagline": "Prehistoric megalithic tombs, quiet heathlands and traffic-free cycling trails",
+    "landmark": {
+      "name": "Hunebed D27",
+      "type": "dolmen",
+      "c1": "#9e9a91",
+      "c2": "#6b8a57",
+      "c3": "#8f6aa3"
+    },
+    "attractions": [
+      "Hunebed D27",
+      "Drents Museum",
+      "Dwingelderveld National Park"
+    ],
+    "specialties": [
+      "Kniepertjes wafer biscuits",
+      "Turf-smoked sausage",
+      "Heather honey cake"
+    ],
+    "transport": "NS intercity trains follow the Zwolle to Groningen corridor through Assen and Meppel, complemented by dedicated cycling routes.",
+    "landscapes": [
+      {
+        "name": "Dwingelderveld",
+        "description": "Broad wet heathland in western Europe grazed by sheep flocks around shallow peat fens."
+      },
+      {
+        "name": "Hondsrug",
+        "description": "Ice-age glacial sand ridge studded with Neolithic dolmens and ancient oak woods."
+      },
+      {
+        "name": "Drentsche Aa",
+        "description": "Meandering uncanalised brook valley winding past traditional esdorp farming villages."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Glacial erratic boulders",
+        "description": "Scandinavian granite stones left by Ice Age glaciers and stacked into prehistoric hunebed tombs."
+      },
+      {
+        "name": "Restored peat moors",
+        "description": "Rewetted raised bogs across Bargerveen storing carbon and sheltering rare wading birds."
+      }
+    ],
+    "universities": [
+      {
+        "name": "NHL Stenden University of Applied Sciences",
+        "description": "Campuses in Emmen and Meppel specialising in sustainable chemistry, engineering and teacher education."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Assen",
+        "lat": 52.9925,
+        "lon": 6.5642,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Drents Museum",
+          "TT Circuit Assen"
+        ],
+        "specialties": [
+          "Kniepertjes wafer biscuits",
+          "Spiced kruidkoek"
+        ],
+        "transport": "Direct NS intercity trains link Assen with Groningen and Zwolle.",
+        "lookupTerms": [
+          "Assen",
+          "Drents Museum",
+          "TT Circuit Assen"
+        ]
+      },
+      {
+        "name": "Emmen",
+        "lat": 52.7858,
+        "lon": 6.8976,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "WILDLANDS Adventure Zoo",
+          "Rensenpark"
+        ],
+        "specialties": [
+          "Turf-smoked sausage",
+          "Rye currant loaf"
+        ],
+        "transport": "Arriva regional trains run hourly along the Vechtdallijn to Zwolle.",
+        "lookupTerms": [
+          "Emmen",
+          "WILDLANDS Adventure Zoo",
+          "Rensenpark",
+          "Vechtdallijn"
+        ]
+      },
+      {
+        "name": "Meppel",
+        "lat": 52.6957,
+        "lon": 6.1944,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Drukkerijmuseum Meppel",
+          "Old Harbour Canals"
+        ],
+        "specialties": [
+          "Meppel muggen biscuits",
+          "Smoked eel"
+        ],
+        "transport": "Key northern rail junction where lines from Leeuwarden and Groningen meet.",
+        "lookupTerms": [
+          "Meppel",
+          "Drukkerijmuseum Meppel",
+          "Leeuwarden"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Drenthe",
+      "Hunebed D27",
+      "Drents Museum",
+      "Dwingelderveld National Park",
+      "Zwolle",
+      "Groningen",
+      "Assen",
+      "Meppel",
+      "Dwingelderveld",
+      "Hondsrug",
+      "Drentsche Aa",
+      "Bargerveen",
+      "NHL Stenden University of Applied Sciences",
+      "Emmen"
+    ]
+  },
+  "NL-FL": {
+    "id": "NL-FL",
+    "name": "Flevoland",
+    "country": "Netherlands",
+    "tagline": "Reclaimed polder horizons, bold modern architecture and marshland wildlife reserves",
+    "landmark": {
+      "name": "Batavia Shipyard",
+      "type": "tall_ship",
+      "c1": "#8b5e3c",
+      "c2": "#e8dcc4",
+      "c3": "#4285a8"
+    },
+    "attractions": [
+      "Batavia Shipyard",
+      "Oostvaardersplassen",
+      "Schokland"
+    ],
+    "specialties": [
+      "Urk smoked salmon",
+      "Polder seed potatoes",
+      "Tulip-field honey"
+    ],
+    "transport": "NS intercity trains cross the Hanzelijn and Flevolijn through Almere and Lelystad, linking Amsterdam with Zwolle.",
+    "landscapes": [
+      {
+        "name": "Oostvaardersplassen",
+        "description": "Rewilded polder marshland where Konik horses, Heck cattle and white-tailed eagles roam."
+      },
+      {
+        "name": "Noordoostpolder",
+        "description": "Geometric reclaimed farmland bursting with spring tulip strips around Emmeloord."
+      },
+      {
+        "name": "Marker Wadden",
+        "description": "Newly built archipelago of silt islands in the Markermeer restoring coastal bird habitats."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Reclaimed marine clay",
+        "description": "Fertile former seabed soils yielding high-output onions, carrots, apples and seed potatoes."
+      },
+      {
+        "name": "Onshore and nearshore wind",
+        "description": "Extensive turbine rows along the IJsselmeer dykes supplying clean Dutch electricity."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Windesheim University of Applied Sciences",
+        "description": "Almere campus focused on urban innovation, business and software engineering."
+      },
+      {
+        "name": "Aeres University of Applied Sciences",
+        "description": "Dronten and Almere campuses dedicated to sustainable agriculture, food systems and green urbanism."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Lelystad",
+        "lat": 52.5185,
+        "lon": 5.4714,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Batavia Shipyard",
+          "Aviodrome Aviation Museum"
+        ],
+        "specialties": [
+          "Polder seed potatoes",
+          "Fresh lake perch"
+        ],
+        "transport": "Hanzelijn trains reach Amsterdam Centraal and Zwolle in under forty minutes.",
+        "lookupTerms": [
+          "Lelystad",
+          "Aviodrome Aviation Museum",
+          "Amsterdam Centraal"
+        ]
+      },
+      {
+        "name": "Almere",
+        "lat": 52.3508,
+        "lon": 5.2647,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Almere Centrum",
+          "Kunstlinie Theatre"
+        ],
+        "specialties": [
+          "Artisan polder cider",
+          "Smoked trout"
+        ],
+        "transport": "Frequent commuter trains cross the Hollandse Brug directly to Amsterdam and Utrecht.",
+        "lookupTerms": [
+          "Almere",
+          "Almere Centrum",
+          "Kunstlinie Theatre",
+          "Hollandse Brug",
+          "Utrecht"
+        ]
+      },
+      {
+        "name": "Urk",
+        "lat": 52.6625,
+        "lon": 5.6019,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Urk Lighthouse",
+          "Old Fishing Harbour"
+        ],
+        "specialties": [
+          "Urk smoked salmon",
+          "Kibbeling fried cod"
+        ],
+        "transport": "Regional buses link the former island village with Emmeloord and Kampen station.",
+        "lookupTerms": [
+          "Urk",
+          "Urk Lighthouse",
+          "Kampen"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Flevoland",
+      "Batavia Shipyard",
+      "Oostvaardersplassen",
+      "Schokland",
+      "Urk",
+      "Hanzelijn",
+      "Flevolijn",
+      "Almere",
+      "Lelystad",
+      "Amsterdam",
+      "Zwolle",
+      "Noordoostpolder",
+      "Emmeloord",
+      "Marker Wadden",
+      "Markermeer",
+      "IJsselmeer",
+      "Windesheim University of Applied Sciences",
+      "Aeres University of Applied Sciences",
+      "Dronten"
+    ]
+  },
+  "NL-FR": {
+    "id": "NL-FR",
+    "name": "Friesland",
+    "country": "Netherlands",
+    "localNames": [
+      {
+        "name": "Fryslân",
+        "lang": "fy"
+      }
+    ],
+    "tagline": "Interconnected sailing lakes, Wadden Sea islands and living West Frisian heritage",
+    "landmark": {
+      "name": "Oldehove Tower",
+      "type": "leaning_tower",
+      "c1": "#b55d42",
+      "c2": "#6f8a96",
+      "c3": "#4f8a5b"
+    },
+    "attractions": [
+      "Oldehove Tower",
+      "Wadden Sea Islands",
+      "Eise Eisinga Planetarium"
+    ],
+    "specialties": [
+      "Sûkerbôle sugar bread",
+      "Beerenburg herbal bitters",
+      "Nagelkaas clove cheese"
+    ],
+    "transport": "NS and Arriva trains converge on Leeuwarden, while ferries from Harlingen and Holwerd cross to Terschelling, Vlieland and Ameland.",
+    "landscapes": [
+      {
+        "name": "Wadden Sea",
+        "description": "UNESCO tidal mudflats and barrier islands shifting twice daily with the North Sea tides."
+      },
+      {
+        "name": "Frisian Lakes",
+        "description": "Broad glacial meres around Sneek and Heeg laced with historic skûtsje sailing channels."
+      },
+      {
+        "name": "Afsluitdijk",
+        "description": "Thirty-two-kilometre causeway separating the salty Wadden Sea from the freshwater IJsselmeer."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Dairy grasslands",
+        "description": "Rich clay and peat meadows long celebrated for pedigree Holstein-Frisian dairy herds."
+      },
+      {
+        "name": "Tidal marine ecosystems",
+        "description": "Nutrient-rich coastal shallows serving as a vital nursery for North Sea fish and harbour seals."
+      }
+    ],
+    "universities": [
+      {
+        "name": "NHL Stenden University of Applied Sciences",
+        "description": "Main Leeuwarden campus renowned for international hospitality management and water technology."
+      },
+      {
+        "name": "Van Hall Larenstein University of Applied Sciences",
+        "description": "Leeuwarden institution specialising in coastal management, dairy science and food technology."
+      },
+      {
+        "name": "University of Groningen Campus Fryslân",
+        "description": "Interdisciplinary Leeuwarden faculty researching global sustainability and regional multilingualism."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Leeuwarden",
+        "localNames": [
+          {
+            "name": "Ljouwert",
+            "lang": "fy"
+          }
+        ],
+        "lat": 53.2012,
+        "lon": 5.7999,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Oldehove Tower",
+          "Fries Museum"
+        ],
+        "specialties": [
+          "Sûkerbôle sugar bread",
+          "Oranjekoek spiced pastry"
+        ],
+        "transport": "Central rail hub with direct trains to Zwolle, Groningen and Harlingen.",
+        "lookupTerms": [
+          "Leeuwarden",
+          "Fries Museum",
+          "Zwolle",
+          "Groningen"
+        ]
+      },
+      {
+        "name": "Sneek",
+        "localNames": [
+          {
+            "name": "Snits",
+            "lang": "fy"
+          }
+        ],
+        "lat": 53.0329,
+        "lon": 5.6589,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Waterpoort Gate",
+          "Fries Scheepvaart Museum"
+        ],
+        "specialties": [
+          "Beerenburg herbal bitters",
+          "Drabbelkoeken butter biscuits"
+        ],
+        "transport": "Arriva trains run along the Leeuwarden to Stavoren railway line.",
+        "lookupTerms": [
+          "Sneek",
+          "Waterpoort Gate",
+          "Fries Scheepvaart Museum",
+          "Stavoren"
+        ]
+      },
+      {
+        "name": "Harlingen",
+        "localNames": [
+          {
+            "name": "Harns",
+            "lang": "fy"
+          }
+        ],
+        "lat": 53.1748,
+        "lon": 5.4258,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Historic Tidal Harbours",
+          "Hannemahuis Museum"
+        ],
+        "specialties": [
+          "Harlingen glazed tiles",
+          "North Sea shrimps"
+        ],
+        "transport": "Trains stop at Harlingen Haven right beside the Terschelling and Vlieland ferry terminal.",
+        "lookupTerms": [
+          "Harlingen",
+          "Hannemahuis Museum",
+          "Harlingen Haven"
+        ]
+      },
+      {
+        "name": "Dokkum",
+        "lat": 53.3253,
+        "lon": 5.9989,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Star-Shaped Ramparts",
+          "Bonifatiuskapel"
+        ],
+        "specialties": [
+          "Nagelkaas clove cheese",
+          "Craft abbey ales"
+        ],
+        "transport": "Frequent buses link the historic fortified town with Leeuwarden and Holwerd ferry pier.",
+        "lookupTerms": [
+          "Dokkum",
+          "Bonifatiuskapel"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Friesland",
+      "Oldehove Tower",
+      "Wadden Sea Islands",
+      "Wadden Sea",
+      "Eise Eisinga Planetarium",
+      "Leeuwarden",
+      "Harlingen",
+      "Holwerd",
+      "Terschelling",
+      "Vlieland",
+      "Ameland",
+      "Frisian Lakes",
+      "Sneek",
+      "Afsluitdijk",
+      "IJsselmeer",
+      "NHL Stenden University of Applied Sciences",
+      "Van Hall Larenstein University of Applied Sciences",
+      "University of Groningen Campus Fryslân"
+    ]
+  },
+  "NL-GE": {
+    "id": "NL-GE",
+    "name": "Gelderland",
+    "country": "Netherlands",
+    "tagline": "Sweeping Veluwe forests, royal palaces and great Rhine-Waal river plains",
+    "landmark": {
+      "name": "Paleis Het Loo",
+      "type": "palace",
+      "c1": "#e6dcc8",
+      "c2": "#5a8255",
+      "c3": "#c99a45"
+    },
+    "attractions": [
+      "Kröller-Müller Museum",
+      "Paleis Het Loo",
+      "De Hoge Veluwe National Park"
+    ],
+    "specialties": [
+      "Arnhemse meisjes biscuits",
+      "Betuwe orchard apples",
+      "Veluwe wild venison"
+    ],
+    "transport": "ICE international services call at Arnhem Centraal, while dense NS trains connect Nijmegen, Apeldoorn and Zutphen.",
+    "landscapes": [
+      {
+        "name": "Veluwe",
+        "description": "Expansive woodlands, shifting inland sand drifts and purple heather hills across central Gelderland."
+      },
+      {
+        "name": "Betuwe",
+        "description": "Blossom-filled fruit orchards stretching between the Lower Rhine and the River Waal."
+      },
+      {
+        "name": "Achterhoek",
+        "description": "Patchwork bocage countryside of wooded lanes, moated manor houses and quiet meadows."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Riverine clay orchards",
+        "description": "Alluvial soils in the Betuwe producing cherries, pears and apples for Dutch markets."
+      },
+      {
+        "name": "Veluwe groundwater aquifer",
+        "description": "Deep sandy moraines filtering pure drinking water and feeding clear woodland sprengen streams."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Radboud University",
+        "description": "Green campus in Nijmegen known for neuroscience, linguistics and molecular sciences."
+      },
+      {
+        "name": "Wageningen University & Research",
+        "description": "World-leading agricultural, environmental and food-science research university."
+      },
+      {
+        "name": "HAN University of Applied Sciences",
+        "description": "Large applied sciences institution with campuses across Arnhem and Nijmegen."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Arnhem",
+        "lat": 51.9851,
+        "lon": 5.8987,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Netherlands Open Air Museum",
+          "John Frost Bridge"
+        ],
+        "specialties": [
+          "Arnhemse meisjes biscuits",
+          "Local craft gin"
+        ],
+        "transport": "Architectural Arnhem Centraal hub links Dutch trolleybuses with direct trains to Germany.",
+        "lookupTerms": [
+          "Arnhem",
+          "Netherlands Open Air Museum",
+          "John Frost Bridge"
+        ]
+      },
+      {
+        "name": "Nijmegen",
+        "lat": 51.8426,
+        "lon": 5.8528,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Valkhof Museum",
+          "Grote Markt"
+        ],
+        "specialties": [
+          "Marikenbrood spiced loaf",
+          "Waal riverside craft beer"
+        ],
+        "transport": "Fast intercity rail crosses the Waal bridge towards Arnhem, Utrecht and 's-Hertogenbosch.",
+        "lookupTerms": [
+          "Nijmegen",
+          "Valkhof Museum",
+          "Utrecht",
+          "'s-Hertogenbosch"
+        ]
+      },
+      {
+        "name": "Apeldoorn",
+        "lat": 52.2112,
+        "lon": 5.9699,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Paleis Het Loo",
+          "Apenheul Primate Park"
+        ],
+        "specialties": [
+          "Veluwe wild venison",
+          "Forest berry jam"
+        ],
+        "transport": "Direct trains on the Amsterdam to Berlin corridor stop minutes from Paleis Het Loo.",
+        "lookupTerms": [
+          "Apeldoorn",
+          "Apenheul Primate Park",
+          "Amsterdam"
+        ]
+      },
+      {
+        "name": "Zutphen",
+        "lat": 52.1383,
+        "lon": 6.2017,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Walburgiskerk Librije",
+          "Hanseatic Brick Towers"
+        ],
+        "specialties": [
+          "Zutphen roasted coffee",
+          "Achterhoek buckwheat pancakes"
+        ],
+        "transport": "Junction station beside the River IJssel serving Arnhem, Deventer and Winterswijk.",
+        "lookupTerms": [
+          "Zutphen",
+          "Walburgiskerk Librije",
+          "River IJssel",
+          "Deventer"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Gelderland",
+      "Veluwe",
+      "Paleis Het Loo",
+      "Kröller-Müller Museum",
+      "De Hoge Veluwe National Park",
+      "Betuwe",
+      "Arnhem Centraal",
+      "Arnhem",
+      "Nijmegen",
+      "Apeldoorn",
+      "Zutphen",
+      "Lower Rhine",
+      "River Waal",
+      "Achterhoek",
+      "Radboud University",
+      "Wageningen University & Research",
+      "HAN University of Applied Sciences"
+    ]
+  },
+  "NL-GR": {
+    "id": "NL-GR",
+    "name": "Groningen",
+    "country": "Netherlands",
+    "tagline": "Vibrant student city squares, medieval mound villages and big northern skies",
+    "landmark": {
+      "name": "Martinitoren",
+      "type": "bell_tower",
+      "c1": "#c79e6b",
+      "c2": "#5a8f7b",
+      "c3": "#486e8a"
+    },
+    "attractions": [
+      "Martinitoren",
+      "Groninger Museum",
+      "Bourtange Star Fortress"
+    ],
+    "specialties": [
+      "Eierbal curried egg snack",
+      "Poffert steamed raisin cake",
+      "Coarse yellow mustard"
+    ],
+    "transport": "NS intercity trains terminate at Groningen station beside the canal, linking outward via Arriva regional rail and Eemshaven ferries.",
+    "landscapes": [
+      {
+        "name": "Wierdenland",
+        "description": "Ancient artificial dwelling mounds crowned with Romanesque brick churches across the flat clay plains."
+      },
+      {
+        "name": "Lauwersmeer",
+        "description": "Freshwater lake and dark-sky national park teeming with migratory geese and spoonbills."
+      },
+      {
+        "name": "Dollard Estuary",
+        "description": "Brackish tidal salt marshes along the German border rich in coastal birdlife."
+      }
+    ],
+    "resources": [
+      {
+        "name": "North Sea energy corridor",
+        "description": "Eemshaven port and offshore wind connections anchoring the northern Dutch energy transition."
+      },
+      {
+        "name": "Arable clay polders",
+        "description": "Broad northern fields cultivating sugar beet, winter wheat and starch potatoes."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Groningen",
+        "description": "Historic research university founded in 1614 with faculties woven through the medieval city centre."
+      },
+      {
+        "name": "Hanze University of Applied Sciences",
+        "description": "Major applied sciences university on the Zernike Campus specialising in energy and arts."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Groningen",
+        "lat": 53.2194,
+        "lon": 6.5665,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Martinitoren",
+          "Groninger Museum"
+        ],
+        "specialties": [
+          "Eierbal curried egg snack",
+          "Poffert steamed raisin cake"
+        ],
+        "transport": "Direct trains connect Groningen with Utrecht, Schiphol Airport and Leeuwarden.",
+        "lookupTerms": [
+          "Groningen",
+          "Utrecht",
+          "Schiphol Airport",
+          "Leeuwarden"
+        ]
+      },
+      {
+        "name": "Appingedam",
+        "lat": 53.3219,
+        "lon": 6.8586,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Hanging Kitchens",
+          "Nicolaïkerk"
+        ],
+        "specialties": [
+          "Coarse yellow mustard",
+          "Dry-cured metworst"
+        ],
+        "transport": "Arriva trains run along the Damsterdiep line between Groningen and Delfzijl.",
+        "lookupTerms": [
+          "Appingedam",
+          "Nicolaïkerk",
+          "Damsterdiep",
+          "Delfzijl"
+        ]
+      },
+      {
+        "name": "Veendam",
+        "lat": 53.1067,
+        "lon": 6.8794,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Veenkoloniaal Museum",
+          "Borgerswold Park"
+        ],
+        "specialties": [
+          "Potato-starch pastries",
+          "Spiced canal biscuits"
+        ],
+        "transport": "Direct regional rail links the former peat-colony town with Groningen in thirty minutes.",
+        "lookupTerms": [
+          "Veendam",
+          "Veenkoloniaal Museum",
+          "Borgerswold Park"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Groningen",
+      "Martinitoren",
+      "Groninger Museum",
+      "Bourtange Star Fortress",
+      "Eemshaven",
+      "Wierdenland",
+      "Lauwersmeer",
+      "Dollard Estuary",
+      "University of Groningen",
+      "Hanze University of Applied Sciences",
+      "Zernike Campus"
+    ]
+  },
+  "NL-LI": {
+    "id": "NL-LI",
+    "name": "Limburg (Netherlands)",
+    "country": "Netherlands",
+    "tagline": "Chalk hills, Roman crossroads and sunlit squares along the River Meuse",
+    "landmark": {
+      "name": "Sint Servaasbrug",
+      "type": "arch_bridge",
+      "c1": "#c7b9a1",
+      "c2": "#5887a8",
+      "c3": "#68915c"
+    },
+    "attractions": [
+      "Vrijthof Square",
+      "St Pietersberg Caves",
+      "Thorn White Village"
+    ],
+    "specialties": [
+      "Vlaai fruit tart",
+      "Zoervleis sweet-and-sour stew",
+      "Mergelland white wines"
+    ],
+    "transport": "NS intercity trains follow the Meuse valley through Venlo, Roermond and Maastricht, with cross-border rail into Liège and Aachen.",
+    "landscapes": [
+      {
+        "name": "Heuvelland",
+        "description": "Rolling green chalk hills, sunken lanes and hillside vineyards rising to the Vaalserberg tripoint."
+      },
+      {
+        "name": "De Maasduinen",
+        "description": "Longest river-dune belt in the Netherlands lining the eastern bank of the Meuse."
+      },
+      {
+        "name": "Maasplassen",
+        "description": "Interconnected gravel lakes around Roermond forming a popular inland watersports network."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Marl limestone hills",
+        "description": "Soft Cretaceous marlstone quarried around St Pietersberg since Roman times for building and cement."
+      },
+      {
+        "name": "Meuse valley soils",
+        "description": "Loess-covered terraces nurturing asparagus beds, fruit orchards and southern Dutch vineyards."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Maastricht University",
+        "description": "International research university celebrated for problem-based learning and European law."
+      },
+      {
+        "name": "Zuyd University of Applied Sciences",
+        "description": "Campuses in Maastricht, Heerlen and Sittard focusing on hospitality, arts and technology."
+      },
+      {
+        "name": "Open University of the Netherlands",
+        "description": "National distance-learning university headquartered in Heerlen."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Maastricht",
+        "lat": 50.8514,
+        "lon": 5.691,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Vrijthof Square",
+          "Sint Servaasbrug"
+        ],
+        "specialties": [
+          "Vlaai fruit tart",
+          "Zoervleis sweet-and-sour stew"
+        ],
+        "transport": "Trains link Maastricht directly with Eindhoven, Utrecht, Liège and Aachen.",
+        "lookupTerms": [
+          "Maastricht",
+          "Eindhoven",
+          "Utrecht"
+        ]
+      },
+      {
+        "name": "Roermond",
+        "lat": 51.1942,
+        "lon": 5.9875,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Munsterkerk",
+          "Cuypershuis Museum"
+        ],
+        "specialties": [
+          "White asparagus soup",
+          "Artisan mustard"
+        ],
+        "transport": "Mainline NS station sitting on the direct north-south route between Eindhoven and Maastricht.",
+        "lookupTerms": [
+          "Roermond",
+          "Munsterkerk",
+          "Cuypershuis Museum",
+          "Eindhoven"
+        ]
+      },
+      {
+        "name": "Venlo",
+        "lat": 51.3704,
+        "lon": 6.1724,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Museum van Bommel van Dam",
+          "Renaissance Town Hall"
+        ],
+        "specialties": [
+          "Fresh Meuse asparagus",
+          "Spiced honey cake"
+        ],
+        "transport": "Cross-border rail gateway linking Eindhoven and Nijmegen with Düsseldorf.",
+        "lookupTerms": [
+          "Venlo",
+          "Museum van Bommel van Dam",
+          "Eindhoven",
+          "Nijmegen",
+          "Düsseldorf"
+        ]
+      },
+      {
+        "name": "Valkenburg",
+        "lat": 50.8653,
+        "lon": 5.8322,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Valkenburg Castle Ruins",
+          "Velvet Cave"
+        ],
+        "specialties": [
+          "Mergelland white wines",
+          "Cave-aged abbey cheese"
+        ],
+        "transport": "Heuvellandlijn trains stop at the historic 1853 marlstone station, the oldest surviving in the country.",
+        "lookupTerms": [
+          "Valkenburg",
+          "Valkenburg Castle Ruins",
+          "Velvet Cave",
+          "Heuvellandlijn"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Limburg (Netherlands)",
+      "River Meuse",
+      "Sint Servaasbrug",
+      "Vrijthof Square",
+      "St Pietersberg Caves",
+      "St Pietersberg",
+      "Thorn White Village",
+      "Mergelland",
+      "Venlo",
+      "Roermond",
+      "Maastricht",
+      "Liège",
+      "Aachen",
+      "Heuvelland",
+      "Vaalserberg",
+      "De Maasduinen",
+      "Maasplassen",
+      "Maastricht University",
+      "Zuyd University of Applied Sciences",
+      "Heerlen",
+      "Sittard",
+      "Open University of the Netherlands"
+    ]
+  },
+  "NL-NB": {
+    "id": "NL-NB",
+    "name": "North Brabant",
+    "country": "Netherlands",
+    "localNames": [
+      {
+        "name": "Noord-Brabant",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "High-tech design hubs, medieval guild towns and Van Gogh countryside",
+    "landmark": {
+      "name": "St John's Cathedral",
+      "type": "cathedral",
+      "c1": "#d9ccb4",
+      "c2": "#6b7d8c",
+      "c3": "#c99c4a"
+    },
+    "attractions": [
+      "St John's Cathedral",
+      "Efteling Theme Park",
+      "Van Abbemuseum"
+    ],
+    "specialties": [
+      "Bossche bol chocolate choux",
+      "Worstenbroodje sausage rolls",
+      "Trappist La Trappe ale"
+    ],
+    "transport": "Eindhoven Airport and frequent NS intercity rail connect 's-Hertogenbosch, Eindhoven, Tilburg and Breda with Rotterdam and Antwerp.",
+    "landscapes": [
+      {
+        "name": "De Loonse en Drunense Duinen",
+        "description": "Broad inland shifting-sand desert framed by pine woods north of Tilburg."
+      },
+      {
+        "name": "De Biesbosch",
+        "description": "Freshwater tidal maze of willow creeks, beaver lodges and reed islands along the southern delta."
+      },
+      {
+        "name": "Kempen Heathlands",
+        "description": "Quiet sandy woods, fens and cycling paths straddling the Belgian frontier."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Brainport innovation belt",
+        "description": "Semiconductor, photonics and industrial design cluster anchored around Eindhoven."
+      },
+      {
+        "name": "Sandy agricultural lowlands",
+        "description": "Productive livestock, nursery-tree and greenhouse farming across eastern North Brabant."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Eindhoven University of Technology",
+        "description": "Engineering and design research university powering the Brainport high-tech ecosystem."
+      },
+      {
+        "name": "Tilburg University",
+        "description": "Research university noted for economics, law, social sciences and data science."
+      },
+      {
+        "name": "Avans University of Applied Sciences",
+        "description": "Applied sciences university with major campuses in 's-Hertogenbosch, Breda and Tilburg."
+      }
+    ],
+    "cities": [
+      {
+        "name": "'s-Hertogenbosch",
+        "lat": 51.6978,
+        "lon": 5.3037,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "St John's Cathedral",
+          "Binnendieze Canal Cruises"
+        ],
+        "specialties": [
+          "Bossche bol chocolate choux",
+          "Herbal schrobbelèr liqueur"
+        ],
+        "transport": "Major NS rail crossroads linking Utrecht, Eindhoven, Tilburg and Nijmegen.",
+        "lookupTerms": [
+          "'s-Hertogenbosch",
+          "Binnendieze",
+          "Utrecht",
+          "Nijmegen"
+        ]
+      },
+      {
+        "name": "Eindhoven",
+        "lat": 51.4416,
+        "lon": 5.4697,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Van Abbemuseum",
+          "Philips Museum"
+        ],
+        "specialties": [
+          "Worstenbroodje sausage rolls",
+          "Small-batch city lagers"
+        ],
+        "transport": "Eindhoven Centraal and Eindhoven Airport connect the south with Dutch and European hubs.",
+        "lookupTerms": [
+          "Eindhoven",
+          "Philips Museum",
+          "Eindhoven Centraal"
+        ]
+      },
+      {
+        "name": "Breda",
+        "lat": 51.5719,
+        "lon": 4.7683,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Grote Kerk Breda",
+          "Begijnhof Courtyard"
+        ],
+        "specialties": [
+          "Spiced pepernoten",
+          "Orchard pear syrup"
+        ],
+        "transport": "High-speed HSL-Zuid trains call at Breda between Rotterdam and Antwerp.",
+        "lookupTerms": [
+          "Breda",
+          "Grote Kerk Breda",
+          "HSL-Zuid"
+        ]
+      },
+      {
+        "name": "Tilburg",
+        "lat": 51.5555,
+        "lon": 5.0913,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "TextielMuseum",
+          "De Pont Museum"
+        ],
+        "specialties": [
+          "Trappist La Trappe ale",
+          "Schrobbelèr herbal bitters"
+        ],
+        "transport": "Frequent intercity trains run along the Breda to Eindhoven rail corridor.",
+        "lookupTerms": [
+          "Tilburg",
+          "TextielMuseum",
+          "De Pont Museum"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "North Brabant",
+      "Van Gogh",
+      "St John's Cathedral",
+      "Efteling Theme Park",
+      "Van Abbemuseum",
+      "La Trappe",
+      "Eindhoven Airport",
+      "'s-Hertogenbosch",
+      "Eindhoven",
+      "Tilburg",
+      "Breda",
+      "Rotterdam",
+      "Antwerp",
+      "De Loonse en Drunense Duinen",
+      "De Biesbosch",
+      "Kempen Heathlands",
+      "Brainport",
+      "Eindhoven University of Technology",
+      "Tilburg University",
+      "Avans University of Applied Sciences"
+    ]
+  },
+  "NL-NH": {
+    "id": "NL-NH",
+    "name": "North Holland",
+    "country": "Netherlands",
+    "localNames": [
+      {
+        "name": "Noord-Holland",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "Golden Age canal rings, coastal bulb dunes and North Sea island skies",
+    "landmark": {
+      "name": "Amsterdam Canal Houses",
+      "type": "canal_houses",
+      "c1": "#b84a39",
+      "c2": "#3c5a72",
+      "c3": "#e8d9b8"
+    },
+    "attractions": [
+      "Rijksmuseum",
+      "Zaanse Schans",
+      "Teylers Museum"
+    ],
+    "specialties": [
+      "Edam waxed cheese",
+      "Stroopwafel caramel waffles",
+      "Alkmaar gouda wheels"
+    ],
+    "transport": "Amsterdam Airport Schiphol, Eurostar services and dense NS rail link Haarlem, Amsterdam, Alkmaar and Den Helder's Texel ferry.",
+    "landscapes": [
+      {
+        "name": "Texel Island",
+        "description": "Dunes, salt marshes and wide sandy beaches on the largest of the Dutch Wadden islands."
+      },
+      {
+        "name": "Zuid-Kennemerland",
+        "description": "Coastal lime-rich dunes and woodland estates sheltering Highland cattle west of Haarlem."
+      },
+      {
+        "name": "Beemster Polder",
+        "description": "Seventeenth-century geometric reclaimed polder inscribed as a UNESCO heritage landscape."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Flower-bulb fields",
+        "description": "Sandy coastal soils around Haarlem and Anna Paulowna producing tulips and hyacinths."
+      },
+      {
+        "name": "North Sea Canal corridor",
+        "description": "Deep-water maritime gateway connecting the Port of Amsterdam with the IJmuiden sea locks."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Amsterdam",
+        "description": "Historic research university spread across canal-side buildings and Amsterdam Science Park."
+      },
+      {
+        "name": "Vrije Universiteit Amsterdam",
+        "description": "Research university in Zuidas recognised for earth sciences, humanities and health."
+      },
+      {
+        "name": "Inholland University of Applied Sciences",
+        "description": "Campuses in Haarlem, Alkmaar and Amsterdam offering aviation, media and business degrees."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Haarlem",
+        "lat": 52.3874,
+        "lon": 4.6462,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Teylers Museum",
+          "Frans Hals Museum"
+        ],
+        "specialties": [
+          "Jopen craft beer",
+          "Haarlemse halletjes biscuits"
+        ],
+        "transport": "Direct NS trains reach Amsterdam Centraal in fifteen minutes and Zandvoort beach in ten.",
+        "lookupTerms": [
+          "Haarlem",
+          "Frans Hals Museum",
+          "Amsterdam Centraal",
+          "Zandvoort"
+        ]
+      },
+      {
+        "name": "Amsterdam",
+        "lat": 52.3676,
+        "lon": 4.9041,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Rijksmuseum",
+          "Anne Frank House"
+        ],
+        "specialties": [
+          "Stroopwafel caramel waffles",
+          "Raw herring with onions"
+        ],
+        "transport": "Trams, metros, free IJ ferries and direct trains to Schiphol Airport serve the city centre.",
+        "lookupTerms": [
+          "Amsterdam",
+          "Anne Frank House",
+          "Schiphol Airport"
+        ]
+      },
+      {
+        "name": "Alkmaar",
+        "lat": 52.6324,
+        "lon": 4.7534,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Alkmaar Cheese Market",
+          "Stedelijk Museum Alkmaar"
+        ],
+        "specialties": [
+          "Alkmaar gouda wheels",
+          "Edam waxed cheese"
+        ],
+        "transport": "Frequent intercity trains run north from Amsterdam and Haarlem through Alkmaar.",
+        "lookupTerms": [
+          "Alkmaar",
+          "Alkmaar Cheese Market",
+          "Stedelijk Museum Alkmaar"
+        ]
+      },
+      {
+        "name": "Hoorn",
+        "lat": 52.6424,
+        "lon": 5.0602,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Westfries Museum",
+          "Hoofdtoren Harbour Tower"
+        ],
+        "specialties": [
+          "Hoornse broeder sweet bread",
+          "Smoked Markermeer eel"
+        ],
+        "transport": "Direct trains link the historic Zuiderzee harbour with Amsterdam and Enkhuizen.",
+        "lookupTerms": [
+          "Hoorn",
+          "Westfries Museum",
+          "Hoofdtoren Harbour Tower",
+          "Enkhuizen"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "North Holland",
+      "Amsterdam Canal Houses",
+      "Rijksmuseum",
+      "Zaanse Schans",
+      "Teylers Museum",
+      "Edam",
+      "Amsterdam Airport Schiphol",
+      "Eurostar",
+      "Haarlem",
+      "Amsterdam",
+      "Alkmaar",
+      "Den Helder",
+      "Texel Island",
+      "Zuid-Kennemerland",
+      "Beemster Polder",
+      "Anna Paulowna",
+      "North Sea Canal",
+      "Port of Amsterdam",
+      "IJmuiden",
+      "University of Amsterdam",
+      "Vrije Universiteit Amsterdam",
+      "Zuidas",
+      "Inholland University of Applied Sciences"
+    ]
+  },
+  "NL-OV": {
+    "id": "NL-OV",
+    "name": "Overijssel",
+    "country": "Netherlands",
+    "tagline": "Hanseatic river towns, thatched canal villages and wooded Twente estates",
+    "landmark": {
+      "name": "Sassenpoort",
+      "type": "city_gate",
+      "c1": "#b85c44",
+      "c2": "#506573",
+      "c3": "#d9c69e"
+    },
+    "attractions": [
+      "Giethoorn Canals",
+      "Sassenpoort",
+      "De Sallandse Heuvelrug"
+    ],
+    "specialties": [
+      "Deventer spiced honey cake",
+      "Zwolle bluefinger biscuits",
+      "Twente krentenwegge fruit loaf"
+    ],
+    "transport": "Zwolle is the primary rail hub of the north-eastern Netherlands, linking Deventer, Kampen and Enschede with Amsterdam and Germany.",
+    "landscapes": [
+      {
+        "name": "Weerribben-Wieden",
+        "description": "Expansive lowland fen marshland of reed beds, peat canals and otter habitats."
+      },
+      {
+        "name": "Sallandse Heuvelrug",
+        "description": "Glacial moraine ridge carpeted in heathland and pine forests between Zwolle and Twente."
+      },
+      {
+        "name": "IJssel Valley",
+        "description": "Winding river floodplains flanked by medieval Hanseatic skylines and brick farmsteads."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Salt caverns",
+        "description": "Subterranean Zechstein rock-salt strata around Hengelo supporting Dutch chemical manufacturing."
+      },
+      {
+        "name": "Reed-marshland thatch",
+        "description": "Sustainably harvested Weerribben reeds used for traditional Dutch roof thatching."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Twente",
+        "description": "Campus university in Enschede pioneering nanotechnology, robotics and high-tech entrepreneurship."
+      },
+      {
+        "name": "Windesheim University of Applied Sciences",
+        "description": "Main campus in Zwolle offering journalism, education, healthcare and engineering."
+      },
+      {
+        "name": "Saxion University of Applied Sciences",
+        "description": "Applied sciences campuses in Enschede and Deventer focused on smart textiles and hospitality."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Zwolle",
+        "lat": 52.5168,
+        "lon": 6.083,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Sassenpoort",
+          "Museum de Fundatie"
+        ],
+        "specialties": [
+          "Zwolle bluefinger biscuits",
+          "Mustard soup"
+        ],
+        "transport": "Major NS rail junction radiating lines to Amsterdam, Groningen, Leeuwarden and Enschede.",
+        "lookupTerms": [
+          "Zwolle",
+          "Museum de Fundatie",
+          "Groningen",
+          "Leeuwarden"
+        ]
+      },
+      {
+        "name": "Deventer",
+        "lat": 52.255,
+        "lon": 6.1639,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Brink Square",
+          "Bergkwartier Historic Quarter"
+        ],
+        "specialties": [
+          "Deventer spiced honey cake",
+          "Local abbey beer"
+        ],
+        "transport": "Direct intercity trains on the Amsterdam to Berlin corridor cross the River IJssel here.",
+        "lookupTerms": [
+          "Deventer",
+          "Brink Square",
+          "Bergkwartier",
+          "River IJssel"
+        ]
+      },
+      {
+        "name": "Enschede",
+        "lat": 52.2215,
+        "lon": 6.8937,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Rijksmuseum Twenthe",
+          "Roombeek Cultural District"
+        ],
+        "specialties": [
+          "Twente krentenwegge fruit loaf",
+          "Grolsch pilsner"
+        ],
+        "transport": "Intercity trains terminate in Enschede with regional rail crossing east to Münster.",
+        "lookupTerms": [
+          "Enschede",
+          "Rijksmuseum Twenthe",
+          "Roombeek",
+          "Grolsch",
+          "Münster"
+        ]
+      },
+      {
+        "name": "Kampen",
+        "lat": 52.555,
+        "lon": 5.9111,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Koornmarktspoort",
+          "Old Town Wharf"
+        ],
+        "specialties": [
+          "Kamper steur spiced cake",
+          "IJssel river salmon"
+        ],
+        "transport": "Shuttle trains run along the Kamperlijntje from Zwolle, plus Hanzelijn trains at Kampen Zuid.",
+        "lookupTerms": [
+          "Kampen",
+          "Koornmarktspoort",
+          "Kamperlijntje",
+          "Hanzelijn"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Overijssel",
+      "Twente",
+      "Sassenpoort",
+      "Giethoorn Canals",
+      "De Sallandse Heuvelrug",
+      "Sallandse Heuvelrug",
+      "Deventer",
+      "Zwolle",
+      "Kampen",
+      "Enschede",
+      "Amsterdam",
+      "Weerribben-Wieden",
+      "IJssel Valley",
+      "Hengelo",
+      "University of Twente",
+      "Windesheim University of Applied Sciences",
+      "Saxion University of Applied Sciences"
+    ]
+  },
+  "NL-UT": {
+    "id": "NL-UT",
+    "name": "Utrecht",
+    "country": "Netherlands",
+    "tagline": "Sunken wharf canals, towering Gothic spires and wooded country estates",
+    "landmark": {
+      "name": "Dom Tower",
+      "type": "bell_tower",
+      "c1": "#b89c78",
+      "c2": "#587382",
+      "c3": "#4f855c"
+    },
+    "attractions": [
+      "Dom Tower",
+      "De Haar Castle",
+      "Railway Museum"
+    ],
+    "specialties": [
+      "Domtorentjes chocolates",
+      "Vocking dry-cured sausage",
+      "Amersfoort spiced rock cakes"
+    ],
+    "transport": "Utrecht Centraal is the busiest railway station in the Netherlands, linking Amersfoort and Woerden with every Dutch region.",
+    "landscapes": [
+      {
+        "name": "Utrechtse Heuvelrug",
+        "description": "Forested ice-age ridge dotted with nineteenth-century country houses and sandy trails."
+      },
+      {
+        "name": "Vecht River Estates",
+        "description": "Meandering waterway lined with seventeenth-century merchant villas and teahouses."
+      },
+      {
+        "name": "Groene Hart",
+        "description": "Open peat-meadow polders with willow-lined ditches stretching west past Woerden."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Central rail crossroads",
+        "description": "Strategic geographic position making the province the primary logistics and commuter hub of the Netherlands."
+      },
+      {
+        "name": "Peat-meadow dairy farms",
+        "description": "Historic Green Heart pastures producing farmhouse cheeses around Woerden and Montfoort."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Utrecht University",
+        "description": "Prestigious research university founded in 1636 spanning the historic city centre and Utrecht Science Park."
+      },
+      {
+        "name": "HU University of Applied Sciences Utrecht",
+        "description": "Large applied sciences university with campuses in Utrecht Science Park and Amersfoort."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Utrecht",
+        "lat": 52.0907,
+        "lon": 5.1214,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Dom Tower",
+          "Oudegracht Wharf Cellars"
+        ],
+        "specialties": [
+          "Domtorentjes chocolates",
+          "Vocking dry-cured sausage"
+        ],
+        "transport": "Utrecht Centraal connects direct trains to Schiphol Airport, Amsterdam, Rotterdam and Arnhem.",
+        "lookupTerms": [
+          "Utrecht",
+          "Oudegracht",
+          "Schiphol Airport",
+          "Amsterdam",
+          "Rotterdam",
+          "Arnhem"
+        ]
+      },
+      {
+        "name": "Amersfoort",
+        "lat": 52.1561,
+        "lon": 5.3878,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Koppelpoort Gate",
+          "Mondriaanhuis"
+        ],
+        "specialties": [
+          "Amersfoort spiced rock cakes",
+          "Local craft ales"
+        ],
+        "transport": "Key NS junction linking Utrecht and Amsterdam with Zwolle, Deventer and Enschede.",
+        "lookupTerms": [
+          "Amersfoort",
+          "Koppelpoort Gate",
+          "Mondriaanhuis",
+          "Zwolle",
+          "Deventer",
+          "Enschede"
+        ]
+      },
+      {
+        "name": "Woerden",
+        "lat": 52.0858,
+        "lon": 4.8833,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Woerden Castle",
+          "Cheese Warehouse"
+        ],
+        "specialties": [
+          "Boerenkaas farmhouse cheese",
+          "Green Heart apple juice"
+        ],
+        "transport": "Frequent trains connect Woerden directly with Utrecht, Leiden and The Hague.",
+        "lookupTerms": [
+          "Woerden",
+          "Woerden Castle",
+          "Leiden",
+          "The Hague"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Utrecht",
+      "Dom Tower",
+      "De Haar Castle",
+      "Railway Museum",
+      "Utrecht Centraal",
+      "Amersfoort",
+      "Woerden",
+      "Utrechtse Heuvelrug",
+      "Vecht River Estates",
+      "Groene Hart",
+      "Montfoort",
+      "Utrecht University",
+      "Utrecht Science Park",
+      "HU University of Applied Sciences Utrecht"
+    ]
+  },
+  "NL-ZE": {
+    "id": "NL-ZE",
+    "name": "Zeeland",
+    "country": "Netherlands",
+    "tagline": "Monumental storm-surge barriers, historic island towns and wide North Sea beaches",
+    "landmark": {
+      "name": "Oosterscheldekering",
+      "type": "storm_barrier",
+      "c1": "#aeb8bd",
+      "c2": "#3b7ea1",
+      "c3": "#d99e43"
+    },
+    "attractions": [
+      "Oosterscheldekering",
+      "Deltapark Neeltje Jans",
+      "Middelburg Abbey"
+    ],
+    "specialties": [
+      "Zeeuwse bolus cinnamon swirl",
+      "Yerseke mussels",
+      "Oosterschelde flat oysters"
+    ],
+    "transport": "NS trains run across Zuid-Beveland and Walcheren to Goes, Middelburg and Vlissingen, paired with the Westerschelde foot-ferry and Delta Works causeways.",
+    "landscapes": [
+      {
+        "name": "Oosterschelde",
+        "description": "Tidal estuary national park sheltering harbour seals, porpoises and vibrant marine reefs."
+      },
+      {
+        "name": "Walcheren Dunes",
+        "description": "Sun-drenched sandy beaches and high coastal dunes protecting historic villages like Domburg."
+      },
+      {
+        "name": "Verdronken Land van Saeftinghe",
+        "description": "Vast brackish tidal salt marsh traversed by muddy creeks on the Flemish border."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Estuarine shellfisheries",
+        "description": "Clean tidal waters around Yerseke cultivating renowned mussels, oysters and coastal samphire."
+      },
+      {
+        "name": "Delta coastal engineering",
+        "description": "Storm-surge barriers and offshore wind farms around Borssele protecting and powering the coast."
+      }
+    ],
+    "universities": [
+      {
+        "name": "HZ University of Applied Sciences",
+        "description": "Campuses in Vlissingen and Middelburg specialising in water management, maritime logistics and chemistry."
+      },
+      {
+        "name": "University College Roosevelt",
+        "description": "International liberal arts and sciences honours college set in Middelburg's historic town hall."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Middelburg",
+        "lat": 51.4988,
+        "lon": 3.611,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Middelburg Abbey",
+          "Late Gothic Town Hall"
+        ],
+        "specialties": [
+          "Zeeuwse bolus cinnamon swirl",
+          "Boterbabbelaars butterscotch"
+        ],
+        "transport": "Direct NS trains link Middelburg with Rotterdam, Roosendaal and Vlissingen.",
+        "lookupTerms": [
+          "Middelburg",
+          "Rotterdam",
+          "Roosendaal"
+        ]
+      },
+      {
+        "name": "Vlissingen",
+        "lat": 51.4425,
+        "lon": 3.5736,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Zeeuws Maritiem muZEEum",
+          "Boulevard Bankert"
+        ],
+        "specialties": [
+          "North Sea sole",
+          "Oosterschelde flat oysters"
+        ],
+        "transport": "Rail terminus beside the Westerschelde bicycle and passenger ferry to Breskens.",
+        "lookupTerms": [
+          "Vlissingen",
+          "Zeeuws Maritiem muZEEum",
+          "Boulevard Bankert",
+          "Breskens"
+        ]
+      },
+      {
+        "name": "Zierikzee",
+        "lat": 51.6497,
+        "lon": 3.9164,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Sint-Lievensmonstertoren",
+          "Noordhavenpoort"
+        ],
+        "specialties": [
+          "Yerseke mussels",
+          "Salted coastal samphire"
+        ],
+        "transport": "Express buses cross the Zeeland Bridge and Brouwersdam linking Rotterdam and Goes.",
+        "lookupTerms": [
+          "Zierikzee",
+          "Sint-Lievensmonstertoren",
+          "Noordhavenpoort",
+          "Zeeland Bridge",
+          "Brouwersdam"
+        ]
+      },
+      {
+        "name": "Goes",
+        "lat": 51.5042,
+        "lon": 3.8911,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Grote Markt",
+          "Old Town Harbour"
+        ],
+        "specialties": [
+          "Blackcurrant liqueur",
+          "Orchard pear pastries"
+        ],
+        "transport": "Central Zuid-Beveland rail stop on the mainline between Roosendaal and Vlissingen.",
+        "lookupTerms": [
+          "Goes",
+          "Roosendaal"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Zeeland",
+      "Oosterscheldekering",
+      "Deltapark Neeltje Jans",
+      "Middelburg Abbey",
+      "Yerseke",
+      "Oosterschelde",
+      "Zuid-Beveland",
+      "Walcheren",
+      "Goes",
+      "Middelburg",
+      "Vlissingen",
+      "Westerschelde",
+      "Delta Works",
+      "Domburg",
+      "Verdronken Land van Saeftinghe",
+      "Borssele",
+      "HZ University of Applied Sciences",
+      "University College Roosevelt"
+    ]
+  },
+  "NL-ZH": {
+    "id": "NL-ZH",
+    "name": "South Holland",
+    "country": "Netherlands",
+    "localNames": [
+      {
+        "name": "Zuid-Holland",
+        "lang": "nl"
+      }
+    ],
+    "tagline": "UNESCO polder windmills, international courts and Europe's busiest seaport",
+    "landmark": {
+      "name": "Kinderdijk Windmills",
+      "type": "kinderdijk_windmills",
+      "c1": "#6b5442",
+      "c2": "#e8dec8",
+      "c3": "#4a87ab"
+    },
+    "attractions": [
+      "Kinderdijk Windmills",
+      "Mauritshuis",
+      "Keukenhof Gardens"
+    ],
+    "specialties": [
+      "Gouda aged cheese",
+      "Delftware blue pottery",
+      "Leiden hutspot stew"
+    ],
+    "transport": "High-speed Eurostar and NS trains link Rotterdam Centraal, The Hague, Delft and Leiden, supported by trams, Rotterdam Metro and Waterbus ferries.",
+    "landscapes": [
+      {
+        "name": "Kinderdijk Polders",
+        "description": "Nineteen eighteenth-century drainage windmills lining reed-fringed canals in the Alblasserwaard."
+      },
+      {
+        "name": "Bollenstreek",
+        "description": "Colourful spring stretches of tulips, daffodils and crocuses north of Leiden around Lisse."
+      },
+      {
+        "name": "Scheveningen Coast",
+        "description": "Broad sandy North Sea shoreline backed by coastal dunes and a historic pier."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Port of Rotterdam",
+        "description": "Deep-water maritime gateway handling European container freight, green hydrogen and offshore logistics."
+      },
+      {
+        "name": "Westland glasshouses",
+        "description": "High-tech geothermal greenhouse district cultivating tomatoes, peppers and cut flowers year-round."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Leiden University",
+        "description": "Founded in 1575 as the oldest university in the Netherlands, with faculties in Leiden and The Hague."
+      },
+      {
+        "name": "Delft University of Technology",
+        "description": "Leading technical university renowned for hydraulic engineering, aerospace and industrial design."
+      },
+      {
+        "name": "Erasmus University Rotterdam",
+        "description": "International research university focused on economics, maritime management and medicine."
+      }
+    ],
+    "cities": [
+      {
+        "name": "The Hague",
+        "localNames": [
+          {
+            "name": "Den Haag",
+            "lang": "nl"
+          }
+        ],
+        "lat": 52.0705,
+        "lon": 4.3007,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Mauritshuis",
+          "Peace Palace"
+        ],
+        "specialties": [
+          "Haagse hopjes coffee sweets",
+          "Scheveningen new herring"
+        ],
+        "transport": "Direct trains from Den Haag Centraal and Hollands Spoor meet trams running to Scheveningen beach.",
+        "lookupTerms": [
+          "The Hague",
+          "Peace Palace",
+          "Den Haag Centraal",
+          "Scheveningen"
+        ]
+      },
+      {
+        "name": "Rotterdam",
+        "lat": 51.9244,
+        "lon": 4.4777,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Markthal",
+          "Erasmus Bridge"
+        ],
+        "specialties": [
+          "Kapsalon street platter",
+          "Artisan harbour coffee"
+        ],
+        "transport": "Eurostar and intercity rail call at Rotterdam Centraal, paired with metro lines and Kinderdijk Waterbus.",
+        "lookupTerms": [
+          "Rotterdam",
+          "Markthal",
+          "Erasmus Bridge",
+          "Kinderdijk"
+        ]
+      },
+      {
+        "name": "Delft",
+        "lat": 52.0116,
+        "lon": 4.3571,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Nieuwe Kerk",
+          "Royal Delft Factory"
+        ],
+        "specialties": [
+          "Delftware blue pottery",
+          "Stadsbrouwerij abbey beer"
+        ],
+        "transport": "Frequent trains between Rotterdam and The Hague stop steps from the historic canals.",
+        "lookupTerms": [
+          "Delft",
+          "Nieuwe Kerk",
+          "Royal Delft Factory",
+          "Rotterdam"
+        ]
+      },
+      {
+        "name": "Leiden",
+        "lat": 52.1601,
+        "lon": 4.497,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Hortus Botanicus",
+          "Rijksmuseum van Oudheden"
+        ],
+        "specialties": [
+          "Leiden hutspot stew",
+          "Cumin-spiced Leidse cheese"
+        ],
+        "transport": "Major NS hub linking Schiphol Airport, Haarlem, The Hague and Utrecht.",
+        "lookupTerms": [
+          "Leiden",
+          "Hortus Botanicus",
+          "Rijksmuseum van Oudheden",
+          "Schiphol Airport",
+          "Haarlem",
+          "Utrecht"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "South Holland",
+      "Kinderdijk Windmills",
+      "Mauritshuis",
+      "Keukenhof Gardens",
+      "Gouda",
+      "Leiden",
+      "Eurostar",
+      "Rotterdam Centraal",
+      "The Hague",
+      "Delft",
+      "Rotterdam Metro",
+      "Waterbus",
+      "Kinderdijk Polders",
+      "Alblasserwaard",
+      "Bollenstreek",
+      "Lisse",
+      "Scheveningen Coast",
+      "Port of Rotterdam",
+      "Westland",
+      "Leiden University",
+      "Delft University of Technology",
+      "Erasmus University Rotterdam"
     ]
   }
 }
