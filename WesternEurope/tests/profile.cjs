@@ -2,8 +2,15 @@ const assert = require('node:assert/strict');
 const offline = require('./offline.cjs');
 const { checkLinks, checkLookup } = require('../../tests/lookup.cjs');
 
-const EXPECTED_IDS = ['IE-C', 'IE-L', 'IE-M', 'IE-U', 'LU', 'MC'];
-const MAIN_CITY_IDS = new Set(['IE-C', 'IE-L', 'IE-M', 'IE-U']);
+const EXPECTED_IDS = [
+  'GB-EE', 'GB-EMD', 'GB-LND', 'GB-NEE', 'GB-NIR', 'GB-NWE',
+  'GB-SCT', 'GB-SEE', 'GB-SWE', 'GB-WLS', 'GB-WMD', 'GB-YTH',
+  'IE-C', 'IE-L', 'IE-M', 'IE-U', 'LU', 'MC',
+];
+const MAIN_CITY_IDS = new Set([
+  'GB-EE', 'GB-EMD', 'GB-NEE', 'GB-NWE', 'GB-SEE', 'GB-SWE', 'GB-WMD', 'GB-YTH',
+  'IE-C', 'IE-L', 'IE-M', 'IE-U',
+]);
 const TAB_NAMES = [
   'Attractions',
   'Specialties',
@@ -69,6 +76,13 @@ offline(async ({ newPage, url }) => {
     // 3D Landmark badge populated from profile data
     const lmText = await profile.locator('#state-landmark').innerText();
     assert.ok(lmText.includes(dest.landmark.name), `${dest.id}: missing landmark badge`);
+    if (dest.id === 'GB-LND') {
+      assert.equal(dest.landmark.type, 'big_ben', 'London must use dedicated big_ben landmark drawing type');
+      assert.ok(lmText.includes('Big Ben'), 'London landmark badge must show Big Ben');
+    }
+    if (dest.id === 'GB-NIR') {
+      assert.ok(dest.cities.some(c => c.name === 'Derry/Londonderry'), 'Northern Ireland must include Derry/Londonderry');
+    }
 
     // No links inside buttons or tabs
     assert.equal(await profile.locator('button a, [role=tab] a').count(), 0);
@@ -278,5 +292,5 @@ offline(async ({ newPage, url }) => {
   assert.ok(await profile.isHidden());
   assert.equal(await page.locator('#markers [role=button]').count(), 0);
 
-  console.log('Profile suite OK: all 6 profiles, local names, tabs, postcards, cities, lookup links, selection & fallback passed.');
+  console.log(`Profile suite OK: all ${populated.length} profiles, local names, tabs, postcards, cities, lookup links, selection & fallback passed.`);
 });
