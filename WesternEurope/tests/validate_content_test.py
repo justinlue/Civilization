@@ -662,8 +662,89 @@ class ValidateContentTest(unittest.TestCase):
     def test_checked_in_destinations_json_passes_partial_validation(self):
         checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
         report = validate(checked_in, allow_partial=True)
-        self.assertEqual(report["validated"], ["IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC"])
-        self.assertEqual(len(report["missing"]), 48)
+        expected_ids = sorted([
+            "IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC",
+            "NL-DR", "NL-FL", "NL-FR", "NL-GE", "NL-GR", "NL-LI",
+            "NL-NB", "NL-NH", "NL-OV", "NL-UT", "NL-ZE", "NL-ZH",
+            "BE-BRU", "BE-VAN", "BE-VBR", "BE-VLI", "BE-VOV", "BE-VWV",
+            "BE-WBR", "BE-WHT", "BE-WLG", "BE-WLX", "BE-WNA",
+        ])
+        self.assertEqual(report["validated"], expected_ids)
+        self.assertEqual(len(report["missing"]), 25)
+
+    def test_netherlands_and_belgium_capitals_disambiguation_and_landmarks(self):
+        checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
+
+        # Exact official Capitals for all 12 Dutch and 11 Belgian Destinations
+        expected_capitals = {
+            "NL-DR": "Assen",
+            "NL-FL": "Lelystad",
+            "NL-FR": "Leeuwarden",
+            "NL-GE": "Arnhem",
+            "NL-GR": "Groningen",
+            "NL-LI": "Maastricht",
+            "NL-NB": "'s-Hertogenbosch",
+            "NL-NH": "Haarlem",
+            "NL-OV": "Zwolle",
+            "NL-UT": "Utrecht",
+            "NL-ZE": "Middelburg",
+            "NL-ZH": "The Hague",
+            "BE-VAN": "Antwerp",
+            "BE-BRU": "Brussels",
+            "BE-VOV": "Ghent",
+            "BE-VBR": "Leuven",
+            "BE-WHT": "Mons",
+            "BE-WLG": "Liège",
+            "BE-VLI": "Hasselt",
+            "BE-WLX": "Arlon",
+            "BE-WNA": "Namur",
+            "BE-WBR": "Wavre",
+            "BE-VWV": "Bruges",
+        }
+        for code, expected_cap in expected_capitals.items():
+            self.assertIn(code, checked_in, f"Missing profile for {code}")
+            caps = [c["name"] for c in checked_in[code]["cities"] if c["capital"]]
+            self.assertEqual(caps, [expected_cap], f"{code}: wrong capital")
+
+        # Amsterdam and Rotterdam are Popular cities, NOT capitals
+        nh_cities = {c["name"]: c for c in checked_in["NL-NH"]["cities"]}
+        self.assertIn("Amsterdam", nh_cities)
+        self.assertFalse(nh_cities["Amsterdam"]["capital"])
+        zh_cities = {c["name"]: c for c in checked_in["NL-ZH"]["cities"]}
+        self.assertIn("Rotterdam", zh_cities)
+        self.assertFalse(zh_cities["Rotterdam"]["capital"])
+
+        # Country-qualified names used everywhere for the two Limburgs and Belgian Luxembourg
+        qualified = {
+            "NL-LI": ("Limburg (Netherlands)", "Limburg"),
+            "BE-VLI": ("Limburg (Belgium)", "Limburg"),
+            "BE-WLX": ("Luxembourg (Belgium)", "Luxembourg"),
+        }
+        for code, (full_name, bare) in qualified.items():
+            dest = checked_in[code]
+            self.assertEqual(dest["name"], full_name)
+            self.assertIn(full_name, dest["lookupTerms"])
+            self.assertNotIn(bare, dest["lookupTerms"])
+
+        # Dedicated landmark drawing types for Brussels (Atomium) and South Holland (Kinderdijk)
+        self.assertEqual(checked_in["BE-BRU"]["landmark"]["type"], "atomium")
+        self.assertIn("Atomium", checked_in["BE-BRU"]["landmark"]["name"])
+        self.assertEqual(checked_in["NL-ZH"]["landmark"]["type"], "kinderdijk_windmills")
+        self.assertIn("Kinderdijk", checked_in["NL-ZH"]["landmark"]["name"])
+
+        # Spot-check official Local names
+        self.assertEqual(checked_in["NL-FR"]["localNames"], [{"name": "Fryslân", "lang": "fy"}])
+        self.assertEqual(
+            checked_in["BE-BRU"]["localNames"],
+            [{"name": "Bruxelles", "lang": "fr"}, {"name": "Brussel", "lang": "nl"}],
+        )
+        self.assertEqual(checked_in["NL-NH"]["localNames"], [{"name": "Noord-Holland", "lang": "nl"}])
+        self.assertEqual(checked_in["NL-ZH"]["localNames"], [{"name": "Zuid-Holland", "lang": "nl"}])
+        self.assertEqual(zh_cities["The Hague"]["localNames"], [{"name": "Den Haag", "lang": "nl"}])
+        self.assertEqual(checked_in["BE-VOV"]["localNames"], [{"name": "Oost-Vlaanderen", "lang": "nl"}])
+        self.assertEqual(checked_in["BE-VWV"]["localNames"], [{"name": "West-Vlaanderen", "lang": "nl"}])
+        self.assertEqual(checked_in["BE-VBR"]["localNames"], [{"name": "Vlaams-Brabant", "lang": "nl"}])
+        self.assertEqual(checked_in["BE-WBR"]["localNames"], [{"name": "Brabant wallon", "lang": "fr"}])
 
     def test_cli_reports_missing_destinations(self):
         with tempfile.TemporaryDirectory() as tmp:

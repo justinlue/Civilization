@@ -2,7 +2,13 @@ const assert = require('node:assert/strict');
 const offline = require('./offline.cjs');
 const { checkLinks, checkLookup } = require('../../tests/lookup.cjs');
 
-const EXPECTED_IDS = ['IE-C', 'IE-L', 'IE-M', 'IE-U', 'LU', 'MC'];
+const EXPECTED_IDS = [
+  'BE-BRU', 'BE-VAN', 'BE-VBR', 'BE-VLI', 'BE-VOV', 'BE-VWV',
+  'BE-WBR', 'BE-WHT', 'BE-WLG', 'BE-WLX', 'BE-WNA',
+  'IE-C', 'IE-L', 'IE-M', 'IE-U', 'LU', 'MC',
+  'NL-DR', 'NL-FL', 'NL-FR', 'NL-GE', 'NL-GR', 'NL-LI',
+  'NL-NB', 'NL-NH', 'NL-OV', 'NL-UT', 'NL-ZE', 'NL-ZH',
+];
 const MAIN_CITY_IDS = new Set(['IE-C', 'IE-L', 'IE-M', 'IE-U']);
 const TAB_NAMES = [
   'Attractions',
@@ -174,8 +180,39 @@ offline(async ({ newPage, url }) => {
     assert.ok(await profile.isVisible(), `${dest.id}: profile should stay open after closing city card`);
   }
 
-  // Every Destination x Submenu postcard SVG is distinct (6 x 6 = 36)
+  // Every Destination x Submenu postcard SVG is distinct (29 x 6 = 174)
   assert.equal(art.size, populated.length * TAB_NAMES.length);
+
+  // Explicit Benelux verification: Country-qualified names, official Capitals & Local names
+  for (const [id, qualifiedName] of [
+    ['NL-LI', 'Limburg (Netherlands)'],
+    ['BE-VLI', 'Limburg (Belgium)'],
+    ['BE-WLX', 'Luxembourg (Belgium)'],
+  ]) {
+    await visit(id);
+    assert.equal(await profile.locator('#state-name').innerText(), qualifiedName);
+    const captionLink = entry.locator('p a').first();
+    assert.equal(await captionLink.innerText(), qualifiedName);
+  }
+  await visit('NL-NH');
+  const nhButtons = await profile.locator('#city-list button').allInnerTexts();
+  assert.ok(nhButtons.includes('★ Haarlem'), `North Holland must star Haarlem as Capital, got ${nhButtons}`);
+  assert.ok(nhButtons.includes('Amsterdam'), `North Holland must list Amsterdam as a non-capital Popular city, got ${nhButtons}`);
+  await visit('NL-ZH');
+  const zhButtons = await profile.locator('#city-list button').allInnerTexts();
+  assert.ok(zhButtons.includes('★ The Hague'), `South Holland must star The Hague as Capital, got ${zhButtons}`);
+  assert.ok(zhButtons.includes('Rotterdam'), `South Holland must list Rotterdam as a non-capital Popular city, got ${zhButtons}`);
+  await visit('BE-BRU');
+  assert.ok((await profile.locator('#state-landmark').innerText()).includes('Atomium'));
+  assert.deepEqual(
+    await profile.locator('#state-local-names span[lang]').evaluateAll(els => els.map(e => [e.lang, e.textContent])),
+    [['fr', 'Bruxelles'], ['nl', 'Brussel']]
+  );
+  await visit('NL-FR');
+  assert.deepEqual(
+    await profile.locator('#state-local-names span[lang]').evaluateAll(els => els.map(e => [e.lang, e.textContent])),
+    [['fy', 'Fryslân']]
+  );
 
   // Accented Lookup terms & Unicode word-boundary check through real UI rendering
   await visit('IE-C');
@@ -278,5 +315,5 @@ offline(async ({ newPage, url }) => {
   assert.ok(await profile.isHidden());
   assert.equal(await page.locator('#markers [role=button]').count(), 0);
 
-  console.log('Profile suite OK: all 6 profiles, local names, tabs, postcards, cities, lookup links, selection & fallback passed.');
+  console.log(`Profile suite OK: all ${populated.length} profiles, local names, tabs, postcards, cities, lookup links, selection & fallback passed.`);
 });
