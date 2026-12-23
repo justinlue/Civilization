@@ -662,8 +662,56 @@ class ValidateContentTest(unittest.TestCase):
     def test_checked_in_destinations_json_passes_partial_validation(self):
         checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
         report = validate(checked_in, allow_partial=True)
-        self.assertEqual(report["validated"], ["IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC"])
-        self.assertEqual(len(report["missing"]), 48)
+        expected_ids = sorted([
+            "IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC",
+            "FR-ARA", "FR-BFC", "FR-BRE", "FR-COR", "FR-CVL", "FR-GES",
+            "FR-HDF", "FR-IDF", "FR-NAQ", "FR-NOR", "FR-OCC", "FR-PAC", "FR-PDL",
+        ])
+        self.assertEqual(report["validated"], expected_ids)
+        self.assertEqual(len(report["missing"]), 35)
+
+    def test_france_destinations_meet_ticket_03_requirements(self):
+        checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
+        expected_prefectures = {
+            "FR-ARA": "Lyon",
+            "FR-BFC": "Dijon",
+            "FR-BRE": "Rennes",
+            "FR-CVL": "Orléans",
+            "FR-COR": "Ajaccio",
+            "FR-GES": "Strasbourg",
+            "FR-HDF": "Lille",
+            "FR-IDF": "Paris",
+            "FR-NOR": "Rouen",
+            "FR-NAQ": "Bordeaux",
+            "FR-OCC": "Toulouse",
+            "FR-PDL": "Nantes",
+            "FR-PAC": "Marseille",
+        }
+        expected_local_names = {
+            "FR-BRE": [{"name": "Bretagne", "lang": "fr"}],
+            "FR-COR": [{"name": "Corse", "lang": "fr"}],
+            "FR-NOR": [{"name": "Normandie", "lang": "fr"}],
+        }
+
+        landmark_types = set()
+        for code, capital in expected_prefectures.items():
+            self.assertIn(code, checked_in, f"Missing French destination {code}")
+            dest = checked_in[code]
+            self.assertEqual(dest["country"], "France")
+            caps = [c for c in dest["cities"] if c.get("capital")]
+            self.assertEqual([c["name"] for c in caps], [capital], f"{code}: wrong regional prefecture")
+            self.assertFalse(any(c.get("mainCity") for c in dest["cities"]), f"{code}: France uses capital, not mainCity")
+
+            if code in expected_local_names:
+                self.assertEqual(dest.get("localNames"), expected_local_names[code])
+            else:
+                self.assertNotIn("localNames", dest, f"{code}: omit localNames when French name matches English")
+
+            landmark_types.add(dest["landmark"]["type"])
+
+        self.assertEqual(checked_in["FR-IDF"]["landmark"]["name"], "Eiffel Tower")
+        self.assertEqual(checked_in["FR-IDF"]["landmark"]["type"], "eiffel_tower")
+        self.assertGreaterEqual(len(landmark_types), 8, "French landmarks should use varied drawing types")
 
     def test_cli_reports_missing_destinations(self):
         with tempfile.TemporaryDirectory() as tmp:
