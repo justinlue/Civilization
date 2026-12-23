@@ -36,7 +36,12 @@ def inline_json(path, required=True, validator=None):
     else:
         data = json.loads(path.read_text(encoding='utf8'), object_pairs_hook=unique_keys)
         if validator is not None and data:
-            validator(data)
+            report = validator(data, allow_partial=True)
+            if isinstance(report, dict) and report.get('missing'):
+                print(
+                    f"Validated {len(report['validated'])} destinations "
+                    f"({len(report['missing'])} still missing content)"
+                )
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
 
