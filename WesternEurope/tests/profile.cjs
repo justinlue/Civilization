@@ -3,6 +3,8 @@ const offline = require('./offline.cjs');
 const { checkLinks, checkLookup } = require('../../tests/lookup.cjs');
 
 const EXPECTED_IDS = [
+  'FR-ARA', 'FR-BFC', 'FR-BRE', 'FR-COR', 'FR-CVL', 'FR-GES',
+  'FR-HDF', 'FR-IDF', 'FR-NAQ', 'FR-NOR', 'FR-OCC', 'FR-PAC', 'FR-PDL',
   'GB-EE', 'GB-EMD', 'GB-LND', 'GB-NEE', 'GB-NIR', 'GB-NWE',
   'GB-SCT', 'GB-SEE', 'GB-SWE', 'GB-WLS', 'GB-WMD', 'GB-YTH',
   'IE-C', 'IE-L', 'IE-M', 'IE-U', 'LU', 'MC',
@@ -200,6 +202,16 @@ offline(async ({ newPage, url }) => {
     await accentedLink.getAttribute('href'),
     'https://www.google.com/search?q=' + encodeURIComponent('Iarnród Éireann')
   );
+  // French accented Lookup term & dedicated Eiffel Tower landmark in Île-de-France
+  await visit('FR-IDF');
+  await tabs.first().click();
+  assert.ok((await profile.locator('#state-landmark').innerText()).includes('Eiffel Tower'));
+  const idfLink = entry.getByRole('link', { name: /Île-de-France/ });
+  assert.ok((await idfLink.count()) >= 1, 'Accented Lookup term Île-de-France must link');
+  assert.equal(
+    await idfLink.first().getAttribute('href'),
+    'https://www.google.com/search?q=' + encodeURIComponent('Île-de-France')
+  );
   // Prove Unicode word boundaries recognise accented letters as word characters in rendered DOM
   const unicodePage = await newPage({ viewport: { width: 1280, height: 800 } });
   await unicodePage.goto(url);
@@ -272,12 +284,18 @@ offline(async ({ newPage, url }) => {
   assert.equal(await tabs.first().evaluate(el => getComputedStyle(el).userSelect), 'none');
   assert.equal(await entry.locator('svg').evaluate(el => getComputedStyle(el).userSelect), 'none');
 
-  // Graceful fallback for an unpopulated Destination (before Tickets 03-05 land)
-  await visit('FR-BRE');
-  assert.ok(await profile.isVisible(), 'Fallback profile should open cleanly for unpopulated destination');
-  assert.equal(await profile.locator('#state-name').innerText(), 'Brittany');
-  assert.equal(await page.locator('#markers [role=button]').count(), 0);
-  assert.ok((await entry.innerText()).includes('Brittany'));
+  // Graceful fallback for an unpopulated Destination (before remaining content tickets land)
+  const unpopulated = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('#land .state')].find(p => !profiles[p.dataset.id]);
+    return el ? { id: el.dataset.id, name: el.getAttribute('aria-label') } : null;
+  });
+  if (unpopulated) {
+    await visit(unpopulated.id);
+    assert.ok(await profile.isVisible(), 'Fallback profile should open cleanly for unpopulated destination');
+    assert.equal(await profile.locator('#state-name').innerText(), unpopulated.name);
+    assert.equal(await page.locator('#markers [role=button]').count(), 0);
+    assert.ok((await entry.innerText()).includes(unpopulated.name));
+  }
 
   // Mobile bottom sheet + Monaco Inset pins tappable
   await page.setViewportSize({ width: 375, height: 700 });
