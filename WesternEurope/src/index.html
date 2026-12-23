@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western Europe Tour • Seven Countries</title>
+<style>
+:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;background:#d6f4f7 radial-gradient(#9cd9de80 1.1px,transparent 1.2px) 0 0/16px 16px}
+button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
+#hud{height:68px;position:relative;z-index:10;background:var(--paper);border-bottom:3px solid;display:flex;align-items:center;padding:0 18px;gap:12px}
+#brand{margin:0 auto 0 0;line-height:.94;white-space:nowrap;font-size:28px;font-weight:1000;font-style:italic;letter-spacing:-1px}
+#brand b{color:#df4543}
+#brand small{display:block;margin:5px 0 0 3px;font:800 10px system-ui;letter-spacing:2px}
+#map{position:absolute;inset:68px 0 0;width:100%;height:calc(100% - 68px);touch-action:none;user-select:none;cursor:grab}
+#legend{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;max-width:calc(100vw - 140px);padding:8px 16px;font-size:13px;z-index:6}
+#legend,#controls{background:var(--paper);border:2px solid;border-radius:20px;font-weight:750;box-shadow:0 3px var(--ink)}
+#legend span{white-space:nowrap}
+#legend i{display:inline-block;vertical-align:-2px;width:13px;height:13px;margin-right:5px;border:1.5px solid var(--ink);border-radius:50%}
+.state{stroke:#31566b;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill-rule:evenodd;cursor:pointer}
+.state[aria-pressed=true]{fill:#fff3a7;stroke:#c63940;stroke-width:2.8}
+.state.hot,.state:focus-visible{stroke:#132e4a;stroke-width:2.8;filter:brightness(1.08);outline:0}
+#frames rect{fill:#f2ffff;stroke:#428498;stroke-width:1.8;vector-effect:non-scaling-stroke}
+#frames line{stroke:#428498;stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+#frames circle{fill:#df4543;stroke:var(--paper);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+#labels text{font-weight:850;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fffdf4e6;stroke-linejoin:round;cursor:pointer}
+#labels line{stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+#relief-3d,#landmark-3d{pointer-events:none}
+#controls{position:fixed;right:16px;bottom:17px;display:grid;overflow:hidden;border-radius:15px;z-index:6}
+#controls button{background:none;border:0;width:42px;height:42px;font-size:24px}
+#controls button:hover{background:var(--gold)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;white-space:pre-line;box-shadow:0 4px 12px #15365640}
+body.profile-open #controls{right:calc(var(--panel-width) + var(--panel-gap) + 22px)}
+body.profile-open #legend{display:none}
+@media(max-width:760px){
+  #hud{padding:0 7px;gap:5px}
+  #brand{font-size:18px}
+  #brand small{display:none}
+  #legend{left:8px;right:56px;transform:none;width:auto;max-width:none;bottom:8px;font-size:11px;gap:4px 9px;padding:6px 10px}
+  #legend i{width:10px;height:10px;margin-right:3px}
+  #controls{right:6px;bottom:56px}
+  body.profile-open #controls{right:6px;bottom:calc(var(--sheet-height) + 1vh)}
+}
+</style>
+<body>
+<header id="hud"><h1 id="brand"><b>WESTERN EUROPE</b> TOUR<small>SEVEN COUNTRIES</small></h1></header>
+<svg id="map" aria-label="Western Europe map">
+  <g id="pan">
+    <g id="frames"></g>
+    <g id="land"></g>
+    <g id="relief-3d" aria-hidden="true"></g>
+    <g id="labels" aria-hidden="true"></g>
+    <g id="landmark-3d" aria-hidden="true"></g>
+    <g id="markers"></g>
+  </g>
+</svg>
+<div id="legend" aria-label="Country colour legend"></div>
+<div id="tip" role="tooltip" hidden></div>
+<nav id="controls" aria-label="Map controls">
+  <button type="button" aria-label="Zoom in">+</button>
+  <button type="button" aria-label="Zoom out">−</button>
+  <button type="button" aria-label="Reset view">⌂</button>
+</nav><!--content-->
+<script>
+(() => {
+  const states = /*geometry*/;
+  const colors = {
+    'France': '#9bc8f7',
+    'Netherlands': '#ffb37c',
+    'Belgium': '#ffd66b',
+    'Luxembourg': '#d7a6f7',
+    'United Kingdom': '#ff9e96',
+    'Ireland': '#80dba8',
+    'Monaco': '#f79ac4',
+  };
+  const get = id => document.getElementById(id);
+  function draw(parent, tag, attrs, text = '') {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const key in attrs) el.setAttribute(key, attrs[key]);
+    if (text) el.textContent = text;
+    get(parent).append(el);
+    return el;
+  }
+  for (const [country, color] of Object.entries(colors)) {
+    get('legend').insertAdjacentHTML('beforeend',
+      '<span><i style="background:' + color + '"></i>' + country + '</span>');
+  }
+
+  const merc = lat => Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI;
+  // Each view maps [west, north, lonWidth, offsetX, offsetY, sizeFactor] onto a shared
+  // tall Web Mercator canvas (1072 x 1585). Prime meridian crosses 0 deg directly.
+  const views = {
+    main: [-10.8, 61.1, 20.6, 0, 0, 1],
+    MC: [7.405, 43.755, 0.040, 932, 1182, 0.092],
+  };
+  const FULL_BOX = { x: 0, y: 0, width: 1072, height: 1585 };
+
+  function project(id, lat, lon) {
+    const [west, north, width, x, y, size] = views[id] || views.main;
+    const k = 1000 / width * size;
+    return [x + (lon - west) * k, y + (merc(north) - merc(lat)) * k];
+  }
+
+  // Monaco Inset frame linked by a dashed leader line to Monaco's true position on the Main map.
+  const insetRect = { x: 904, y: 1170, width: 152, height: 148, rx: 14 };
+  const [mcTrueX, mcTrueY] = project('main', 43.7384, 7.4246);
+  draw('frames', 'line', { x1: mcTrueX.toFixed(2), y1: mcTrueY.toFixed(2), x2: insetRect.x + 18, y2: insetRect.y + insetRect.height });
+  draw('frames', 'circle', { cx: mcTrueX.toFixed(2), cy: mcTrueY.toFixed(2), r: 4.5 });
+  draw('frames', 'rect', insetRect);
+
+  // Offset label position for Brussels (clean North Sea pocket with a leader line).
+  const callouts = {
+    'BE-BRU': [640, 814],
+    'MC': [insetRect.x + insetRect.width / 2, insetRect.y + insetRect.height - 15],
+  };
+
+  const paths = {};
+  const centers = {};
+  const labelEntries = [];
+  const brusselsLine = { el: null };
+
+  // Draw Brussels after Flemish Brabant so its outline sits cleanly on top at every zoom.
+  const orderedIds = Object.keys(states).sort((a, b) => (a === 'BE-BRU') - (b === 'BE-BRU'));
+  for (const id of orderedIds) {
+    const { name, country, short, minZoom, labelAnchor, rings } = states[id];
+    const polygons = rings.map(r => r.map(([lon, lat]) => project(id, lat, lon)));
+    const d = polygons.map(r => 'M' + r.map(([x, y]) => x.toFixed(2) + ',' + y.toFixed(2)).join(' ') + 'Z').join('');
+    paths[id] = draw('land', 'path', {
+      d,
+      class: 'state',
+      'data-id': id,
+      'data-country': country,
+      'aria-label': name,
+      role: 'button',
+      tabindex: 0,
+      'aria-pressed': 'false',
+      fill: colors[country],
+    });
+    const center = centers[id] = project(id, labelAnchor[1], labelAnchor[0]);
+    const [lx, ly] = callouts[id] || center;
+    let line = null;
+    if (id === 'BE-BRU') {
+      line = draw('labels', 'line', {
+        x1: center[0].toFixed(2),
+        y1: center[1].toFixed(2),
+        x2: (lx + 18).toFixed(2),
+        y2: (ly + 6).toFixed(2),
+        'data-id': id,
+      });
+      brusselsLine.el = line;
+    }
+    const textEl = draw('labels', 'text', {
+      x: lx.toFixed(2),
+      y: ly.toFixed(2),
+      'data-id': id,
+      'data-min-zoom': String(minZoom),
+    }, short);
+    labelEntries.push({
+      id,
+      text: short,
+      x: lx,
+      y: ly,
+      minZoom,
+      priority: id === 'BE-BRU' || id === 'MC' ? 0 : minZoom,
+      el: textEl,
+      line,
+    });
+  }
+  labelEntries.sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
+
+  const map = get('map');
+  const tip = get('tip');
+  const emit = (name, detail) => window.dispatchEvent(new CustomEvent('tour:' + name, { detail }));
+  const detail = id => ({ id, name: states[id]?.name });
+  let camera, baseScale = 1, animation, selected, hovered, pendingClick;
+  window.tour = {
+    project,
+    select,
+    reset,
+    landmark: id => profiles[id]?.landmark,
+  };
+
+  function updateLabels({ x, y, k }) {
+    const relZoom = k / baseScale;
+    const screenFont = Math.max(10, Math.min(12.5, 10.4 + Math.log2(Math.max(1, relZoom)) * 0.6));
+    const svgFont = screenFont / k;
+    const svgStroke = 3.0 / k;
+    const placed = [];
+    for (const item of labelEntries) {
+      if (relZoom + 1e-6 < item.minZoom) {
+        item.el.style.display = 'none';
+        if (item.line) item.line.style.display = 'none';
+        continue;
+      }
+      const sx = x + item.x * k;
+      const sy = y + item.y * k;
+      const halfW = item.text.length * screenFont * 0.29 + 3;
+      const halfH = screenFont * 0.58 + 2;
+      let collides = false;
+      for (const box of placed) {
+        if (sx - halfW < box.r && sx + halfW > box.l && sy - halfH < box.b && sy + halfH > box.t) {
+          collides = true;
+          break;
+        }
+      }
+      if (collides) {
+        item.el.style.display = 'none';
+        if (item.line) item.line.style.display = 'none';
+        continue;
+      }
+      item.el.style.display = '';
+      item.el.setAttribute('font-size', svgFont.toFixed(3));
+      item.el.setAttribute('stroke-width', svgStroke.toFixed(3));
+      if (item.line) item.line.style.display = '';
+      placed.push({ l: sx - halfW, r: sx + halfW, t: sy - halfH, b: sy + halfH });
+    }
+  }
+
+  function render({ x, y, k }) {
+    camera = { x, y, k };
+    get('pan').setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + k + ')');
+    updateLabels(camera);
+    tour.scale = k;
+    emit('zoom', { scale: k });
+  }
+
+  function visibleArea() {
+    const panel = get('profile')?.getBoundingClientRect();
+    const sheet = panel?.width === map.clientWidth;
+    const width = panel?.width && !sheet ? panel.left : map.clientWidth;
+    const height = map.clientHeight - (sheet ? panel.height : panel?.width ? 0 : 54);
+    return { width, height };
+  }
+
+  let tabbing = false;
+  window.addEventListener('keydown', e => { tabbing = e.key === 'Tab'; });
+  window.addEventListener('keyup', () => { tabbing = false; });
+  map.addEventListener('focusin', ({ target }) => {
+    if (!tabbing || !target.matches('[role=button]')) return;
+    cancelAnimationFrame(animation);
+    const { width, height } = visibleArea();
+    const mapBox = map.getBoundingClientRect();
+    const box = target.getBoundingClientRect();
+    const left = box.left - mapBox.left;
+    const top = box.top - mapBox.top;
+    if (left >= 4 && top >= 4 && left + box.width <= width - 4 && top + box.height <= height - 4) return;
+    const ratio = Math.min(1, Math.max(1, width - 40) / box.width, Math.max(1, height - 40) / box.height);
+    render({
+      k: camera.k * ratio,
+      x: width / 2 + (camera.x - left - box.width / 2) * ratio,
+      y: height / 2 + (camera.y - top - box.height / 2) * ratio,
+    });
+  });
+
+  function frame(animate = true) {
+    cancelAnimationFrame(animation);
+    const { width, height } = visibleArea();
+    const fullK = Math.max(0.08, Math.min((width - 40) / FULL_BOX.width, (height - 40) / FULL_BOX.height));
+    baseScale = fullK;
+    const box = selected ? paths[selected].getBBox() : FULL_BOX;
+    const padding = selected ? 98 : 40;
+    const k = Math.max(0.08, Math.min(400, (width - padding) / box.width, (height - padding) / box.height));
+    const x = width / 2 - (box.x + box.width / 2) * k;
+    const y = height / 2 - (box.y + box.height / 2) * k;
+    if (!animate || !camera || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return render({ x, y, k });
+    }
+    const from = camera;
+    const start = performance.now();
+    function fly(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 450));
+      const mix = (a, b) => b + (a - b) * (1 - t) ** 3;
+      render({ x: mix(from.x, x), y: mix(from.y, y), k: mix(from.k, k) });
+      if (t < 1) animation = requestAnimationFrame(fly);
+    }
+    animation = requestAnimationFrame(fly);
+  }
+
+  function remember(key, id) {
+    try {
+      if (id) localStorage.setItem('western-europe-tour.' + key, id);
+      else localStorage.removeItem('western-europe-tour.' + key);
+    } catch { /* Storage may be disabled for local files. */ }
+  }
+  function recall(key) {
+    try {
+      const id = localStorage.getItem('western-europe-tour.' + key);
+      if (Object.hasOwn(paths, id)) return id;
+    } catch {}
+    return null;
+  }
+
+  function leadCityName(id) {
+    const profile = profiles[id];
+    const fromProfile = profile?.cities?.find(c => c.capital || c.mainCity)?.name;
+    return fromProfile || states[id]?.city || '';
+  }
+
+  function highlight(id) {
+    if (hovered === id) return;
+    paths[hovered]?.classList.remove('hot');
+    hovered = id;
+    remember('hovered', id);
+    tip.hidden = !id;
+    if (id) {
+      paths[id].classList.add('hot');
+      const city = leadCityName(id);
+      tip.textContent = states[id].name + (city ? ' · ' + city : '') +
+        (tour.hasStamp?.(id) ? '\n★ Stamped' : '\n☆ Unvisited');
+    }
+    emit('hover', detail(id));
+  }
+
+  function select(id) { openProfile(id, false); }
+  function openProfile(id, restoring) {
+    clearTimeout(pendingClick);
+    if (!Object.hasOwn(paths, id)) return;
+    highlight(null);
+    paths[selected]?.setAttribute('aria-pressed', 'false');
+    selected = id;
+    remember('selected', id);
+    paths[id].setAttribute('aria-pressed', 'true');
+    emit(restoring ? 'restore' : 'select', detail(id));
+    frame(!restoring);
+  }
+
+  function reset() {
+    clearTimeout(pendingClick);
+    highlight(null);
+    const previous = paths[selected];
+    paths[selected]?.setAttribute('aria-pressed', 'false');
+    selected = null;
+    remember('selected', null);
+    emit('reset', {});
+    frame();
+    previous?.focus({ preventScroll: true });
+  }
+
+  function targetId(e) {
+    return e.target.closest('.state,#labels text')?.dataset.id || null;
+  }
+
+  map.addEventListener('pointermove', e => {
+    if (e.buttons || e.pointerType === 'touch') return;
+    highlight(targetId(e));
+    placeTip(e.clientX, e.clientY);
+  });
+  function placeTip(x, y) {
+    tip.style.left = Math.max(0, Math.min(innerWidth - tip.offsetWidth - 8, x + 16)) + 'px';
+    tip.style.top = Math.min(innerHeight - tip.offsetHeight - 8, y + 17) + 'px';
+  }
+  map.addEventListener('pointerleave', () => highlight(null));
+  window.addEventListener('pointermove', e => {
+    if (hovered && !map.contains(e.target)) highlight(null);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const focus = recall('selected');
+    const hover = recall('hovered');
+    if (focus) openProfile(focus, true);
+    if (hover) {
+      highlight(hover);
+      const box = paths[hover].getBoundingClientRect();
+      placeTip(box.x + box.width / 2, box.y + box.height / 2);
+    }
+  });
+
+  function point(e) {
+    const box = map.getBoundingClientRect();
+    return { x: e.clientX - box.left, y: e.clientY - box.top };
+  }
+  function zoom(factor, from, to = from) {
+    if (!from) {
+      const { width, height } = visibleArea();
+      from = to = { x: width / 2, y: height / 2 };
+    }
+    cancelAnimationFrame(animation);
+    clearTimeout(pendingClick);
+    highlight(null);
+    const k = Math.max(0.08, Math.min(400, camera.k * factor));
+    render({
+      x: to.x + (camera.x - from.x) * k / camera.k,
+      y: to.y + (camera.y - from.y) * k / camera.k,
+      k,
+    });
+  }
+
+  const pointers = new Map();
+  let dragging = false;
+  function gesture() {
+    const [a, b] = pointers.values();
+    return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) } : a;
+  }
+  map.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    if (!pointers.size) dragging = false;
+    const p = point(e);
+    pointers.set(e.pointerId, { ...p, start: p });
+    if (pointers.size > 1) dragging = true;
+    e.target.setPointerCapture(e.pointerId);
+  });
+  map.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const { start } = pointers.get(e.pointerId);
+    const next = point(e);
+    if (!dragging && Math.hypot(start.x - next.x, start.y - next.y) < 4) return;
+    dragging = true;
+    const from = gesture();
+    pointers.set(e.pointerId, { ...next, start });
+    const to = gesture();
+    zoom(from.distance ? to.distance / from.distance : 1, from, to);
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    map.addEventListener(event, e => pointers.delete(e.pointerId));
+  }
+  map.addEventListener('click', e => {
+    if (dragging && e.detail) e.stopImmediatePropagation();
+  }, true);
+  map.addEventListener('click', e => {
+    clearTimeout(pendingClick);
+    const id = targetId(e);
+    if (!id || e.detail > 1) return;
+    if (e.detail && e.pointerType === 'mouse') pendingClick = setTimeout(() => select(id), 350);
+    else select(id);
+  });
+  map.addEventListener('dblclick', e => {
+    if (!e.target.closest('#markers')) zoom(1.75, point(e));
+  });
+  map.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoom(Math.exp(-Math.sign(e.deltaY) * 0.22), point(e));
+  }, { passive: false });
+
+  const controls = get('controls').children;
+  controls[0].onclick = () => zoom(1.4);
+  controls[1].onclick = () => zoom(1 / 1.4);
+  controls[2].onclick = reset;
+
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || document.querySelector(':modal')) return;
+    if (e.key === 'Escape' || e.key === '0') reset();
+    if (e.key === '+' || e.key === '=') zoom(1.4);
+    if (e.key === '-') zoom(1 / 1.4);
+  });
+  map.addEventListener('keydown', e => {
+    if (targetId(e) && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault();
+      select(targetId(e));
+      emit('focus-cities', detail(targetId(e)));
+    }
+  });
+  window.addEventListener('resize', () => frame(false));
+  frame(false);
+})();
+</script>
+<!--profile-->
+<!--stamps-->
+<!--mascot-->
+<!--quiz-->
+</body></html>

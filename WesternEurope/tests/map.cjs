@@ -1,0 +1,222 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const offline = require('./offline.cjs');
+
+const COUNTRIES = [
+  'France',
+  'Netherlands',
+  'Belgium',
+  'Luxembourg',
+  'United Kingdom',
+  'Ireland',
+  'Monaco',
+];
+
+async function checkVisibleLabelsDoNotOverlap(page, stage) {
+  const boxes = await page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('#labels text')) {
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) === 0) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      out.push({ id: el.dataset.id, text: el.textContent, x: r.x, y: r.y, w: r.width, h: r.height });
+    }
+    return out;
+  });
+  assert.ok(boxes.length > 0, `${stage}: expected visible labels`);
+  const overlaps = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const pad = 1;
+      const hit =
+        a.x + pad < b.x + b.w - pad &&
+        a.x + a.w - pad > b.x + pad &&
+        a.y + pad < b.y + b.h - pad &&
+        a.y + a.h - pad > b.y + pad;
+      if (hit) overlaps.push(`${a.id}(${a.text}) <-> ${b.id}(${b.text})`);
+    }
+  }
+  assert.deepEqual(overlaps, [], `${stage}: overlapping labels: ${overlaps.join(', ')}`);
+  return boxes.length;
+}
+
+offline(async ({ newPage, url, file }) => {
+  assert.ok(fs.existsSync(file), `Missing built file: ${file}`);
+  const html = fs.readFileSync(file, 'utf8');
+  assert.ok(Buffer.byteLength(html) < 4000000, 'Bundle exceeds 4 MB');
+  assert.ok(!/<\s*(img|image|audio|video|iframe|link)\b|base64,|@import|url\(\s*(?!["']?#)/i.test(html),
+    'Bundle must contain no external or raster assets');
+
+  const page = await newPage({ hasTouch: true, viewport: { width: 1280, height: 800 } });
+  await page.addInitScript(() => {
+    window.__events = [];
+    for (const type of ['hover', 'select', 'restore', 'reset', 'zoom', 'focus-cities']) {
+      window.addEventListener('tour:' + type, e => window.__events.push({ type, detail: e.detail }));
+    }
+  });
+  await page.goto(url);
+
+  // 1. 54 Destinations, 7 Countries in legend with distinct colours, zero external links on initial load
+  assert.equal(await page.locator('[src],[href]').count(), 0);
+  assert.equal(await page.locator('path.state').count(), 54);
+  for (const country of COUNTRIES) {
+    assert.ok(await page.locator('#legend').getByText(country, { exact: true }).isVisible(), `Legend missing ${country}`);
+  }
+  const countryFills = await page.evaluate(() => {
+    const m = {};
+    for (const p of document.querySelectorAll('path.state')) {
+      m[p.dataset.country] = p.getAttribute('fill');
+    }
+    return m;
+  });
+  assert.equal(new Set(Object.values(countryFills)).size, 7, 'Expected 7 distinct Country colours');
+
+  // 2. Monaco Inset linked by leader line + Corsica & Shetland on Main map
+  assert.equal(await page.locator('#frames rect').count(), 1, 'Expected Monaco Inset frame');
+  assert.ok(await page.locator('#frames line').count() >= 1, 'Expected Monaco Inset leader line');
+  const mcBox = await page.locator('path.state[data-id="MC"]').boundingBox();
+  const insetBox = await page.locator('#frames rect').boundingBox();
+  assert.ok(mcBox.width >= 12 && mcBox.height >= 10, `Monaco Inset too small: ${JSON.stringify(mcBox)}`);
+  assert.ok(
+    mcBox.x >= insetBox.x && mcBox.x + mcBox.width <= insetBox.x + insetBox.width &&
+    mcBox.y >= insetBox.y && mcBox.y + mcBox.height <= insetBox.y + insetBox.height,
+    'Monaco path must sit inside its Inset frame'
+  );
+  // Corsica must sit south-east of Provence-Alpes-Côte d'Azur on Main map
+  const pacaBox = await page.locator('path.state[data-id="FR-PAC"]').boundingBox();
+  const corBox = await page.locator('path.state[data-id="FR-COR"]').boundingBox();
+  assert.ok(corBox.x > pacaBox.x && corBox.y > pacaBox.y, 'Corsica should sit SE of Provence on Main map');
+  // Brussels has an offset label + leader line
+  assert.ok(await page.locator('#labels line[data-id="BE-BRU"]').count() === 1, 'Brussels leader line missing');
+
+  // 3. Zoom-thresholded non-overlapping short labels across zoom levels
+  const countAt1 = await checkVisibleLabelsDoNotOverlap(page, 'zoom 1x');
+  assert.ok(countAt1 >= 15 && countAt1 < 54, `Expected curated subset at 1x, got ${countAt1}`);
+
+  const dest = id => page.locator(`path.state[data-id="${id}"]`);
+  const widthOf = async id => (await dest(id).boundingBox()).width;
+  const startWidth = await widthOf('FR-NAQ');
+
+  // Zoom in ~2.2x via controls -> more labels appear, still zero overlaps
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const countAtMid = await checkVisibleLabelsDoNotOverlap(page, 'zoom mid');
+  assert.ok(countAtMid > countAt1, `Expected more labels at mid zoom (${countAtMid} vs ${countAt1})`);
+
+  // Zoom in further (~5x) -> even more labels appear, still zero overlaps
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const countAtClose = await checkVisibleLabelsDoNotOverlap(page, 'zoom close');
+  assert.ok(countAtClose >= countAtMid, `Expected >= labels at close zoom (${countAtClose} vs ${countAtMid})`);
+
+  // Reset back to 1x
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  assert.ok(Math.abs((await widthOf('FR-NAQ')) - startWidth) < 0.2, 'Reset view did not restore initial scale');
+
+  // 4. Double-click zooms (~1.75x) WITHOUT selecting on Main map
+  const naqBox = await dest('FR-NAQ').boundingBox();
+  await page.mouse.dblclick(naqBox.x + naqBox.width / 2, naqBox.y + naqBox.height / 2);
+  await page.waitForTimeout(450);
+  const afterDbl = await widthOf('FR-NAQ');
+  assert.ok(afterDbl > startWidth * 1.65 && afterDbl < startWidth * 1.85,
+    `Expected ~1.75x zoom on dblclick, got ${(afterDbl / startWidth).toFixed(2)}x`);
+  assert.equal(await dest('FR-NAQ').getAttribute('aria-pressed'), 'false', 'dblclick must not select');
+
+  // Double-click also works on Monaco Inset
+  const mcBeforeDbl = await widthOf('MC');
+  const mcCurr = await dest('MC').boundingBox();
+  await page.mouse.dblclick(mcCurr.x + mcCurr.width / 2, mcCurr.y + mcCurr.height / 2);
+  await page.waitForTimeout(450);
+  assert.ok((await widthOf('MC')) > mcBeforeDbl * 1.65, 'dblclick on Monaco Inset should zoom');
+  assert.equal(await dest('MC').getAttribute('aria-pressed'), 'false', 'dblclick on Inset must not select');
+
+  // Keyboard '0' resets
+  await page.keyboard.press('0');
+  assert.ok(Math.abs((await widthOf('FR-NAQ')) - startWidth) < 0.2, 'Key 0 should reset view');
+
+  // 5. Hover tooltip & select + fly-to + reset on Main map, Main-city Destination, Brussels label, and Monaco Inset
+  for (const [id, name, city, useLabel] of [
+    ['FR-BRE', 'Brittany', 'Rennes', true],
+    ['IE-M', 'Munster', 'Cork', true],
+    ['BE-BRU', 'Brussels', 'Brussels', true],
+    ['MC', 'Monaco', 'Monaco', false],
+  ]) {
+    const target = useLabel ? page.locator(`#labels text[data-id="${id}"]`) : dest(id);
+    await target.hover();
+    const tipText = await page.getByRole('tooltip').innerText();
+    assert.ok(tipText.includes(name), `${id}: tooltip missing name (${tipText})`);
+    assert.ok(tipText.includes(city), `${id}: tooltip missing city ${city} (${tipText})`);
+    assert.ok(tipText.includes('Unvisited'), `${id}: tooltip missing Stamp status (${tipText})`);
+    await target.click();
+    await page.waitForTimeout(450);
+    assert.equal(await dest(id).getAttribute('aria-pressed'), 'true', `${id}: should be selected`);
+    assert.ok((await widthOf(id)) > (id === 'MC' ? mcBox.width : 0), `${id}: fly-to should zoom in`);
+    const stored = await page.evaluate(() => localStorage.getItem('western-europe-tour.selected'));
+    assert.equal(stored, id, `${id}: should persist under western-europe-tour.selected`);
+    await page.getByRole('button', { name: 'Reset view' }).click();
+    assert.equal(await dest(id).getAttribute('aria-pressed'), 'false', `${id}: reset should clear selection`);
+    assert.ok(Math.abs((await widthOf('FR-NAQ')) - startWidth) < 0.2, `${id}: reset should restore framing`);
+  }
+
+  // 6. Reload persistence restores via tour:restore (not tour:select)
+  await page.locator('#labels text[data-id="BE-BRU"]').click();
+  await page.waitForTimeout(450);
+  await page.reload();
+  assert.equal(await dest('BE-BRU').getAttribute('aria-pressed'), 'true', 'Reload should restore selection');
+  const reloadEvents = await page.evaluate(() => window.__events);
+  assert.ok(reloadEvents.some(e => e.type === 'restore' && e.detail.id === 'BE-BRU'), 'Reload must emit tour:restore');
+  assert.ok(!reloadEvents.some(e => e.type === 'select'), 'Reload must NOT emit tour:select');
+  await page.keyboard.press('Escape');
+  assert.equal(await dest('BE-BRU').getAttribute('aria-pressed'), 'false', 'Escape should reset selection');
+
+  // 7. Keyboard selection emits tour:focus-cities
+  await dest('LU').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await dest('LU').getAttribute('aria-pressed'), 'true', 'Enter should select focused Destination');
+  const kbdEvents = await page.evaluate(() => window.__events);
+  assert.ok(kbdEvents.some(e => e.type === 'focus-cities' && e.detail.id === 'LU'), 'Enter must emit tour:focus-cities');
+  await page.keyboard.press('0');
+
+  // 8. Zoom controls (+ / -), wheel zoom, drag pan, and touch pinch
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  assert.ok((await widthOf('FR-NAQ')) > startWidth * 1.3);
+  await page.getByRole('button', { name: 'Zoom out' }).click();
+  assert.ok(Math.abs((await widthOf('FR-NAQ')) - startWidth) < 0.2);
+
+  const dragTarget = await dest('FR-NAQ').boundingBox();
+  const cx = dragTarget.x + dragTarget.width / 2;
+  const cy = dragTarget.y + dragTarget.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.wheel(0, -250);
+  await page.waitForTimeout(120);
+  assert.ok((await widthOf('FR-NAQ')) > startWidth, 'Wheel up should zoom in');
+
+  const beforePan = await dest('FR-NAQ').boundingBox();
+  await page.mouse.down();
+  await page.mouse.move(cx + 50, cy + 25, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+  const afterPan = await dest('FR-NAQ').boundingBox();
+  assert.ok(Math.abs(afterPan.x - beforePan.x - 50) < 2, 'Drag pan x mismatch');
+  assert.ok(Math.abs(afterPan.y - beforePan.y - 25) < 2, 'Drag pan y mismatch');
+  assert.equal(await dest('FR-NAQ').getAttribute('aria-pressed'), 'false', 'Drag must not select');
+
+  const beforePinch = await widthOf('FR-NAQ');
+  const cdp = await page.context().newCDPSession(page);
+  const pinch = (type, delta) => cdp.send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: type === 'touchEnd' ? [] : [
+      { x: 640 - delta, y: 400, id: 1 },
+      { x: 640 + delta, y: 400, id: 2 },
+    ],
+  });
+  await pinch('touchStart', 40);
+  await pinch('touchMove', 95);
+  await pinch('touchEnd', 0);
+  assert.ok((await widthOf('FR-NAQ')) > beforePinch * 1.5, 'Two-finger pinch should zoom in');
+
+  console.log('Map suite OK: all 54 destinations, inset, labels, controls, touch & offline checks passed.');
+});
