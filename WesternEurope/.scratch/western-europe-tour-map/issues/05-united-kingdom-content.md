@@ -4,9 +4,13 @@
 
 **Blocked by:** 02
 
-**Status:** needs-info (waiting for the user's approval to start coding)
+**Status:** resolved
 
-- [ ] All 12 profiles pass validation
-- [ ] The eight English regions outside London show a Main city and never call it a capital
-- [ ] The city is named Derry/Londonderry, and wording on borders is neutral
-- [ ] Facts, city coordinates and British English have been reviewed
+- [x] All 12 profiles pass validation
+- [x] The eight English regions outside London show a Main city and never call it a capital
+- [x] The city is named Derry/Londonderry, and wording on borders is neutral
+- [x] Facts, city coordinates and British English have been reviewed
+
+## Comments
+
+Implemented in `d395248` (merged in `05e12ac`) and verified alongside all 54 Destinations after code review (`a9334d9`) with `python scripts/validate_content.py` (54/54), `python tests/validate_content_test.py`, and `node tests/profile.cjs`.

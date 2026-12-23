@@ -4,10 +4,14 @@
 
 **Blocked by:** 01
 
-**Status:** needs-info (waiting for the user's approval to start coding)
+**Status:** resolved
 
-- [ ] Each Destination awards one Stamp, and repeat visits add none
-- [ ] Progress survives a reload and uses its own storage prefix
-- [ ] Reset needs confirmation
-- [ ] The celebration and certificate appear at 54 / 54 and can be reopened
-- [ ] The offline stamps suite passes, including with storage unavailable
+- [x] Each Destination awards one Stamp, and repeat visits add none
+- [x] Progress survives a reload and uses its own storage prefix
+- [x] Reset needs confirmation
+- [x] The celebration and certificate appear at 54 / 54 and can be reopened
+- [x] The offline stamps suite passes, including with storage unavailable
+
+## Comments
+
+Implemented in `840f4df` (merged in `df55e53`). Verified on `codex/western-europe-tour-map` (`a9334d9`) with `node tests/stamps.cjs` (including `western-europe-tour.` storage prefix, reset confirmation, 54/54 certificate open/reopen, reduced motion, and `SecurityError` in-memory fallback).
