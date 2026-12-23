@@ -20,11 +20,14 @@ button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
 .state{stroke:#31566b;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill-rule:evenodd;cursor:pointer}
 .state[aria-pressed=true]{fill:#fff3a7;stroke:#c63940;stroke-width:2.8}
 .state.hot,.state:focus-visible{stroke:#132e4a;stroke-width:2.8;filter:brightness(1.08);outline:0}
-#frames rect{fill:#f2ffff;stroke:#428498;stroke-width:1.8;vector-effect:non-scaling-stroke}
+#frames rect{fill:#f2ffff;stroke:#428498;stroke-width:1.8;vector-effect:non-scaling-stroke;cursor:pointer}
 #frames line{stroke:#428498;stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
 #frames circle{fill:#df4543;stroke:var(--paper);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+#hit-targets .hit{fill:transparent;cursor:pointer}
 #labels text{font-weight:850;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fffdf4e6;stroke-linejoin:round;cursor:pointer}
-#labels line{stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+#labels .callout{cursor:pointer}
+#labels .callout line{stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:stroke}
+#labels .leader-hit{fill:none;stroke:transparent;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:stroke}
 #relief-3d,#landmark-3d{pointer-events:none}
 #controls{position:fixed;right:16px;bottom:17px;display:grid;overflow:hidden;border-radius:15px;z-index:6}
 #controls button{background:none;border:0;width:42px;height:42px;font-size:24px}
@@ -48,6 +51,7 @@ body.profile-open #legend{display:none}
   <g id="pan">
     <g id="frames"></g>
     <g id="land"></g>
+    <g id="hit-targets" aria-hidden="true"></g>
     <g id="relief-3d" aria-hidden="true"></g>
     <g id="labels" aria-hidden="true"></g>
     <g id="landmark-3d" aria-hidden="true"></g>
@@ -78,7 +82,7 @@ body.profile-open #legend{display:none}
     const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const key in attrs) el.setAttribute(key, attrs[key]);
     if (text) el.textContent = text;
-    get(parent).append(el);
+    (typeof parent === 'string' ? get(parent) : parent).append(el);
     return el;
   }
   for (const [country, color] of Object.entries(colors)) {
@@ -106,7 +110,7 @@ body.profile-open #legend{display:none}
   const [mcTrueX, mcTrueY] = project('main', 43.7384, 7.4246);
   draw('frames', 'line', { x1: mcTrueX.toFixed(2), y1: mcTrueY.toFixed(2), x2: insetRect.x + 18, y2: insetRect.y + insetRect.height });
   draw('frames', 'circle', { cx: mcTrueX.toFixed(2), cy: mcTrueY.toFixed(2), r: 4.5 });
-  draw('frames', 'rect', insetRect);
+  draw('frames', 'rect', { ...insetRect, class: 'hit', 'data-id': 'MC' });
 
   // Offset label position for Brussels (clean North Sea pocket with a leader line).
   const callouts = {
@@ -117,7 +121,7 @@ body.profile-open #legend{display:none}
   const paths = {};
   const centers = {};
   const labelEntries = [];
-  const brusselsLine = { el: null };
+  const hitPads = [];
 
   // Draw Brussels after Flemish Brabant so its outline sits cleanly on top at every zoom.
   const orderedIds = Object.keys(states).sort((a, b) => (a === 'BE-BRU') - (b === 'BE-BRU'));
@@ -138,23 +142,30 @@ body.profile-open #legend{display:none}
     });
     const center = centers[id] = project(id, labelAnchor[1], labelAnchor[0]);
     const [lx, ly] = callouts[id] || center;
-    let line = null;
+    let container;
+    let textEl;
     if (id === 'BE-BRU') {
-      line = draw('labels', 'line', {
-        x1: center[0].toFixed(2),
-        y1: center[1].toFixed(2),
-        x2: (lx + 18).toFixed(2),
-        y2: (ly + 6).toFixed(2),
+      const x1 = center[0].toFixed(2);
+      const y1 = center[1].toFixed(2);
+      const x2 = (lx + 18).toFixed(2);
+      const y2 = (ly + 6).toFixed(2);
+      container = draw('labels', 'g', { class: 'callout', 'data-id': id });
+      draw(container, 'path', { d: `M${x1} ${y1}L${x2} ${y2}`, class: 'leader-hit' });
+      draw(container, 'line', { x1, y1, x2, y2, 'data-id': id });
+      textEl = draw(container, 'text', {
+        x: lx.toFixed(2),
+        y: ly.toFixed(2),
         'data-id': id,
-      });
-      brusselsLine.el = line;
+        'data-min-zoom': String(minZoom),
+      }, short);
+    } else {
+      textEl = container = draw('labels', 'text', {
+        x: lx.toFixed(2),
+        y: ly.toFixed(2),
+        'data-id': id,
+        'data-min-zoom': String(minZoom),
+      }, short);
     }
-    const textEl = draw('labels', 'text', {
-      x: lx.toFixed(2),
-      y: ly.toFixed(2),
-      'data-id': id,
-      'data-min-zoom': String(minZoom),
-    }, short);
     labelEntries.push({
       id,
       text: short,
@@ -163,10 +174,30 @@ body.profile-open #legend{display:none}
       minZoom,
       priority: id === 'BE-BRU' || id === 'MC' ? 0 : minZoom,
       el: textEl,
-      line,
+      container,
     });
   }
   labelEntries.sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
+
+  // Transparent hit pads make small Destinations easy to select at 1x zoom without
+  // encroaching on neighbouring Destinations' interiors (painted largest-to-smallest).
+  for (const [id, maxR] of [
+    ['GB-LND', 20],
+    ['LU', 20],
+    ['NL-UT', 15],
+    ['BE-WBR', 12],
+    ['BE-BRU', 9],
+  ]) {
+    const [cx, cy] = centers[id];
+    const el = draw('hit-targets', 'circle', {
+      cx: cx.toFixed(2),
+      cy: cy.toFixed(2),
+      r: String(maxR),
+      class: 'hit',
+      'data-id': id,
+    });
+    hitPads.push({ el, maxR });
+  }
 
   const map = get('map');
   const tip = get('tip');
@@ -180,6 +211,14 @@ body.profile-open #legend{display:none}
     landmark: id => profiles[id]?.landmark,
   };
 
+  function updateHitTargets(k) {
+    const active = k / baseScale < 2.5;
+    for (const pad of hitPads) {
+      pad.el.style.display = active ? '' : 'none';
+      if (active) pad.el.setAttribute('r', Math.min(pad.maxR, 12 / k).toFixed(2));
+    }
+  }
+
   function updateLabels({ x, y, k }) {
     const relZoom = k / baseScale;
     const screenFont = Math.max(10, Math.min(12.5, 10.4 + Math.log2(Math.max(1, relZoom)) * 0.6));
@@ -188,8 +227,7 @@ body.profile-open #legend{display:none}
     const placed = [];
     for (const item of labelEntries) {
       if (relZoom + 1e-6 < item.minZoom) {
-        item.el.style.display = 'none';
-        if (item.line) item.line.style.display = 'none';
+        item.container.style.display = 'none';
         continue;
       }
       const sx = x + item.x * k;
@@ -204,14 +242,12 @@ body.profile-open #legend{display:none}
         }
       }
       if (collides) {
-        item.el.style.display = 'none';
-        if (item.line) item.line.style.display = 'none';
+        item.container.style.display = 'none';
         continue;
       }
-      item.el.style.display = '';
+      item.container.style.display = '';
       item.el.setAttribute('font-size', svgFont.toFixed(3));
       item.el.setAttribute('stroke-width', svgStroke.toFixed(3));
-      if (item.line) item.line.style.display = '';
       placed.push({ l: sx - halfW, r: sx + halfW, t: sy - halfH, b: sy + halfH });
     }
   }
@@ -219,6 +255,7 @@ body.profile-open #legend{display:none}
   function render({ x, y, k }) {
     camera = { x, y, k };
     get('pan').setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + k + ')');
+    updateHitTargets(k);
     updateLabels(camera);
     tour.scale = k;
     emit('zoom', { scale: k });
@@ -337,7 +374,7 @@ body.profile-open #legend{display:none}
   }
 
   function targetId(e) {
-    return e.target.closest('.state,#labels text')?.dataset.id || null;
+    return e.target.closest('.state,.hit,.callout,#labels text')?.dataset.id || null;
   }
 
   map.addEventListener('pointermove', e => {

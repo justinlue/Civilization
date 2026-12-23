@@ -1,12 +1,17 @@
 """Validate WesternEurope/data/map.json independently of rendering."""
 import json
-import math
 import sys
 from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from build import unique_keys  # noqa: E402
+from geometry import contains, signed_area  # noqa: E402
+
 MAP_FILE = ROOT / 'data' / 'map.json'
 
 EXPECTED_COUNTRIES = {
@@ -153,36 +158,6 @@ REPAIR_PROBES = [
 ]
 
 
-def unique_keys(pairs):
-    out = {}
-    for k, v in pairs:
-        if k in out:
-            raise AssertionError(f'Duplicate JSON key: {k}')
-        out[k] = v
-    return out
-
-
-def signed_area(ring):
-    s = 0.0
-    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
-        s += x1 * y2 - x2 * y1
-    return s / 2.0
-
-
-def point_in_ring(ring, lon, lat):
-    inside = False
-    x, y = ring[-1]
-    for u, v in ring:
-        if (y > lat) != (v > lat) and lon < x + (lat - y) * (u - x) / (v - y):
-            inside = not inside
-        x, y = u, v
-    return inside
-
-
-def contains(rings, lon, lat):
-    return sum(point_in_ring(r, lon, lat) for r in rings) % 2 == 1
-
-
 def directed_edges(rings):
     edges = set()
     for r in rings:
@@ -237,6 +212,14 @@ def run():
         edge_map[code] = directed_edges(rings)
 
     assert capital_count == 42 and main_count == 12, f'Expected 42/12, got {capital_count}/{main_count}'
+
+    # 2b. Country-qualified short map labels for the two Limburgs and Belgian Luxembourg (and all 54 unique)
+    assert data['NL-LI']['short'] == 'Limburg (NL)', f"NL-LI short label: {data['NL-LI']['short']!r}"
+    assert data['BE-VLI']['short'] == 'Limburg (BE)', f"BE-VLI short label: {data['BE-VLI']['short']!r}"
+    assert data['BE-WLX']['short'] == 'Lux. (BE)', f"BE-WLX short label: {data['BE-WLX']['short']!r}"
+    short_counts = Counter(d['short'] for d in data.values())
+    dups = {k: v for k, v in short_counts.items() if v > 1}
+    assert not dups, f'Duplicate short map labels: {dups}'
 
     # 3. Finer detail preserved for small Destinations
     for small in ('MC', 'BE-BRU', 'LU', 'GB-LND'):

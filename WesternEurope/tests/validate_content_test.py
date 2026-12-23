@@ -573,6 +573,24 @@ class ValidateContentTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"IE-C\.localNames.*official|lang"):
             validate(bad_lang, allow_partial=True)
 
+        # Destination-level official localNames enforcement (not just Country-level)
+        checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
+
+        bad_uk_cy = copy.deepcopy(checked_in)
+        bad_uk_cy["GB-LND"]["localNames"] = [{"name": "Llundain", "lang": "cy"}]
+        with self.assertRaisesRegex(ValueError, r"GB-LND\.localNames.*official|lang"):
+            validate(bad_uk_cy, allow_partial=False)
+
+        bad_nl_fy = copy.deepcopy(checked_in)
+        bad_nl_fy["NL-ZE"]["localNames"] = [{"name": "Seelân", "lang": "fy"}]
+        with self.assertRaisesRegex(ValueError, r"NL-ZE\.localNames.*official|lang"):
+            validate(bad_nl_fy, allow_partial=False)
+
+        bad_be_de = copy.deepcopy(checked_in)
+        bad_be_de["BE-VAN"]["localNames"] = [{"name": "Antwerpen", "lang": "de"}]
+        with self.assertRaisesRegex(ValueError, r"BE-VAN\.localNames.*official|lang"):
+            validate(bad_be_de, allow_partial=False)
+
         # Invalid BCP-47 tag rejected
         bad_tag = copy.deepcopy(self.data)
         bad_tag["LU"]["localNames"] = [{"name": "Lëtzebuerg", "lang": "123"}]
@@ -603,14 +621,10 @@ class ValidateContentTest(unittest.TestCase):
         # Compatibility guard: term appearing standalone AND adjacent to an accented letter
         # (would diverge between Unicode profile.html and ASCII tests/lookup.cjs)
         bad_compat = copy.deepcopy(self.data)
-        bad_compat["IE-U"]["tagline"] += " Watch reann and Éireann."
-        bad_compat["IE-U"]["lookupTerms"].append("reann")
-        # Wait: 'reann' is preceded by 'i' (ASCII) in Éireann; use 'ireann' standalone + 'Éireann'
-        bad_compat2 = copy.deepcopy(self.data)
-        bad_compat2["IE-U"]["tagline"] += " Visit ireann and Éireann."
-        bad_compat2["IE-U"]["lookupTerms"].append("ireann")
+        bad_compat["IE-U"]["tagline"] += " Visit ireann and Éireann."
+        bad_compat["IE-U"]["lookupTerms"].append("ireann")
         with self.assertRaisesRegex(ValueError, r"IE-U\.lookupTerms.*accent|boundary"):
-            validate(bad_compat2, allow_partial=True)
+            validate(bad_compat, allow_partial=True)
 
     def test_enforces_quiz_clue_safety(self):
         self.assertEqual(len(SELF_NAMING_CAPITALS), 9)
@@ -620,6 +634,21 @@ class ValidateContentTest(unittest.TestCase):
         bad_spec_name["IE-M"]["specialties"][0] = "Munster cheddar"
         with self.assertRaisesRegex(ValueError, r"IE-M.*specialt|clue"):
             validate(bad_spec_name, allow_partial=True)
+
+        # Specialty leaking a distinctive token from a hyphenated/multi-word Destination name rejected
+        checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
+        bad_bfc_comte = copy.deepcopy(checked_in)
+        bad_bfc_comte["FR-BFC"]["specialties"][1] = "Comté cheese"
+        bad_bfc_comte["FR-BFC"]["lookupTerms"] = [
+            t for t in bad_bfc_comte["FR-BFC"]["lookupTerms"] if t != "Morbier"
+        ]
+        with self.assertRaisesRegex(ValueError, r"FR-BFC.*leaks destination token.*Comté"):
+            validate(bad_bfc_comte, allow_partial=False)
+
+        bad_nh_holland = copy.deepcopy(checked_in)
+        bad_nh_holland["NL-NH"]["specialties"][2] = "Holland smoked eel"
+        with self.assertRaisesRegex(ValueError, r"NL-NH.*leaks destination token.*Holland"):
+            validate(bad_nh_holland, allow_partial=False)
 
         # Two Destinations sharing the same pair of Specialties rejected
         bad_pair = copy.deepcopy(self.data)

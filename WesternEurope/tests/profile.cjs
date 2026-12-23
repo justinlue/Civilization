@@ -48,7 +48,7 @@ offline(async ({ newPage, url }) => {
     assert.ok(await profile.isVisible(), `${dest.id}: profile should open`);
 
     // Country & English name
-    const headerText = await profile.locator('#state-region').innerText();
+    const headerText = await profile.locator('#dest-country').innerText();
     assert.ok(headerText.includes(dest.id) && headerText.includes(dest.country), `${dest.id}: missing country header`);
     assert.equal(await profile.locator('#state-name').innerText(), dest.name);
 
@@ -80,8 +80,9 @@ offline(async ({ newPage, url }) => {
       }
     }
 
-    // 3D Landmark badge populated from profile data
+    // Landmark badge populated from profile data (headed "Landmark" until 3D dioramas land)
     const lmText = await profile.locator('#state-landmark').innerText();
+    assert.equal(await profile.locator('#state-landmark b').innerText(), 'LANDMARK', `${dest.id}: landmark badge heading`);
     assert.ok(lmText.includes(dest.landmark.name), `${dest.id}: missing landmark badge`);
     if (dest.id === 'GB-LND') {
       assert.equal(dest.landmark.type, 'big_ben', 'London must use dedicated big_ben landmark drawing type');
