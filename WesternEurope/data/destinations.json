@@ -1856,6 +1856,2177 @@
       "Gembloux Abbey"
     ]
   },
+  "FR-ARA": {
+    "id": "FR-ARA",
+    "name": "Auvergne-Rhône-Alpes",
+    "country": "France",
+    "tagline": "Alpine summits, dormant volcanic domes and gastronomic river valleys",
+    "landmark": {
+      "name": "Mont Blanc",
+      "type": "alpine_peak",
+      "c1": "#eef4f8",
+      "c2": "#5f7a8c",
+      "c3": "#3d6b59"
+    },
+    "attractions": [
+      "Mont Blanc",
+      "Basilica of Notre-Dame de Fourvière",
+      "Château d'Annecy"
+    ],
+    "specialties": [
+      "Quenelles de brochet",
+      "Reblochon cheese",
+      "Saint-Nectaire cheese"
+    ],
+    "transport": "TGV high-speed trains link Lyon, Grenoble and Annecy with Paris and Geneva, complemented by Lyon-Saint Exupéry Airport.",
+    "landscapes": [
+      {
+        "name": "Mont Blanc Massif",
+        "description": "Glaciated granite peaks rising to Western Europe's highest summit above Chamonix."
+      },
+      {
+        "name": "Chaîne des Puys",
+        "description": "UNESCO-listed alignment of dormant volcanic domes and craters rising behind Clermont-Ferrand."
+      },
+      {
+        "name": "Lake Annecy",
+        "description": "Clear glacial lake framed by limestone Alps and forested foothills in Haute-Savoie."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Alpine hydroelectricity",
+        "description": "Mountain dams and reservoirs across the Rhône and Isère basins supplying renewable power."
+      },
+      {
+        "name": "Mineral springs",
+        "description": "Volcanic aquifers feeding historic thermal spa towns such as Vichy and Évian-les-Bains."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université Claude Bernard Lyon 1",
+        "description": "Major public research university in Lyon noted for medicine, chemistry and natural sciences."
+      },
+      {
+        "name": "Université Grenoble Alpes",
+        "description": "Leading Alpine research university recognised for physics, earth sciences and microelectronics."
+      },
+      {
+        "name": "Université Clermont Auvergne",
+        "description": "Comprehensive university in Clermont-Ferrand specialising in volcanology, agronomy and health."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Lyon",
+        "lat": 45.764,
+        "lon": 4.8357,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Vieux Lyon",
+          "Basilica of Notre-Dame de Fourvière"
+        ],
+        "specialties": [
+          "Quenelles de brochet",
+          "Praline tart"
+        ],
+        "transport": "Part-Dieu station serves major TGV corridors, linked to the city centre by metro and tram lines.",
+        "lookupTerms": [
+          "Lyon",
+          "Vieux Lyon",
+          "Basilica of Notre-Dame de Fourvière",
+          "Part-Dieu"
+        ]
+      },
+      {
+        "name": "Grenoble",
+        "lat": 45.1885,
+        "lon": 5.7245,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bastille Cable Car",
+          "Musée de Grenoble"
+        ],
+        "specialties": [
+          "Grenoble walnuts",
+          "Gratin dauphinois"
+        ],
+        "transport": "Regional TER trains and five tram lines fan out across the Isère valley.",
+        "lookupTerms": [
+          "Grenoble",
+          "Bastille Cable Car",
+          "Musée de Grenoble",
+          "TER"
+        ]
+      },
+      {
+        "name": "Annecy",
+        "lat": 45.8992,
+        "lon": 6.1294,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Palais de l'Isle",
+          "Lake Annecy"
+        ],
+        "specialties": [
+          "Tartiflette",
+          "Reblochon cheese"
+        ],
+        "transport": "Direct trains reach Annecy from Lyon and Paris, with lakeside cycle paths circling the water.",
+        "lookupTerms": [
+          "Annecy",
+          "Palais de l'Isle",
+          "Lake Annecy"
+        ]
+      },
+      {
+        "name": "Clermont-Ferrand",
+        "lat": 45.7772,
+        "lon": 3.087,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Clermont-Ferrand Cathedral",
+          "Puy de Dôme"
+        ],
+        "specialties": [
+          "Saint-Nectaire cheese",
+          "Pounti"
+        ],
+        "transport": "Intercités trains link Clermont-Ferrand to Paris while a rack railway climbs Puy de Dôme.",
+        "lookupTerms": [
+          "Clermont-Ferrand",
+          "Clermont-Ferrand Cathedral",
+          "Puy de Dôme",
+          "Intercités"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Auvergne-Rhône-Alpes",
+      "Mont Blanc",
+      "Basilica of Notre-Dame de Fourvière",
+      "Château d'Annecy",
+      "TGV",
+      "Lyon",
+      "Grenoble",
+      "Annecy",
+      "Paris",
+      "Geneva",
+      "Lyon-Saint Exupéry Airport",
+      "Mont Blanc Massif",
+      "Chamonix",
+      "Chaîne des Puys",
+      "Clermont-Ferrand",
+      "Lake Annecy",
+      "Haute-Savoie",
+      "Rhône",
+      "Isère",
+      "Vichy",
+      "Évian-les-Bains",
+      "Université Claude Bernard Lyon 1",
+      "Université Grenoble Alpes",
+      "Université Clermont Auvergne"
+    ]
+  },
+  "FR-BFC": {
+    "id": "FR-BFC",
+    "name": "Bourgogne-Franche-Comté",
+    "country": "France",
+    "tagline": "Glazed-tile roofs, historic vineyards and forested Jura plateaux",
+    "landmark": {
+      "name": "Hospices de Beaune",
+      "type": "gabled_hall",
+      "c1": "#d99b38",
+      "c2": "#8f3b2e",
+      "c3": "#4e6e58"
+    },
+    "attractions": [
+      "Hospices de Beaune",
+      "Citadel of Besançon",
+      "Palace of the Dukes of Burgundy"
+    ],
+    "specialties": [
+      "Dijon mustard",
+      "Comté cheese",
+      "Boeuf bourguignon"
+    ],
+    "transport": "TGV Rhin-Rhône and Paris–Lyon high-speed lines connect Dijon, Besançon and Belfort, alongside scenic canal cruising routes.",
+    "landscapes": [
+      {
+        "name": "Côte d'Or",
+        "description": "Limestone escarpment carpeted with historic Pinot Noir and Chardonnay vineyards south of Dijon."
+      },
+      {
+        "name": "Jura Mountains",
+        "description": "Forested karst ridges, glacial lakes and cascading waterfalls bordering Switzerland."
+      },
+      {
+        "name": "Morvan Regional Natural Park",
+        "description": "Granite hills, dense oak woodland and quiet reservoirs in the heart of Burgundy."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Limestone vineyards",
+        "description": "Mineral-rich Jurassic slopes supporting centuries-old viticulture across Burgundy and the Jura."
+      },
+      {
+        "name": "Jura timber and pastures",
+        "description": "Spruce forests and upland meadows sustaining woodworking crafts and Montbéliarde dairy herds."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Bourgogne",
+        "description": "Historic public university in Dijon known for wine science, humanities and biomedical research."
+      },
+      {
+        "name": "Université de Franche-Comté",
+        "description": "Historic public university centred in Besançon, excelling in microtechnology, optics and timekeeping engineering."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Dijon",
+        "lat": 47.322,
+        "lon": 5.0415,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Palace of the Dukes of Burgundy",
+          "Owl's Trail"
+        ],
+        "specialties": [
+          "Dijon mustard",
+          "Pain d'épices"
+        ],
+        "transport": "Dijon-Ville station sits under two hours from Paris by TGV, with electric trams serving the centre.",
+        "lookupTerms": [
+          "Dijon",
+          "Palace of the Dukes of Burgundy",
+          "Owl's Trail",
+          "Dijon-Ville"
+        ]
+      },
+      {
+        "name": "Besançon",
+        "lat": 47.2378,
+        "lon": 6.0241,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Citadel of Besançon",
+          "Astronomical Clock"
+        ],
+        "specialties": [
+          "Comté cheese",
+          "Morteau sausage"
+        ],
+        "transport": "TER shuttles link Besançon-Viotte with the Besançon Franche-Comté TGV hub inside the Doubs loop.",
+        "lookupTerms": [
+          "Besançon",
+          "Citadel of Besançon",
+          "Astronomical Clock",
+          "Doubs"
+        ]
+      },
+      {
+        "name": "Beaune",
+        "lat": 47.026,
+        "lon": 4.84,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Hospices de Beaune",
+          "Cité des Climats et Vins de Bourgogne"
+        ],
+        "specialties": [
+          "Boeuf bourguignon",
+          "Crème de cassis"
+        ],
+        "transport": "Frequent TER trains run along the Dijon–Lyon corridor right beside the medieval ramparts.",
+        "lookupTerms": [
+          "Beaune",
+          "Hospices de Beaune",
+          "Cité des Climats et Vins de Bourgogne"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Bourgogne-Franche-Comté",
+      "Hospices de Beaune",
+      "Citadel of Besançon",
+      "Palace of the Dukes of Burgundy",
+      "TGV Rhin-Rhône",
+      "Dijon",
+      "Besançon",
+      "Belfort",
+      "Côte d'Or",
+      "Jura Mountains",
+      "Switzerland",
+      "Morvan Regional Natural Park",
+      "Burgundy",
+      "Jura",
+      "Université de Bourgogne",
+      "Université de Franche-Comté"
+    ]
+  },
+  "FR-BRE": {
+    "id": "FR-BRE",
+    "name": "Brittany",
+    "country": "France",
+    "localNames": [
+      {
+        "name": "Bretagne",
+        "lang": "fr"
+      }
+    ],
+    "tagline": "Granite headlands, ancient standing stones and tidal Atlantic harbours",
+    "landmark": {
+      "name": "Carnac Stones",
+      "type": "standing_stones",
+      "c1": "#9ca3a8",
+      "c2": "#4f8560",
+      "c3": "#4a89ab"
+    },
+    "attractions": [
+      "Carnac Stones",
+      "Saint-Malo Ramparts",
+      "Pink Granite Coast"
+    ],
+    "specialties": [
+      "Buckwheat galettes",
+      "Kouign-amann",
+      "Salted-butter caramel"
+    ],
+    "transport": "High-speed TGV trains connect Paris with Rennes, Brest and Quimper, while ferries sail from Saint-Malo and Roscoff.",
+    "landscapes": [
+      {
+        "name": "Pink Granite Coast",
+        "description": "Wind-carved rose-coloured boulders lining coves around Perros-Guirec and Ploumanac'h."
+      },
+      {
+        "name": "Pointe du Raz",
+        "description": "Dramatic Finistère headland plunging into swirling Atlantic currents towards the Île de Sein."
+      },
+      {
+        "name": "Gulf of Morbihan",
+        "description": "Sheltered inland sea dotted with dozens of tidal islands and bird-rich salt marshes."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Atlantic fisheries and seaweed",
+        "description": "Cold nutrient-rich seas supporting shellfish beds, sardine fleets and marine algae harvests."
+      },
+      {
+        "name": "Marine renewable energy",
+        "description": "Strong coastal tides powering the Rance Tidal Power Station alongside offshore wind sites."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Rennes",
+        "description": "Research university in the regional capital specialising in digital sciences, chemistry and life sciences."
+      },
+      {
+        "name": "Université de Bretagne Occidentale",
+        "description": "Coastal university centred in Brest renowned for oceanography and marine biology."
+      },
+      {
+        "name": "Université Rennes 2",
+        "description": "Major arts, languages and social sciences campus in western Rennes."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Rennes",
+        "lat": 48.1173,
+        "lon": -1.6778,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Parliament of Brittany",
+          "Parc du Thabor"
+        ],
+        "specialties": [
+          "Galette-saucisse",
+          "Buckwheat galettes"
+        ],
+        "transport": "Two automated metro lines connect Rennes TGV station with the half-timbered historic centre.",
+        "lookupTerms": [
+          "Rennes",
+          "Parliament of Brittany",
+          "Parc du Thabor"
+        ]
+      },
+      {
+        "name": "Saint-Malo",
+        "lat": 48.6493,
+        "lon": -2.0257,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Saint-Malo Ramparts",
+          "Fort National"
+        ],
+        "specialties": [
+          "Cancale oysters",
+          "Salted-butter caramel"
+        ],
+        "transport": "Direct TGV services arrive from Paris, with cross-Channel ferries sailing to Portsmouth.",
+        "lookupTerms": [
+          "Saint-Malo",
+          "Saint-Malo Ramparts",
+          "Fort National",
+          "Portsmouth"
+        ]
+      },
+      {
+        "name": "Brest",
+        "lat": 48.3904,
+        "lon": -4.4861,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Océanopolis",
+          "Château de Brest"
+        ],
+        "specialties": [
+          "Kouign-amann",
+          "Kig ha farz"
+        ],
+        "transport": "An urban cable car crosses the River Penfeld alongside trams and mainline trains.",
+        "lookupTerms": [
+          "Brest",
+          "Océanopolis",
+          "Château de Brest",
+          "River Penfeld"
+        ]
+      },
+      {
+        "name": "Quimper",
+        "lat": 47.9975,
+        "lon": -4.0979,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Quimper Cathedral",
+          "Musée des Beaux-Arts de Quimper"
+        ],
+        "specialties": [
+          "Quimper faience pottery",
+          "Crêpes dentelle"
+        ],
+        "transport": "Rail services follow the southern coastal line along the River Odet from Rennes.",
+        "lookupTerms": [
+          "Quimper",
+          "Quimper Cathedral",
+          "Musée des Beaux-Arts de Quimper",
+          "River Odet"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Brittany",
+      "Carnac Stones",
+      "Saint-Malo Ramparts",
+      "Pink Granite Coast",
+      "TGV",
+      "Paris",
+      "Rennes",
+      "Brest",
+      "Quimper",
+      "Saint-Malo",
+      "Roscoff",
+      "Perros-Guirec",
+      "Ploumanac'h",
+      "Pointe du Raz",
+      "Finistère",
+      "Île de Sein",
+      "Gulf of Morbihan",
+      "Rance Tidal Power Station",
+      "Université de Rennes",
+      "Université de Bretagne Occidentale",
+      "Université Rennes 2"
+    ]
+  },
+  "FR-COR": {
+    "id": "FR-COR",
+    "name": "Corsica",
+    "country": "France",
+    "localNames": [
+      {
+        "name": "Corse",
+        "lang": "fr"
+      }
+    ],
+    "tagline": "Mountain-ringed Mediterranean island of fragrant maquis and cliffside citadels",
+    "landmark": {
+      "name": "Bonifacio Citadel",
+      "type": "coastal_citadel",
+      "c1": "#e8dfce",
+      "c2": "#c46d4e",
+      "c3": "#2f85b8"
+    },
+    "attractions": [
+      "Bonifacio Citadel",
+      "Calanques de Piana",
+      "Scandola Nature Reserve"
+    ],
+    "specialties": [
+      "Brocciu cheese",
+      "Chestnut polenta",
+      "Figatellu sausage"
+    ],
+    "transport": "Ferries sail from Marseille, Toulon and Nice to Ajaccio and Bastia, while the scenic Trinichellu narrow-gauge railway crosses the mountains.",
+    "landscapes": [
+      {
+        "name": "Calanques de Piana",
+        "description": "Sculpted red granite spires plunging directly into the turquoise Gulf of Porto."
+      },
+      {
+        "name": "GR20 Alpine Spine",
+        "description": "Rugged granite peaks, glacial lakes and pine forests running north to south through Monte Cinto."
+      },
+      {
+        "name": "Cap Corse",
+        "description": "Mountainous northern peninsula dotted with Genoese watchtowers and sheltered fishing coves."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Chestnut and olive groves",
+        "description": "Terraced mountain orchards yielding chestnut flour, heritage olive oils and maquis honey."
+      },
+      {
+        "name": "Mediterranean marine reserves",
+        "description": "Protected rocky reefs and Posidonia seagrass meadows encircling Scandola and the Lavezzi Islands."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Corse Pasquale Paoli",
+        "description": "Historic island university in Corte focused on Mediterranean ecology, heritage and renewable energy."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Ajaccio",
+        "lat": 41.9192,
+        "lon": 8.7386,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Maison Bonaparte",
+          "Palais Fesch"
+        ],
+        "specialties": [
+          "Fiadone cheesecake",
+          "Brocciu cheese"
+        ],
+        "transport": "Ajaccio Napoleon Bonaparte Airport, ferry terminals and the Trinichellu terminus sit close to the harbour.",
+        "lookupTerms": [
+          "Ajaccio",
+          "Maison Bonaparte",
+          "Palais Fesch",
+          "Ajaccio Napoleon Bonaparte Airport"
+        ]
+      },
+      {
+        "name": "Bastia",
+        "lat": 42.7028,
+        "lon": 9.45,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Terra Nova Citadel",
+          "Vieux Port de Bastia"
+        ],
+        "specialties": [
+          "Cap Corse wine",
+          "Canistrelli biscuits"
+        ],
+        "transport": "The island's busiest ferry port links directly to the rail line heading south to Corte and Ajaccio.",
+        "lookupTerms": [
+          "Bastia",
+          "Terra Nova Citadel",
+          "Vieux Port de Bastia"
+        ]
+      },
+      {
+        "name": "Bonifacio",
+        "lat": 41.3874,
+        "lon": 9.1594,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bonifacio Citadel",
+          "King of Aragon's Staircase"
+        ],
+        "specialties": [
+          "Stuffed aubergines",
+          "Myrtle liqueur"
+        ],
+        "transport": "Coastal roads lead to Figari Airport, with seasonal ferries sailing across the strait to Sardinia.",
+        "lookupTerms": [
+          "Bonifacio",
+          "Bonifacio Citadel",
+          "King of Aragon's Staircase",
+          "Figari Airport",
+          "Sardinia"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Corsica",
+      "Bonifacio Citadel",
+      "Calanques de Piana",
+      "Scandola Nature Reserve",
+      "Marseille",
+      "Toulon",
+      "Nice",
+      "Ajaccio",
+      "Bastia",
+      "Trinichellu",
+      "Gulf of Porto",
+      "GR20",
+      "Monte Cinto",
+      "Cap Corse",
+      "Scandola",
+      "Lavezzi Islands",
+      "Université de Corse Pasquale Paoli",
+      "Corte"
+    ]
+  },
+  "FR-CVL": {
+    "id": "FR-CVL",
+    "name": "Centre-Val de Loire",
+    "country": "France",
+    "tagline": "Renaissance river châteaux, Gothic stained glass and fertile Loire gardens",
+    "landmark": {
+      "name": "Château de Chambord",
+      "type": "chateau",
+      "c1": "#eae4d5",
+      "c2": "#4f6b82",
+      "c3": "#5b8a5b"
+    },
+    "attractions": [
+      "Château de Chambord",
+      "Chartres Cathedral",
+      "Château de Chenonceau"
+    ],
+    "specialties": [
+      "Tarte Tatin",
+      "Sainte-Maure de Touraine cheese",
+      "Pithiviers pastry"
+    ],
+    "transport": "TGV trains reach Tours in just over an hour from Paris, with regional Rémi trains and the La Loire à Vélo cycle route linking valley towns.",
+    "landscapes": [
+      {
+        "name": "Loire Valley",
+        "description": "Broad sandbanked river braided with chalk hills, vineyards and royal châteaux."
+      },
+      {
+        "name": "Sologne",
+        "description": "Misty heathland, pine forests and hundreds of tranquil ponds south of Orléans."
+      },
+      {
+        "name": "Beauce Plains",
+        "description": "Sweeping golden grain fields stretching towards the twin spires of Chartres."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Beauce cereal belt",
+        "description": "Deep fertile loam plains producing much of France's wheat, barley and oilseed crops."
+      },
+      {
+        "name": "Tuffeau limestone",
+        "description": "Creamy soft stone quarried along the Cher and Indre valleys for Renaissance palaces and wine cellars."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université d'Orléans",
+        "description": "Historic university founded in 1306 on a wooded campus south of the River Loire."
+      },
+      {
+        "name": "Université de Tours",
+        "description": "Multidisciplinary university in Tours noted for Renaissance studies, medicine and acoustics."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Orléans",
+        "lat": 47.9029,
+        "lon": 1.9093,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Orléans Cathedral",
+          "Maison de Jeanne d'Arc"
+        ],
+        "specialties": [
+          "Orléans vinegar",
+          "Cotignac quince jelly"
+        ],
+        "transport": "Intercités trains from Paris-Austerlitz arrive in one hour, linking directly to city trams.",
+        "lookupTerms": [
+          "Orléans",
+          "Orléans Cathedral",
+          "Maison de Jeanne d'Arc",
+          "Paris-Austerlitz"
+        ]
+      },
+      {
+        "name": "Tours",
+        "lat": 47.3941,
+        "lon": 0.6848,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Place Plumereau",
+          "Tours Cathedral"
+        ],
+        "specialties": [
+          "Rillettes de Tours",
+          "Vouvray sparkling wine"
+        ],
+        "transport": "Saint-Pierre-des-Corps TGV station connects Tours across France and to châteaux shuttles.",
+        "lookupTerms": [
+          "Tours",
+          "Place Plumereau",
+          "Tours Cathedral",
+          "Saint-Pierre-des-Corps"
+        ]
+      },
+      {
+        "name": "Chartres",
+        "lat": 48.4439,
+        "lon": 1.489,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Chartres Cathedral",
+          "International Stained-Glass Centre"
+        ],
+        "specialties": [
+          "Pâté de Chartres",
+          "Mentchikoff pralines"
+        ],
+        "transport": "Frequent regional trains run from Paris-Montparnasse across the Beauce plain.",
+        "lookupTerms": [
+          "Chartres",
+          "Chartres Cathedral",
+          "International Stained-Glass Centre",
+          "Paris-Montparnasse"
+        ]
+      },
+      {
+        "name": "Bourges",
+        "lat": 47.081,
+        "lon": 2.3988,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bourges Cathedral",
+          "Palais Jacques-Coeur"
+        ],
+        "specialties": [
+          "Forestines sweets",
+          "Crottin de Chavignol"
+        ],
+        "transport": "Regional trains link Bourges with Orléans, Tours and central Berry market towns.",
+        "lookupTerms": [
+          "Bourges",
+          "Bourges Cathedral",
+          "Palais Jacques-Coeur",
+          "Berry"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Centre-Val de Loire",
+      "Château de Chambord",
+      "Chartres Cathedral",
+      "Château de Chenonceau",
+      "TGV",
+      "Tours",
+      "Paris",
+      "La Loire à Vélo",
+      "Loire Valley",
+      "Sologne",
+      "Orléans",
+      "Beauce Plains",
+      "Chartres",
+      "Université d'Orléans",
+      "River Loire",
+      "Université de Tours"
+    ]
+  },
+  "FR-GES": {
+    "id": "FR-GES",
+    "name": "Grand Est",
+    "country": "France",
+    "tagline": "Half-timbered Alsace villages, Champagne chalk cellars and Gothic cathedrals",
+    "landmark": {
+      "name": "Strasbourg Cathedral",
+      "type": "cathedral",
+      "c1": "#d69e82",
+      "c2": "#6e5549",
+      "c3": "#4d7a99"
+    },
+    "attractions": [
+      "Strasbourg Cathedral",
+      "Reims Cathedral",
+      "Place Stanislas"
+    ],
+    "specialties": [
+      "Champagne",
+      "Tarte flambée",
+      "Quiche Lorraine"
+    ],
+    "transport": "LGV Est high-speed trains connect Paris with Reims, Nancy and Strasbourg, linking into German and Swiss rail networks.",
+    "landscapes": [
+      {
+        "name": "Vosges Mountains",
+        "description": "Rounded forested summits, glacial lakes and vineyard foothills dividing Lorraine and Alsace."
+      },
+      {
+        "name": "Champagne Hillsides",
+        "description": "Chalky vine-covered slopes and underground cellars stretching between Reims and Épernay."
+      },
+      {
+        "name": "Rhine Plain",
+        "description": "Broad river corridor bordered by timber-framed wine villages and wetland nature reserves."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Chalk wine cellars",
+        "description": "Deep limestone galleries beneath Reims and Épernay maintaining cool temperatures for sparkling wine maturation."
+      },
+      {
+        "name": "Vosges forests and springs",
+        "description": "Extensive fir and beech woodlands alongside mineral aquifers feeding thermal waters in Lorraine."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Strasbourg",
+        "description": "Leading European research university celebrated for chemistry, molecular biology and European law."
+      },
+      {
+        "name": "Université de Lorraine",
+        "description": "Major cross-city university spanning Nancy and Metz in materials science, engineering and humanities."
+      },
+      {
+        "name": "Université de Reims Champagne-Ardenne",
+        "description": "Regional research university in Reims focusing on bioeconomy, viticulture and health."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Strasbourg",
+        "lat": 48.5734,
+        "lon": 7.7521,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Strasbourg Cathedral",
+          "Petite France"
+        ],
+        "specialties": [
+          "Tarte flambée",
+          "Baeckeoffe"
+        ],
+        "transport": "Cross-border trams run across the Rhine to Kehl, with frequent TGV links from Strasbourg-Ville.",
+        "lookupTerms": [
+          "Strasbourg",
+          "Strasbourg Cathedral",
+          "Petite France",
+          "Kehl"
+        ]
+      },
+      {
+        "name": "Reims",
+        "lat": 49.2583,
+        "lon": 4.0317,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Reims Cathedral",
+          "Palais du Tau"
+        ],
+        "specialties": [
+          "Champagne",
+          "Biscuits roses de Reims"
+        ],
+        "transport": "TGV trains reach Reims from Paris in 45 minutes, paired with modern city trams.",
+        "lookupTerms": [
+          "Reims",
+          "Reims Cathedral",
+          "Palais du Tau"
+        ]
+      },
+      {
+        "name": "Nancy",
+        "lat": 48.6921,
+        "lon": 6.1844,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Place Stanislas",
+          "Musée de l'École de Nancy"
+        ],
+        "specialties": [
+          "Bergamote sweets",
+          "Quiche Lorraine"
+        ],
+        "transport": "Direct TGV trains arrive at Nancy-Ville steps from the Art Nouveau and 18th-century squares.",
+        "lookupTerms": [
+          "Nancy",
+          "Place Stanislas",
+          "Musée de l'École de Nancy"
+        ]
+      },
+      {
+        "name": "Colmar",
+        "lat": 48.0794,
+        "lon": 7.3585,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Little Venice",
+          "Unterlinden Museum"
+        ],
+        "specialties": [
+          "Alsace Riesling",
+          "Kougelhopf"
+        ],
+        "transport": "Frequent TER trains link Colmar along the Alsace Wine Route between Strasbourg and Basel.",
+        "lookupTerms": [
+          "Colmar",
+          "Little Venice",
+          "Unterlinden Museum",
+          "Alsace Wine Route",
+          "Basel"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Grand Est",
+      "Alsace",
+      "Champagne",
+      "Strasbourg Cathedral",
+      "Reims Cathedral",
+      "Place Stanislas",
+      "LGV Est",
+      "Paris",
+      "Reims",
+      "Nancy",
+      "Strasbourg",
+      "Vosges Mountains",
+      "Lorraine",
+      "Champagne Hillsides",
+      "Épernay",
+      "Rhine Plain",
+      "Université de Strasbourg",
+      "Université de Lorraine",
+      "Metz",
+      "Université de Reims Champagne-Ardenne"
+    ]
+  },
+  "FR-HDF": {
+    "id": "FR-HDF",
+    "name": "Hauts-de-France",
+    "country": "France",
+    "tagline": "Flemish-gabled belfries, soaring Gothic cathedrals and wide Opal Coast sands",
+    "landmark": {
+      "name": "Belfry of Lille",
+      "type": "belfry",
+      "c1": "#c95b45",
+      "c2": "#e5d7be",
+      "c3": "#4a6b82"
+    },
+    "attractions": [
+      "Amiens Cathedral",
+      "Grand'Place of Arras",
+      "Louvre-Lens"
+    ],
+    "specialties": [
+      "Maroilles cheese",
+      "Carbonnade flamande",
+      "Endive gratin"
+    ],
+    "transport": "Eurostar and TGV trains converge on Lille-Europe, while Channel Tunnel shuttles and Calais ferries cross to England.",
+    "landscapes": [
+      {
+        "name": "Opal Coast",
+        "description": "Sweeping sandy beaches and chalk headlands at Cap Blanc-Nez and Cap Gris-Nez facing the Strait of Dover."
+      },
+      {
+        "name": "Baie de Somme",
+        "description": "Vast tidal estuary of mudflats, dunes and harbour seal colonies along the Picardy shore."
+      },
+      {
+        "name": "Chantilly Forest",
+        "description": "Historic oak and beech woodland surrounding the moated Château de Chantilly."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Artois and Picardy farmland",
+        "description": "Rich chalk-loam fields cultivating sugar beet, potatoes, chicory and flax."
+      },
+      {
+        "name": "Cross-Channel port gateways",
+        "description": "Busy maritime terminals at Calais and Dunkirk linking continental rail and ferry freight."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Lille",
+        "description": "One of France's largest public universities, spanning science, health, law and humanities."
+      },
+      {
+        "name": "Université de Picardie Jules Verne",
+        "description": "Public university headquartered in Amiens noted for energy storage and heritage studies."
+      },
+      {
+        "name": "Université d'Artois",
+        "description": "Multi-campus university based in Arras focusing on humanities, law and civil engineering."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Lille",
+        "lat": 50.6292,
+        "lon": 3.0573,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Belfry of Lille",
+          "Palais des Beaux-Arts"
+        ],
+        "specialties": [
+          "Carbonnade flamande",
+          "Merveilleux pastries"
+        ],
+        "transport": "Lille-Europe and Lille-Flandres stations connect Eurostar, TGV and driverless metro lines.",
+        "lookupTerms": [
+          "Lille",
+          "Belfry of Lille",
+          "Palais des Beaux-Arts",
+          "Lille-Flandres"
+        ]
+      },
+      {
+        "name": "Amiens",
+        "lat": 49.8941,
+        "lon": 2.2958,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Amiens Cathedral",
+          "Hortillonnages"
+        ],
+        "specialties": [
+          "Ficelle picarde",
+          "Macarons d'Amiens"
+        ],
+        "transport": "Direct regional trains run north from Paris-Nord alongside electric buses through the city centre.",
+        "lookupTerms": [
+          "Amiens",
+          "Amiens Cathedral",
+          "Hortillonnages",
+          "Paris-Nord"
+        ]
+      },
+      {
+        "name": "Arras",
+        "lat": 50.291,
+        "lon": 2.7775,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Grand'Place of Arras",
+          "Wellington Quarry"
+        ],
+        "specialties": [
+          "Andouillette d'Arras",
+          "Maroilles cheese"
+        ],
+        "transport": "TGV services stop in central Arras just 50 minutes north of Paris.",
+        "lookupTerms": [
+          "Arras",
+          "Grand'Place of Arras",
+          "Wellington Quarry"
+        ]
+      },
+      {
+        "name": "Dunkirk",
+        "localNames": [
+          {
+            "name": "Dunkerque",
+            "lang": "fr"
+          }
+        ],
+        "lat": 51.0344,
+        "lon": 2.3768,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Malo-les-Bains Beach",
+          "Dunkirk 1940 Museum"
+        ],
+        "specialties": [
+          "Potjevleesch",
+          "North Sea kippers"
+        ],
+        "transport": "Free city buses serve the seafront and station, with cross-Channel ferries sailing to Dover.",
+        "lookupTerms": [
+          "Dunkirk",
+          "Malo-les-Bains Beach",
+          "Dunkirk 1940 Museum",
+          "Dover"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Hauts-de-France",
+      "Opal Coast",
+      "Belfry of Lille",
+      "Amiens Cathedral",
+      "Grand'Place of Arras",
+      "Louvre-Lens",
+      "Eurostar",
+      "TGV",
+      "Lille-Europe",
+      "Channel Tunnel",
+      "Calais",
+      "Cap Blanc-Nez",
+      "Cap Gris-Nez",
+      "Strait of Dover",
+      "Baie de Somme",
+      "Picardy",
+      "Chantilly Forest",
+      "Château de Chantilly",
+      "Dunkirk",
+      "Université de Lille",
+      "Université de Picardie Jules Verne",
+      "Amiens",
+      "Université d'Artois",
+      "Arras"
+    ]
+  },
+  "FR-IDF": {
+    "id": "FR-IDF",
+    "name": "Île-de-France",
+    "country": "France",
+    "tagline": "Iconic boulevards, royal palaces and world-renowned museums along the Seine",
+    "landmark": {
+      "name": "Eiffel Tower",
+      "type": "eiffel_tower",
+      "c1": "#8f7157",
+      "c2": "#c4a47c",
+      "c3": "#4f85a8"
+    },
+    "attractions": [
+      "Eiffel Tower",
+      "Louvre Museum",
+      "Palace of Versailles"
+    ],
+    "specialties": [
+      "Brie de Meaux",
+      "Paris-Brest pastry",
+      "Traditional baguette"
+    ],
+    "transport": "Charles de Gaulle and Orly airports, six mainline rail termini, Paris Métro and RER suburban lines radiate across the region.",
+    "landscapes": [
+      {
+        "name": "Seine Riverbanks",
+        "description": "UNESCO-listed quays, stone bridges and leafy islands winding through Paris and western bends."
+      },
+      {
+        "name": "Fontainebleau Forest",
+        "description": "Expansive oak woodland and sandstone boulder fields prized by hikers and climbers."
+      },
+      {
+        "name": "Chevreuse Valley",
+        "description": "Green river valley of castles, wooded hills and footpaths south-west of Paris."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Paris Basin limestone",
+        "description": "Lutetian building stone quarried historically beneath and around the capital for classical facades."
+      },
+      {
+        "name": "Brie and Gâtinais agriculture",
+        "description": "Productive rural plateaux supplying dairy, grain, honey and market produce around the metropolis."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Sorbonne Université",
+        "description": "Historic Latin Quarter research university internationally renowned in arts, sciences and medicine."
+      },
+      {
+        "name": "Université Paris-Saclay",
+        "description": "Major science and engineering research cluster south of Paris noted for mathematics and physics."
+      },
+      {
+        "name": "Université PSL",
+        "description": "Collegiate university uniting prestigious Parisian institutions including École Normale Supérieure."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Paris",
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Eiffel Tower",
+          "Louvre Museum"
+        ],
+        "specialties": [
+          "Traditional baguette",
+          "Paris-Brest pastry"
+        ],
+        "transport": "Sixteen Métro lines, five RER lines and Vélib' cycle stations connect every arrondissement.",
+        "lookupTerms": [
+          "Paris",
+          "Eiffel Tower",
+          "Louvre Museum",
+          "Vélib'"
+        ]
+      },
+      {
+        "name": "Versailles",
+        "lat": 48.8014,
+        "lon": 2.1301,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Palace of Versailles",
+          "Grand Trianon"
+        ],
+        "specialties": [
+          "Royal herb teas",
+          "Artisan macarons"
+        ],
+        "transport": "RER C trains arrive at Versailles Château Rive Gauche a short walk from the palace gates.",
+        "lookupTerms": [
+          "Versailles",
+          "Palace of Versailles",
+          "Grand Trianon"
+        ]
+      },
+      {
+        "name": "Fontainebleau",
+        "lat": 48.4047,
+        "lon": 2.7016,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Château de Fontainebleau",
+          "Fontainebleau Forest"
+        ],
+        "specialties": [
+          "Fontainebleau whipped cheese",
+          "Gâtinais honey"
+        ],
+        "transport": "Transilien Line R trains run from Gare de Lyon in 40 minutes, met by local town buses.",
+        "lookupTerms": [
+          "Fontainebleau",
+          "Château de Fontainebleau",
+          "Fontainebleau Forest",
+          "Gare de Lyon"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Île-de-France",
+      "Seine",
+      "Eiffel Tower",
+      "Louvre Museum",
+      "Palace of Versailles",
+      "Brie de Meaux",
+      "Paris-Brest",
+      "Charles de Gaulle",
+      "Orly",
+      "Paris Métro",
+      "RER",
+      "Seine Riverbanks",
+      "Paris",
+      "Fontainebleau Forest",
+      "Chevreuse Valley",
+      "Paris Basin",
+      "Gâtinais",
+      "Sorbonne Université",
+      "Latin Quarter",
+      "Université Paris-Saclay",
+      "Université PSL",
+      "École Normale Supérieure"
+    ]
+  },
+  "FR-NAQ": {
+    "id": "FR-NAQ",
+    "name": "Nouvelle-Aquitaine",
+    "country": "France",
+    "tagline": "Atlantic surf dunes, prehistoric cave art and grand Bordeaux wine estates",
+    "landmark": {
+      "name": "Dune of Pilat",
+      "type": "coastal_dune",
+      "c1": "#e8cf94",
+      "c2": "#487a56",
+      "c3": "#458eb8"
+    },
+    "attractions": [
+      "Dune of Pilat",
+      "Lascaux IV",
+      "Place de la Bourse"
+    ],
+    "specialties": [
+      "Canelés",
+      "Espelette pepper",
+      "Arcachon oysters"
+    ],
+    "transport": "LGV Sud Europe Atlantique TGV trains link Paris with Bordeaux, Poitiers and Biarritz in as little as two hours.",
+    "landscapes": [
+      {
+        "name": "Arcachon Bay",
+        "description": "Tidal Atlantic lagoon overlooked by Europe's tallest sand dune beside the Landes pine forest."
+      },
+      {
+        "name": "Dordogne Valley",
+        "description": "Limestone cliffs topped with medieval fortresses curving above walnut groves and painted caves."
+      },
+      {
+        "name": "Western Pyrenees",
+        "description": "Green Basque foothills and limestone mountain passes rising along the Spanish border."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Landes Forest",
+        "description": "One of Western Europe's largest cultivated maritime pine forests supporting timber and resin industries."
+      },
+      {
+        "name": "Gironde and Cognac vineyards",
+        "description": "Gravel and chalk soils renowned worldwide for Bordeaux wines and Charente brandies."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Bordeaux",
+        "description": "Major research university excelling in oenology, neuroscience, photonics and marine science."
+      },
+      {
+        "name": "Université de Poitiers",
+        "description": "Historic university founded in 1431 with strengths in medieval studies, law and engineering."
+      },
+      {
+        "name": "La Rochelle Université",
+        "description": "Coastal university specialising in sustainable littoral ecosystems and environmental science."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Bordeaux",
+        "lat": 44.8378,
+        "lon": -0.5792,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Place de la Bourse",
+          "Cité du Vin"
+        ],
+        "specialties": [
+          "Canelés",
+          "Entrecôte à la bordelaise"
+        ],
+        "transport": "Saint-Jean TGV station connects to four tram lines and river shuttles along the Garonne.",
+        "lookupTerms": [
+          "Bordeaux",
+          "Place de la Bourse",
+          "Cité du Vin",
+          "Garonne"
+        ]
+      },
+      {
+        "name": "Biarritz",
+        "lat": 43.4832,
+        "lon": -1.5586,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Rocher de la Vierge",
+          "Grande Plage"
+        ],
+        "specialties": [
+          "Gâteau basque",
+          "Espelette pepper"
+        ],
+        "transport": "TGV trains and Biarritz Pays Basque Airport link the surf coast with Paris and Spain.",
+        "lookupTerms": [
+          "Biarritz",
+          "Rocher de la Vierge",
+          "Grande Plage",
+          "Biarritz Pays Basque Airport"
+        ]
+      },
+      {
+        "name": "La Rochelle",
+        "lat": 46.1603,
+        "lon": -1.1511,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Old Harbour Towers",
+          "Aquarium La Rochelle"
+        ],
+        "specialties": [
+          "Pineau des Charentes",
+          "Charente mussels"
+        ],
+        "transport": "Direct TGV trains arrive beside the Old Harbour, with ferries and buses crossing to Île de Ré.",
+        "lookupTerms": [
+          "La Rochelle",
+          "Old Harbour Towers",
+          "Aquarium La Rochelle",
+          "Île de Ré"
+        ]
+      },
+      {
+        "name": "Poitiers",
+        "lat": 46.5802,
+        "lon": 0.3404,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Notre-Dame la Grande",
+          "Futuroscope"
+        ],
+        "specialties": [
+          "Tourteau fromager",
+          "Broyé du Poitou"
+        ],
+        "transport": "High-speed rail serves both central Poitiers and the dedicated Futuroscope TGV station.",
+        "lookupTerms": [
+          "Poitiers",
+          "Notre-Dame la Grande",
+          "Futuroscope"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Nouvelle-Aquitaine",
+      "Bordeaux",
+      "Dune of Pilat",
+      "Lascaux IV",
+      "Place de la Bourse",
+      "TGV",
+      "Paris",
+      "Poitiers",
+      "Biarritz",
+      "Arcachon Bay",
+      "Dordogne Valley",
+      "Western Pyrenees",
+      "Landes Forest",
+      "Gironde",
+      "Cognac",
+      "Charente",
+      "Université de Bordeaux",
+      "Université de Poitiers",
+      "La Rochelle Université"
+    ]
+  },
+  "FR-NOR": {
+    "id": "FR-NOR",
+    "name": "Normandy",
+    "country": "France",
+    "localNames": [
+      {
+        "name": "Normandie",
+        "lang": "fr"
+      }
+    ],
+    "tagline": "Tidal island abbey, chalk sea arches, cider orchards and historic Channel beaches",
+    "landmark": {
+      "name": "Mont-Saint-Michel",
+      "type": "tidal_abbey",
+      "c1": "#d9d2c3",
+      "c2": "#5d7d96",
+      "c3": "#739e7a"
+    },
+    "attractions": [
+      "Mont-Saint-Michel",
+      "Étretat Cliffs",
+      "Bayeux Tapestry"
+    ],
+    "specialties": [
+      "Camembert cheese",
+      "Calvados apple brandy",
+      "Teurgoule rice pudding"
+    ],
+    "transport": "Mainline trains from Paris-Saint-Lazare serve Rouen, Le Havre and Caen, while Channel ferries sail from Cherbourg, Ouistreham and Dieppe.",
+    "landscapes": [
+      {
+        "name": "Alabaster Coast",
+        "description": "Towering white chalk cliffs and sculpted sea arches framing pebble bays around Étretat."
+      },
+      {
+        "name": "Mont-Saint-Michel Bay",
+        "description": "Broad intertidal sand flats swept by some of Europe's highest tidal ranges."
+      },
+      {
+        "name": "Pays d'Auge",
+        "description": "Rolling green bocage hedgerows, half-timbered manors and traditional apple orchards."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Bocage dairy and orchards",
+        "description": "Lush maritime pastures and heritage cider-apple groves supporting farmhouse cheeses and spirits."
+      },
+      {
+        "name": "Lower Seine maritime ports",
+        "description": "Deep-water container and ferry trade centred on Le Havre and the Seine estuary."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Rouen Normandie",
+        "description": "Public university in Rouen strong in chemistry, health sciences and literature."
+      },
+      {
+        "name": "Université de Caen Normandie",
+        "description": "Founded in 1432, specialising in nuclear physics, history and coastal biology."
+      },
+      {
+        "name": "Université Le Havre Normandie",
+        "description": "Port-city university focused on maritime logistics, energy and international trade."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Rouen",
+        "lat": 49.4432,
+        "lon": 1.0999,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Rouen Cathedral",
+          "Gros-Horloge"
+        ],
+        "specialties": [
+          "Mirlitons de Rouen",
+          "Neufchâtel cheese"
+        ],
+        "transport": "Frequent trains from Paris-Saint-Lazare arrive above the Seine, linked to underground tramways.",
+        "lookupTerms": [
+          "Rouen",
+          "Rouen Cathedral",
+          "Gros-Horloge"
+        ]
+      },
+      {
+        "name": "Caen",
+        "lat": 49.1829,
+        "lon": -0.3707,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Château de Caen",
+          "Mémorial de Caen"
+        ],
+        "specialties": [
+          "Tripes à la mode de Caen",
+          "Calvados apple brandy"
+        ],
+        "transport": "Trams link the railway station with the historic abbeys and nearby Ouistreham ferry port.",
+        "lookupTerms": [
+          "Caen",
+          "Château de Caen",
+          "Mémorial de Caen"
+        ]
+      },
+      {
+        "name": "Le Havre",
+        "lat": 49.4944,
+        "lon": 0.1079,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Perret Rebuilt City Centre",
+          "MuMa Modern Art Museum"
+        ],
+        "specialties": [
+          "Channel scallops",
+          "Cider tart"
+        ],
+        "transport": "Direct trains reach Le Havre beside the seafront, connected by tram and ferry to Portsmouth.",
+        "lookupTerms": [
+          "Le Havre",
+          "Perret Rebuilt City Centre",
+          "MuMa Modern Art Museum",
+          "Portsmouth"
+        ]
+      },
+      {
+        "name": "Bayeux",
+        "lat": 49.2764,
+        "lon": -0.7024,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Bayeux Tapestry",
+          "Bayeux Cathedral"
+        ],
+        "specialties": [
+          "Camembert cheese",
+          "Isigny caramels"
+        ],
+        "transport": "Regional rail along the Caen–Cherbourg line stops a short stroll from the medieval centre.",
+        "lookupTerms": [
+          "Bayeux",
+          "Bayeux Tapestry",
+          "Bayeux Cathedral"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Normandy",
+      "Mont-Saint-Michel",
+      "Étretat Cliffs",
+      "Bayeux Tapestry",
+      "Paris-Saint-Lazare",
+      "Rouen",
+      "Le Havre",
+      "Caen",
+      "Cherbourg",
+      "Ouistreham",
+      "Dieppe",
+      "Alabaster Coast",
+      "Étretat",
+      "Mont-Saint-Michel Bay",
+      "Pays d'Auge",
+      "Seine",
+      "Université de Rouen Normandie",
+      "Université de Caen Normandie",
+      "Université Le Havre Normandie"
+    ]
+  },
+  "FR-OCC": {
+    "id": "FR-OCC",
+    "name": "Occitanie",
+    "country": "France",
+    "tagline": "Roman aqueducts, Cathar hilltops, terracotta cities and Pyrenean peaks",
+    "landmark": {
+      "name": "Pont du Gard",
+      "type": "aqueduct",
+      "c1": "#dec89e",
+      "c2": "#4f87a8",
+      "c3": "#608556"
+    },
+    "attractions": [
+      "Pont du Gard",
+      "Cité de Carcassonne",
+      "Place du Capitole"
+    ],
+    "specialties": [
+      "Cassoulet",
+      "Roquefort cheese",
+      "Toulouse violet sweets"
+    ],
+    "transport": "TGV lines serve Montpellier and Nîmes, mainline rail and air links centre on Toulouse-Blagnac Airport, and the Canal du Midi winds between them.",
+    "landscapes": [
+      {
+        "name": "Central Pyrenees",
+        "description": "Glacial cirques such as Gavarnie and granite summits straddling the Franco-Spanish border."
+      },
+      {
+        "name": "Gorges du Tarn",
+        "description": "Deep limestone canyon carved between the high Causses plateaux beneath soaring vultures."
+      },
+      {
+        "name": "Camargue Gardoise",
+        "description": "Sunlit Mediterranean lagoons, salt pans and reed marshes around Aigues-Mortes."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Pyrenean rivers and solar energy",
+        "description": "Mountain hydroelectric basins and high Mediterranean sunshine powering renewable generation."
+      },
+      {
+        "name": "Languedoc vineyards and coastal salt",
+        "description": "Sun-drenched Mediterranean plains supporting historic viticulture and marine salt pans at Aigues-Mortes."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Université de Montpellier",
+        "description": "One of Europe's oldest universities, famed since the 13th century for medicine and botany."
+      },
+      {
+        "name": "Université de Toulouse",
+        "description": "Major science, aerospace and health research university in the terracotta capital."
+      },
+      {
+        "name": "Université Toulouse - Jean Jaurès",
+        "description": "Leading arts, languages and humanities campus in western Toulouse."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Toulouse",
+        "lat": 43.6047,
+        "lon": 1.4442,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Place du Capitole",
+          "Cité de l'Espace"
+        ],
+        "specialties": [
+          "Cassoulet",
+          "Toulouse violet sweets"
+        ],
+        "transport": "Matabiau station, Toulouse-Blagnac Airport, two metro lines and riverfront cycleways serve the city.",
+        "lookupTerms": [
+          "Toulouse",
+          "Place du Capitole",
+          "Cité de l'Espace",
+          "Matabiau"
+        ]
+      },
+      {
+        "name": "Montpellier",
+        "lat": 43.6108,
+        "lon": 3.8767,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Place de la Comédie",
+          "Promenade du Peyrou"
+        ],
+        "specialties": [
+          "Grisettes de Montpellier",
+          "Languedoc wines"
+        ],
+        "transport": "Saint-Roch and Sud de France TGV stations link to vibrant artist-designed tram lines.",
+        "lookupTerms": [
+          "Montpellier",
+          "Place de la Comédie",
+          "Promenade du Peyrou",
+          "Saint-Roch"
+        ]
+      },
+      {
+        "name": "Carcassonne",
+        "lat": 43.213,
+        "lon": 2.3491,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Cité de Carcassonne",
+          "Canal du Midi"
+        ],
+        "specialties": [
+          "Carcassonne cassoulet",
+          "Minervois wine"
+        ],
+        "transport": "Mainline trains between Toulouse and Narbonne stop beside the Canal du Midi harbour.",
+        "lookupTerms": [
+          "Carcassonne",
+          "Cité de Carcassonne",
+          "Canal du Midi",
+          "Narbonne"
+        ]
+      },
+      {
+        "name": "Nîmes",
+        "lat": 43.8367,
+        "lon": 4.3601,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Arena of Nîmes",
+          "Maison Carrée"
+        ],
+        "specialties": [
+          "Brandade de morue",
+          "Picholine olives"
+        ],
+        "transport": "High-speed TGV trains connect Nîmes directly with Paris, Lyon, Marseille and Barcelona.",
+        "lookupTerms": [
+          "Nîmes",
+          "Arena of Nîmes",
+          "Maison Carrée",
+          "Barcelona"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Occitanie",
+      "Pont du Gard",
+      "Cité de Carcassonne",
+      "Place du Capitole",
+      "Roquefort",
+      "TGV",
+      "Montpellier",
+      "Nîmes",
+      "Toulouse-Blagnac Airport",
+      "Canal du Midi",
+      "Central Pyrenees",
+      "Gavarnie",
+      "Gorges du Tarn",
+      "Causses",
+      "Camargue Gardoise",
+      "Aigues-Mortes",
+      "Languedoc",
+      "Université de Montpellier",
+      "Université de Toulouse",
+      "Université Toulouse - Jean Jaurès",
+      "Toulouse"
+    ]
+  },
+  "FR-PAC": {
+    "id": "FR-PAC",
+    "name": "Provence-Alpes-Côte d'Azur",
+    "country": "France",
+    "tagline": "Limestone calanques, fragrant lavender plateaux and sunlit Riviera ports",
+    "landmark": {
+      "name": "Notre-Dame de la Garde",
+      "type": "basilica",
+      "c1": "#e8e0cf",
+      "c2": "#7b8c7d",
+      "c3": "#3d87b8"
+    },
+    "attractions": [
+      "Palais des Papes",
+      "Calanques National Park",
+      "Promenade des Anglais"
+    ],
+    "specialties": [
+      "Bouillabaisse",
+      "Calissons d'Aix",
+      "Salade niçoise"
+    ],
+    "transport": "TGV Méditerranée links Paris with Avignon, Aix-en-Provence, Marseille and Nice, alongside Marseille Provence and Nice Côte d'Azur airports.",
+    "landscapes": [
+      {
+        "name": "Calanques",
+        "description": "White limestone coves plunging into crystalline Mediterranean waters between Marseille and Cassis."
+      },
+      {
+        "name": "Verdon Gorge",
+        "description": "Dramatic turquoise river canyon carved up to 700 metres deep through Haute-Provence."
+      },
+      {
+        "name": "Valensole Plateau",
+        "description": "Rolling summer fields of purple lavender and golden wheat beneath the Southern Alps."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Aromatic herbs and olive groves",
+        "description": "Sunlit limestone hillsides yielding lavender oil, thyme, rosemary and olive oils."
+      },
+      {
+        "name": "Mediterranean maritime ports",
+        "description": "Deep-water harbours centred on Marseille-Fos handling ferries, cruises and Mediterranean trade."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Aix-Marseille Université",
+        "description": "France's largest French-speaking university, leading in Mediterranean oceanography, astronomy and law."
+      },
+      {
+        "name": "Université Côte d'Azur",
+        "description": "Research university based in Nice and Sophia Antipolis specialising in AI, earth sciences and arts."
+      },
+      {
+        "name": "Avignon Université",
+        "description": "Historic university founded in 1303 focusing on culture, digital humanities and agronomy."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Marseille",
+        "lat": 43.2965,
+        "lon": 5.3698,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Notre-Dame de la Garde",
+          "Old Port of Marseille"
+        ],
+        "specialties": [
+          "Bouillabaisse",
+          "Navettes biscuits"
+        ],
+        "transport": "Saint-Charles TGV station, two metro lines, coastal ferries and Marseille Provence Airport serve the port.",
+        "lookupTerms": [
+          "Marseille",
+          "Notre-Dame de la Garde",
+          "Old Port of Marseille",
+          "Saint-Charles"
+        ]
+      },
+      {
+        "name": "Nice",
+        "lat": 43.7102,
+        "lon": 7.262,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Promenade des Anglais",
+          "Castle Hill"
+        ],
+        "specialties": [
+          "Salade niçoise",
+          "Pissaladière"
+        ],
+        "transport": "Nice Côte d'Azur Airport connects to the centre by tram, with coastal TER trains along the Riviera.",
+        "lookupTerms": [
+          "Nice",
+          "Promenade des Anglais",
+          "Castle Hill",
+          "Nice Côte d'Azur Airport"
+        ]
+      },
+      {
+        "name": "Avignon",
+        "lat": 43.9493,
+        "lon": 4.8055,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Palais des Papes",
+          "Pont d'Avignon"
+        ],
+        "specialties": [
+          "Papaline d'Avignon",
+          "Châteauneuf-du-Pape wine"
+        ],
+        "transport": "Avignon TGV station connects via quick rail shuttle to the walled centre along the Rhône.",
+        "lookupTerms": [
+          "Avignon",
+          "Palais des Papes",
+          "Pont d'Avignon",
+          "Rhône"
+        ]
+      },
+      {
+        "name": "Aix-en-Provence",
+        "lat": 43.5297,
+        "lon": 5.4474,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Cours Mirabeau",
+          "Atelier de Cézanne"
+        ],
+        "specialties": [
+          "Calissons d'Aix",
+          "Coteaux d'Aix wine"
+        ],
+        "transport": "Express shuttles link the historic centre with Aix-en-Provence TGV station and Marseille.",
+        "lookupTerms": [
+          "Aix-en-Provence",
+          "Cours Mirabeau",
+          "Atelier de Cézanne"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Provence-Alpes-Côte d'Azur",
+      "Notre-Dame de la Garde",
+      "Palais des Papes",
+      "Calanques National Park",
+      "Promenade des Anglais",
+      "TGV Méditerranée",
+      "Paris",
+      "Avignon",
+      "Aix-en-Provence",
+      "Marseille",
+      "Nice",
+      "Calanques",
+      "Cassis",
+      "Verdon Gorge",
+      "Valensole Plateau",
+      "Southern Alps",
+      "Marseille-Fos",
+      "Aix-Marseille Université",
+      "Université Côte d'Azur",
+      "Sophia Antipolis",
+      "Avignon Université"
+    ]
+  },
+  "FR-PDL": {
+    "id": "FR-PDL",
+    "name": "Pays de la Loire",
+    "country": "France",
+    "tagline": "Loire fortresses, Atlantic salt marshes and inventive river-port heritage",
+    "landmark": {
+      "name": "Château d'Angers",
+      "type": "castle",
+      "c1": "#6a6e75",
+      "c2": "#dcd5c5",
+      "c3": "#5b8963"
+    },
+    "attractions": [
+      "Château d'Angers",
+      "Machines of the Isle of Nantes",
+      "Fontevraud Abbey"
+    ],
+    "specialties": [
+      "Guérande sea salt",
+      "Muscadet wine",
+      "Rillettes du Mans"
+    ],
+    "transport": "TGV Atlantique links Paris with Le Mans, Angers and Nantes, with Nantes Atlantique Airport serving western routes.",
+    "landscapes": [
+      {
+        "name": "Guérande Salt Marshes",
+        "description": "Geometric clay evaporation basins worked by hand since medieval times along the Atlantic coast."
+      },
+      {
+        "name": "Lower Loire Estuary",
+        "description": "Tidal islands, riverside vineyards and wide marshes opening towards Saint-Nazaire."
+      },
+      {
+        "name": "Marais Poitevin",
+        "description": "Canopy-shaded canals and wet meadows bordering the southern Vendée."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Atlantic salt and shellfish",
+        "description": "Solar-evaporated fleur de sel from Guérande and oyster beds along the Vendée coast."
+      },
+      {
+        "name": "Atlantic offshore wind",
+        "description": "Steady ocean winds off Saint-Nazaire powering France's first commercial offshore wind farm."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Nantes Université",
+        "description": "Major public university in Nantes spanning marine engineering, health and humanities."
+      },
+      {
+        "name": "Université d'Angers",
+        "description": "Research university in Angers noted for plant science, tourism and medicine."
+      },
+      {
+        "name": "Le Mans Université",
+        "description": "University in Le Mans recognised internationally for acoustics and materials research."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Nantes",
+        "lat": 47.2184,
+        "lon": -1.5536,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Machines of the Isle of Nantes",
+          "Château des Ducs de Bretagne"
+        ],
+        "specialties": [
+          "Gâteau nantais",
+          "Muscadet wine"
+        ],
+        "transport": "TGV trains reach Paris in two hours, backed by trams, Navibus river ferries and Nantes Atlantique Airport.",
+        "lookupTerms": [
+          "Nantes",
+          "Machines of the Isle of Nantes",
+          "Château des Ducs de Bretagne",
+          "Navibus"
+        ]
+      },
+      {
+        "name": "Angers",
+        "lat": 47.4784,
+        "lon": -0.5632,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Château d'Angers",
+          "Apocalypse Tapestry"
+        ],
+        "specialties": [
+          "Cointreau orange liqueur",
+          "Quernons d'ardoise"
+        ],
+        "transport": "Angers-Saint-Laud TGV station links directly to three tram lines crossing the River Maine.",
+        "lookupTerms": [
+          "Angers",
+          "Château d'Angers",
+          "Apocalypse Tapestry",
+          "River Maine"
+        ]
+      },
+      {
+        "name": "Le Mans",
+        "lat": 48.0061,
+        "lon": 0.1996,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Cité Plantagenêt",
+          "24 Hours of Le Mans Museum"
+        ],
+        "specialties": [
+          "Rillettes du Mans",
+          "Sablé shortbread"
+        ],
+        "transport": "High-speed rail reaches Paris-Montparnasse in under an hour, with trams serving the circuit and old town.",
+        "lookupTerms": [
+          "Le Mans",
+          "Cité Plantagenêt",
+          "24 Hours of Le Mans Museum",
+          "Paris-Montparnasse"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Pays de la Loire",
+      "Château d'Angers",
+      "Machines of the Isle of Nantes",
+      "Fontevraud Abbey",
+      "Guérande",
+      "TGV Atlantique",
+      "Paris",
+      "Le Mans",
+      "Angers",
+      "Nantes",
+      "Nantes Atlantique Airport",
+      "Guérande Salt Marshes",
+      "Lower Loire Estuary",
+      "Saint-Nazaire",
+      "Marais Poitevin",
+      "Vendée",
+      "Nantes Université",
+      "Université d'Angers",
+      "Le Mans Université"
+    ]
+  },
   "IE-C": {
     "id": "IE-C",
     "name": "Connacht",
