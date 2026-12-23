@@ -662,13 +662,15 @@ class ValidateContentTest(unittest.TestCase):
     def test_checked_in_destinations_json_passes_partial_validation(self):
         checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
         report = validate(checked_in, allow_partial=True)
-        expected_ids = sorted([
-            "IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC",
+        expected_validated = sorted([
             "FR-ARA", "FR-BFC", "FR-BRE", "FR-COR", "FR-CVL", "FR-GES",
             "FR-HDF", "FR-IDF", "FR-NAQ", "FR-NOR", "FR-OCC", "FR-PAC", "FR-PDL",
+            "GB-EE", "GB-EMD", "GB-LND", "GB-NEE", "GB-NIR", "GB-NWE",
+            "GB-SCT", "GB-SEE", "GB-SWE", "GB-WLS", "GB-WMD", "GB-YTH",
+            "IE-C", "IE-L", "IE-M", "IE-U", "LU", "MC",
         ])
-        self.assertEqual(report["validated"], expected_ids)
-        self.assertEqual(len(report["missing"]), 35)
+        self.assertEqual(report["validated"], expected_validated)
+        self.assertEqual(len(report["missing"]), 23)
 
     def test_france_destinations_meet_ticket_03_requirements(self):
         checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
@@ -712,6 +714,74 @@ class ValidateContentTest(unittest.TestCase):
         self.assertEqual(checked_in["FR-IDF"]["landmark"]["name"], "Eiffel Tower")
         self.assertEqual(checked_in["FR-IDF"]["landmark"]["type"], "eiffel_tower")
         self.assertGreaterEqual(len(landmark_types), 8, "French landmarks should use varied drawing types")
+
+    def test_united_kingdom_destinations_contract(self):
+        checked_in = json.loads((ROOT / "data/destinations.json").read_text(encoding="utf8"))
+        uk_capitals = {
+            "GB-LND": "London",
+            "GB-SCT": "Edinburgh",
+            "GB-WLS": "Cardiff",
+            "GB-NIR": "Belfast",
+        }
+        uk_main_cities = {
+            "GB-NEE": "Newcastle upon Tyne",
+            "GB-NWE": "Manchester",
+            "GB-YTH": "Leeds",
+            "GB-EMD": "Nottingham",
+            "GB-WMD": "Birmingham",
+            "GB-EE": "Norwich",
+            "GB-SEE": "Brighton",
+            "GB-SWE": "Bristol",
+        }
+        english_ids = {"GB-LND", *uk_main_cities.keys()}
+        nation_langs = {"GB-WLS": "cy", "GB-SCT": "gd", "GB-NIR": "ga"}
+
+        for code, expected_cap in uk_capitals.items():
+            self.assertIn(code, checked_in, f"Missing UK Capital Destination {code}")
+            dest = checked_in[code]
+            caps = [c["name"] for c in dest["cities"] if c["capital"]]
+            mains = [c["name"] for c in dest["cities"] if c["mainCity"]]
+            self.assertEqual(caps, [expected_cap], f"{code}: expected capital {expected_cap}")
+            self.assertEqual(mains, [], f"{code}: capital destination must not mark mainCity")
+
+        for code, expected_main in uk_main_cities.items():
+            self.assertIn(code, checked_in, f"Missing English Main-city Destination {code}")
+            dest = checked_in[code]
+            caps = [c["name"] for c in dest["cities"] if c["capital"]]
+            mains = [c["name"] for c in dest["cities"] if c["mainCity"]]
+            self.assertEqual(mains, [expected_main], f"{code}: expected main city {expected_main}")
+            self.assertEqual(caps, [], f"{code}: English region must never mark a capital")
+            # Ensure profile text never calls the English region's Main city a capital
+            all_text = json.dumps(dest, ensure_ascii=False)
+            self.assertNotRegex(
+                all_text,
+                r"\bregional capital\b|\bcapital of\b|\bits capital\b|\bthe capital\b",
+                f"{code}: English region outside London must never call its Main city a capital",
+            )
+
+        # Official localNames: English regions have none; Wales=cy, Scotland=gd, Northern Ireland=ga
+        for code in english_ids:
+            dest = checked_in[code]
+            self.assertNotIn("localNames", dest, f"{code}: English region must not define localNames")
+            for city in dest["cities"]:
+                self.assertNotIn("localNames", city, f"{code}.{city['name']}: English city must not define localNames")
+
+        for code, expected_lang in nation_langs.items():
+            dest = checked_in[code]
+            self.assertTrue(dest.get("localNames"), f"{code}: expected official localNames ({expected_lang})")
+            for item in dest["localNames"]:
+                self.assertEqual(item["lang"], expected_lang)
+            for city in dest["cities"]:
+                for item in city.get("localNames", []):
+                    self.assertEqual(item["lang"], expected_lang)
+
+        # Dedicated Big Ben landmark type for London
+        self.assertEqual(checked_in["GB-LND"]["landmark"]["type"], "big_ben")
+        self.assertIn("Big Ben", checked_in["GB-LND"]["landmark"]["name"])
+
+        # Derry/Londonderry present in Northern Ireland
+        nir_cities = [c["name"] for c in checked_in["GB-NIR"]["cities"]]
+        self.assertIn("Derry/Londonderry", nir_cities)
 
     def test_cli_reports_missing_destinations(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -2170,6 +2170,2194 @@
       "Le Mans Université"
     ]
   },
+  "GB-EE": {
+    "id": "GB-EE",
+    "name": "East of England",
+    "country": "United Kingdom",
+    "tagline": "Fenland skies, medieval wool towns, Cambridge courtyards and broad Norfolk waterways",
+    "landmark": {
+      "name": "King's College Chapel",
+      "type": "cathedral",
+      "c1": "#e6ddc8",
+      "c2": "#567d46",
+      "c3": "#5c8cb5"
+    },
+    "attractions": [
+      "King's College Chapel",
+      "Norwich Cathedral",
+      "Sutton Hoo"
+    ],
+    "specialties": [
+      "Cromer crab",
+      "Colchester oysters",
+      "Newmarket sausages"
+    ],
+    "transport": "Greater Anglia trains, the East Coast Main Line, Stansted Airport and Harwich International Port connect the region with London and the North Sea.",
+    "landscapes": [
+      {
+        "name": "The Broads",
+        "description": "Navigable rivers and shallow lakes formed from medieval peat workings across Norfolk and Suffolk."
+      },
+      {
+        "name": "North Norfolk Coast",
+        "description": "Tidal salt marshes, shingle spits and seal colonies stretching from Hunstanton to Cromer."
+      },
+      {
+        "name": "The Fens",
+        "description": "Drained black-earth plains criss-crossed by straight lodes beneath vast open horizons."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Fenland arable soils",
+        "description": "Deep fertile silt and peat farmland producing a large share of Britain's wheat, sugar beet and vegetables."
+      },
+      {
+        "name": "North Sea offshore wind",
+        "description": "Major wind-turbine arrays off the Norfolk and Suffolk coast supplying clean electricity to the national grid."
+      },
+      {
+        "name": "Felixstowe deep-water port",
+        "description": "Britain's busiest container terminal linking eastern trade routes with rail freight corridors."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Cambridge",
+        "description": "Collegiate research university founded in 1209, renowned for mathematics, sciences and historic riverfront courts."
+      },
+      {
+        "name": "University of East Anglia",
+        "description": "Modernist Norwich campus noted for climate science and creative writing."
+      },
+      {
+        "name": "University of Essex",
+        "description": "Colchester campus recognised for social sciences, human rights and data analytics."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Norwich",
+        "lat": 52.6309,
+        "lon": 1.2974,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Norwich Castle",
+          "Elm Hill"
+        ],
+        "specialties": [
+          "Cromer crab",
+          "Norfolk mustard"
+        ],
+        "transport": "Frequent Greater Anglia trains link Norwich station with London Liverpool Street, Cambridge and Sheringham.",
+        "lookupTerms": [
+          "Norwich",
+          "Norwich Castle",
+          "Elm Hill",
+          "London Liverpool Street",
+          "Sheringham"
+        ]
+      },
+      {
+        "name": "Cambridge",
+        "lat": 52.2053,
+        "lon": 0.1218,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "King's College Chapel",
+          "Fitzwilliam Museum"
+        ],
+        "specialties": [
+          "Chelsea buns",
+          "Fenland celery"
+        ],
+        "transport": "Fast rail links run to London King's Cross, paired with extensive cycleways along the River Cam.",
+        "lookupTerms": [
+          "Cambridge",
+          "Fitzwilliam Museum",
+          "London King's Cross",
+          "River Cam"
+        ]
+      },
+      {
+        "name": "Colchester",
+        "lat": 51.8959,
+        "lon": 0.8919,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Colchester Castle",
+          "Firstsite Gallery"
+        ],
+        "specialties": [
+          "Colchester oysters",
+          "Essex honey"
+        ],
+        "transport": "Mainline trains stop at Colchester station on the Great Eastern corridor between Ipswich and London.",
+        "lookupTerms": [
+          "Colchester",
+          "Colchester Castle",
+          "Firstsite Gallery",
+          "Ipswich"
+        ]
+      },
+      {
+        "name": "Peterborough",
+        "lat": 52.5695,
+        "lon": -0.2405,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Peterborough Cathedral",
+          "Flag Fen"
+        ],
+        "specialties": [
+          "Newmarket sausages",
+          "Fenland apples"
+        ],
+        "transport": "East Coast Main Line expresses stop at Peterborough with connections across the River Nene valley.",
+        "lookupTerms": [
+          "Peterborough",
+          "Peterborough Cathedral",
+          "Flag Fen",
+          "River Nene"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "East of England",
+      "King's College Chapel",
+      "Norwich Cathedral",
+      "Sutton Hoo",
+      "Greater Anglia",
+      "East Coast Main Line",
+      "Stansted Airport",
+      "Harwich International Port",
+      "London",
+      "North Sea",
+      "The Broads",
+      "Norfolk",
+      "Suffolk",
+      "North Norfolk Coast",
+      "Hunstanton",
+      "Cromer",
+      "The Fens",
+      "Felixstowe",
+      "University of Cambridge",
+      "University of East Anglia",
+      "Norwich",
+      "University of Essex",
+      "Colchester",
+      "Cambridge"
+    ]
+  },
+  "GB-EMD": {
+    "id": "GB-EMD",
+    "name": "East Midlands",
+    "country": "United Kingdom",
+    "tagline": "Limestone dales, cathedral hilltops, Sherwood oaks and historic market towns",
+    "landmark": {
+      "name": "Chatsworth House",
+      "type": "palace",
+      "c1": "#e5cfa3",
+      "c2": "#5b8a57",
+      "c3": "#6b8fa3"
+    },
+    "attractions": [
+      "Chatsworth House",
+      "Lincoln Cathedral",
+      "Sherwood Forest"
+    ],
+    "specialties": [
+      "Stilton cheese",
+      "Melton Mowbray pork pie",
+      "Bakewell tart"
+    ],
+    "transport": "The Midland Main Line, East Midlands Airport and M1 motorway link Nottingham, Derby, Leicester and Lincoln across central England.",
+    "landscapes": [
+      {
+        "name": "Peak District",
+        "description": "Gritstone edges and steep limestone valleys including Dovedale and Hope Valley."
+      },
+      {
+        "name": "Lincolnshire Wolds",
+        "description": "Rolling chalk hills and sheltered market villages rising above the eastern marshes."
+      },
+      {
+        "name": "Trent Valley",
+        "description": "Broad meandering river plains lined with wetlands, locks and brick mills."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Peak limestone",
+        "description": "Carboniferous rock beds across Derbyshire providing building stone and industrial lime."
+      },
+      {
+        "name": "Vale of Belvoir pastures",
+        "description": "Rich grazing meadows supplying milk for traditional blue-veined cheeses."
+      },
+      {
+        "name": "Derwent Valley water power",
+        "description": "Fast-flowing Pennine streams that powered Britain's earliest water-driven cotton mills."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Nottingham",
+        "description": "Parkland research university noted for pharmacy, engineering and green chemistry."
+      },
+      {
+        "name": "University of Leicester",
+        "description": "Civic university famous for genetic fingerprinting research and space science."
+      },
+      {
+        "name": "Loughborough University",
+        "description": "Campus university in Leicestershire renowned for sport science, design and engineering."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Nottingham",
+        "lat": 52.9548,
+        "lon": -1.1581,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Nottingham Castle",
+          "City of Caves"
+        ],
+        "specialties": [
+          "Stilton cheese",
+          "Nottingham lace"
+        ],
+        "transport": "NET trams link Nottingham railway station with historic lace-market streets and Sherwood bus routes.",
+        "lookupTerms": [
+          "Nottingham",
+          "Nottingham Castle",
+          "City of Caves",
+          "NET"
+        ]
+      },
+      {
+        "name": "Leicester",
+        "lat": 52.6369,
+        "lon": -1.1398,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "King Richard III Visitor Centre",
+          "National Space Centre"
+        ],
+        "specialties": [
+          "Red Leicester cheese",
+          "Melton Mowbray pork pie"
+        ],
+        "transport": "Hourly Midland Main Line expresses reach Leicester from St Pancras in little over an hour.",
+        "lookupTerms": [
+          "Leicester",
+          "King Richard III Visitor Centre",
+          "National Space Centre",
+          "St Pancras"
+        ]
+      },
+      {
+        "name": "Lincoln",
+        "lat": 53.2307,
+        "lon": -0.5406,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Lincoln Cathedral",
+          "Lincoln Castle"
+        ],
+        "specialties": [
+          "Lincolnshire plum bread",
+          "Lincolnshire sausages"
+        ],
+        "transport": "Regional trains arrive below Steep Hill with direct services to Newark, Nottingham and London.",
+        "lookupTerms": [
+          "Lincoln",
+          "Lincoln Castle",
+          "Steep Hill",
+          "Newark"
+        ]
+      },
+      {
+        "name": "Derby",
+        "lat": 52.9225,
+        "lon": -1.4746,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Museum of Making",
+          "Derby Cathedral"
+        ],
+        "specialties": [
+          "Bakewell tart",
+          "Royal Crown Derby porcelain"
+        ],
+        "transport": "Major railway junction beside the River Derwent with frequent buses north into the Peak District.",
+        "lookupTerms": [
+          "Derby",
+          "Museum of Making",
+          "Derby Cathedral",
+          "River Derwent"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "East Midlands",
+      "Chatsworth House",
+      "Lincoln Cathedral",
+      "Sherwood Forest",
+      "Midland Main Line",
+      "East Midlands Airport",
+      "Nottingham",
+      "Derby",
+      "Leicester",
+      "Lincoln",
+      "Peak District",
+      "Dovedale",
+      "Hope Valley",
+      "Lincolnshire Wolds",
+      "Trent Valley",
+      "Derbyshire",
+      "Vale of Belvoir",
+      "Derwent Valley",
+      "University of Nottingham",
+      "University of Leicester",
+      "Loughborough University",
+      "Leicestershire"
+    ]
+  },
+  "GB-LND": {
+    "id": "GB-LND",
+    "name": "London",
+    "country": "United Kingdom",
+    "tagline": "Thames bridges, royal parks, world museums and centuries of global maritime trade",
+    "landmark": {
+      "name": "Big Ben",
+      "type": "big_ben",
+      "c1": "#e0c892",
+      "c2": "#3b596e",
+      "c3": "#d49b38"
+    },
+    "attractions": [
+      "Tower of London",
+      "British Museum",
+      "Big Ben"
+    ],
+    "specialties": [
+      "Pie and mash",
+      "Jellied eels",
+      "East End beigels"
+    ],
+    "transport": "The Underground, Elizabeth line, red buses, Thames Clippers, Heathrow Airport and Eurostar at St Pancras International connect every corner of the capital.",
+    "landscapes": [
+      {
+        "name": "River Thames",
+        "description": "Tidal waterway sweeping past Westminster, the South Bank, Greenwich and royal riverside meadows."
+      },
+      {
+        "name": "Hampstead Heath",
+        "description": "Ancient woodland, swimming ponds and Parliament Hill's sweeping skyline vista."
+      },
+      {
+        "name": "Richmond Park",
+        "description": "Expansive former royal hunting park with veteran oaks and free-roaming red and fallow deer."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Thames tidal estuary",
+        "description": "Deep navigable tideway supporting historic river trade, marsh wildlife and modern river buses."
+      },
+      {
+        "name": "Chalk aquifer",
+        "description": "Deep groundwater beneath the London Basin supplying drinking water alongside the Thames reservoirs."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University College London",
+        "description": "Multidisciplinary Bloomsbury research university founded in 1826."
+      },
+      {
+        "name": "Imperial College London",
+        "description": "South Kensington institution specialising in science, engineering, medicine and business."
+      },
+      {
+        "name": "London School of Economics",
+        "description": "Central social-science university in Holborn famed for economics, politics and law."
+      }
+    ],
+    "cities": [
+      {
+        "name": "London",
+        "lat": 51.5072,
+        "lon": -0.1276,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Tower of London",
+          "British Museum"
+        ],
+        "specialties": [
+          "Pie and mash",
+          "East End beigels"
+        ],
+        "transport": "Eleven Underground lines, the Overground and the Elizabeth line radiate from Westminster and the City.",
+        "lookupTerms": [
+          "London",
+          "Overground",
+          "Westminster"
+        ]
+      },
+      {
+        "name": "Greenwich",
+        "lat": 51.4826,
+        "lon": -0.0077,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Royal Observatory Greenwich",
+          "Cutty Sark"
+        ],
+        "specialties": [
+          "Jellied eels",
+          "Greenwich Market street food"
+        ],
+        "transport": "Docklands Light Railway trains and Thames river boats arrive steps from the maritime park.",
+        "lookupTerms": [
+          "Greenwich",
+          "Royal Observatory Greenwich",
+          "Cutty Sark",
+          "Docklands Light Railway"
+        ]
+      },
+      {
+        "name": "Richmond",
+        "lat": 51.4613,
+        "lon": -0.3037,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Kew Gardens",
+          "Ham House"
+        ],
+        "specialties": [
+          "Maids of Honour tarts",
+          "Riverside cream tea"
+        ],
+        "transport": "District line trains, Overground services and Waterloo mainline rail serve Richmond beside the Thames.",
+        "lookupTerms": [
+          "Richmond",
+          "Kew Gardens",
+          "Ham House",
+          "District line",
+          "Waterloo"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "London",
+      "Big Ben",
+      "Tower of London",
+      "British Museum",
+      "Elizabeth line",
+      "Thames Clippers",
+      "Heathrow Airport",
+      "Eurostar",
+      "St Pancras International",
+      "River Thames",
+      "Westminster",
+      "South Bank",
+      "Greenwich",
+      "Hampstead Heath",
+      "Parliament Hill",
+      "Richmond Park",
+      "London Basin",
+      "University College London",
+      "Bloomsbury",
+      "Imperial College London",
+      "South Kensington",
+      "London School of Economics",
+      "Holborn"
+    ]
+  },
+  "GB-NEE": {
+    "id": "GB-NEE",
+    "name": "North East England",
+    "country": "United Kingdom",
+    "tagline": "Roman frontier walls, dramatic Northumberland castles, Tyne bridges and Durham's hilltop cathedral",
+    "landmark": {
+      "name": "Angel of the North",
+      "type": "monument",
+      "c1": "#a8563b",
+      "c2": "#598252",
+      "c3": "#6c8ea6"
+    },
+    "attractions": [
+      "Hadrian's Wall",
+      "Durham Cathedral",
+      "Angel of the North"
+    ],
+    "specialties": [
+      "Stottie cake",
+      "Pease pudding",
+      "Craster kippers"
+    ],
+    "transport": "The East Coast Main Line, Tyne and Wear Metro, Newcastle International Airport and Port of Tyne ferries link the coast with Scotland and the south.",
+    "landscapes": [
+      {
+        "name": "Northumberland Coast",
+        "description": "Sweeping dune beaches guarded by Bamburgh Castle and tidal causeways to Lindisfarne."
+      },
+      {
+        "name": "North Pennines",
+        "description": "High heather moorland, waterfalls like High Force and dark-sky valleys."
+      },
+      {
+        "name": "Cheviot Hills",
+        "description": "Rounded volcanic uplands straddling the upland boundary between England and Scotland."
+      }
+    ],
+    "resources": [
+      {
+        "name": "North Sea offshore wind",
+        "description": "Deep-water engineering yards along the River Tyne and River Tees building offshore turbines."
+      },
+      {
+        "name": "Kielder Forest",
+        "description": "England's largest working forest and reservoir supplying sustainable timber and hydroelectricity."
+      },
+      {
+        "name": "Northumberland fisheries",
+        "description": "Inshore boats landing crab, lobster and herring along coastal harbours from Amble to Seahouses."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Durham University",
+        "description": "Collegiate research university founded in 1832 beside Durham's UNESCO World Heritage peninsula."
+      },
+      {
+        "name": "Newcastle University",
+        "description": "Red-brick civic university noted for marine technology, medicine and ageing research."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Newcastle upon Tyne",
+        "lat": 54.9783,
+        "lon": -1.6178,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Tyne Bridge",
+          "Grainger Town"
+        ],
+        "specialties": [
+          "Stottie cake",
+          "Pease pudding"
+        ],
+        "transport": "Tyne and Wear Metro trains link Central Station, the Quayside and Newcastle International Airport.",
+        "lookupTerms": [
+          "Newcastle upon Tyne",
+          "Tyne Bridge",
+          "Grainger Town",
+          "Central Station",
+          "Quayside"
+        ]
+      },
+      {
+        "name": "Durham",
+        "lat": 54.7753,
+        "lon": -1.5849,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Durham Cathedral",
+          "Durham Castle"
+        ],
+        "specialties": [
+          "Singin' hinny",
+          "Durham mustard"
+        ],
+        "transport": "East Coast Main Line trains stop on the viaduct overlooking the River Wear peninsula.",
+        "lookupTerms": [
+          "Durham",
+          "Durham Castle",
+          "River Wear"
+        ]
+      },
+      {
+        "name": "Alnwick",
+        "lat": 55.4134,
+        "lon": -1.7067,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Alnwick Castle",
+          "The Alnwick Garden"
+        ],
+        "specialties": [
+          "Craster kippers",
+          "Northumbrian nettle cheese"
+        ],
+        "transport": "Buses connect Alnwick with Alnmouth railway station on the East Coast Main Line.",
+        "lookupTerms": [
+          "Alnwick",
+          "Alnwick Castle",
+          "The Alnwick Garden",
+          "Alnmouth"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "North East England",
+      "Angel of the North",
+      "Hadrian's Wall",
+      "Durham Cathedral",
+      "East Coast Main Line",
+      "Tyne and Wear Metro",
+      "Newcastle International Airport",
+      "Port of Tyne",
+      "Scotland",
+      "Northumberland Coast",
+      "Bamburgh Castle",
+      "Lindisfarne",
+      "North Pennines",
+      "High Force",
+      "Cheviot Hills",
+      "River Tyne",
+      "River Tees",
+      "Kielder Forest",
+      "Amble",
+      "Seahouses",
+      "Durham University",
+      "Newcastle University"
+    ]
+  },
+  "GB-NIR": {
+    "id": "GB-NIR",
+    "name": "Northern Ireland",
+    "country": "United Kingdom",
+    "localNames": [
+      {
+        "name": "Tuaisceart Éireann",
+        "lang": "ga"
+      }
+    ],
+    "tagline": "Hexagonal basalt coasts, walled river cities, granite mountains and Lough Neagh shores",
+    "landmark": {
+      "name": "Giant's Causeway",
+      "type": "basalt_columns",
+      "c1": "#5c646b",
+      "c2": "#3c7e9e",
+      "c3": "#538a5e"
+    },
+    "attractions": [
+      "Giant's Causeway",
+      "Titanic Belfast",
+      "Derry/Londonderry City Walls"
+    ],
+    "specialties": [
+      "Soda farls",
+      "Armagh Bramley apples",
+      "Lough Neagh eel"
+    ],
+    "transport": "Translink trains and buses serve Belfast, Derry/Londonderry and Armagh, while the cross-border Enterprise rail service runs to Dublin alongside ferries to Scotland and England.",
+    "landscapes": [
+      {
+        "name": "Mourne Mountains",
+        "description": "Granite peaks crowned by Slieve Donard sweeping down to the Irish Sea."
+      },
+      {
+        "name": "Causeway Coast",
+        "description": "Volcanic sea cliffs, rope bridges and interlocking basalt columns along the north coast."
+      },
+      {
+        "name": "Fermanagh Lakelands",
+        "description": "Island-studded waterways of Lough Erne winding through wooded limestone hills near the land border with Ireland."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Lough Neagh freshwater fishery",
+        "description": "The largest freshwater lake in Britain and Ireland, sustaining traditional wild eel fisheries."
+      },
+      {
+        "name": "Armagh orchards",
+        "description": "Sheltered drumlin hills cultivating crisp cooking apples with protected geographical status."
+      },
+      {
+        "name": "Belfast Harbour maritime hub",
+        "description": "Deep-water port supporting offshore wind assembly, freight ferries and engineering."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Queen's University Belfast",
+        "description": "Russell Group research university founded in 1845, housed in Gothic Revival red brick."
+      },
+      {
+        "name": "Ulster University",
+        "description": "Multi-campus university with major centres in Belfast, Coleraine and Derry/Londonderry."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Belfast",
+        "localNames": [
+          {
+            "name": "Béal Feirste",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.5973,
+        "lon": -5.9301,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Titanic Belfast",
+          "St George's Market"
+        ],
+        "specialties": [
+          "Soda farls",
+          "Yellowman honeycomb"
+        ],
+        "transport": "Grand Central Station links regional trains, Glider rapid transit and cross-border Enterprise services to Dublin.",
+        "lookupTerms": [
+          "Belfast",
+          "St George's Market",
+          "Grand Central Station",
+          "Glider"
+        ]
+      },
+      {
+        "name": "Derry/Londonderry",
+        "localNames": [
+          {
+            "name": "Doire",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.9966,
+        "lon": -7.3086,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Derry/Londonderry City Walls",
+          "Peace Bridge"
+        ],
+        "specialties": [
+          "Foyle seafood chowder",
+          "Wheaten bread"
+        ],
+        "transport": "Scenic coastal trains run beside Lough Foyle from Belfast to Waterside station across the River Foyle.",
+        "lookupTerms": [
+          "Derry/Londonderry",
+          "Peace Bridge",
+          "Lough Foyle",
+          "River Foyle"
+        ]
+      },
+      {
+        "name": "Armagh",
+        "localNames": [
+          {
+            "name": "Ard Mhacha",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.3503,
+        "lon": -6.6528,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Armagh Observatory and Planetarium",
+          "Navan Fort"
+        ],
+        "specialties": [
+          "Armagh Bramley apples",
+          "Craft cider"
+        ],
+        "transport": "Frequent Goldliner coaches connect Armagh with Belfast and Portadown railway station.",
+        "lookupTerms": [
+          "Armagh",
+          "Armagh Observatory and Planetarium",
+          "Navan Fort",
+          "Portadown"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Northern Ireland",
+      "Giant's Causeway",
+      "Titanic Belfast",
+      "Derry/Londonderry City Walls",
+      "Lough Neagh",
+      "Translink",
+      "Belfast",
+      "Derry/Londonderry",
+      "Armagh",
+      "Enterprise",
+      "Dublin",
+      "Scotland",
+      "Mourne Mountains",
+      "Slieve Donard",
+      "Irish Sea",
+      "Causeway Coast",
+      "Fermanagh Lakelands",
+      "Lough Erne",
+      "Belfast Harbour",
+      "Queen's University Belfast",
+      "Ulster University",
+      "Coleraine"
+    ]
+  },
+  "GB-NWE": {
+    "id": "GB-NWE",
+    "name": "North West England",
+    "country": "United Kingdom",
+    "tagline": "Glacial Lakeland fells, maritime Liverpool docks, Roman Chester walls and Manchester's creative quarters",
+    "landmark": {
+      "name": "Royal Liver Building",
+      "type": "clock_tower",
+      "c1": "#dcd7cc",
+      "c2": "#4d7f76",
+      "c3": "#487aa3"
+    },
+    "attractions": [
+      "Lake District",
+      "Royal Albert Dock",
+      "Chester City Walls"
+    ],
+    "specialties": [
+      "Eccles cakes",
+      "Cumberland sausage",
+      "Lancashire hotpot"
+    ],
+    "transport": "The West Coast Main Line, Manchester Airport, Metrolink trams and Merseyrail connect the industrial cities with Cumbria and the Irish Sea ports.",
+    "landscapes": [
+      {
+        "name": "Lake District",
+        "description": "Glaciated valleys, mirror-like Windermere and England's highest summit at Scafell Pike."
+      },
+      {
+        "name": "Forest of Bowland",
+        "description": "Remote gritstone fells, heather moors and deep rural valleys across northern Lancashire."
+      },
+      {
+        "name": "Morecambe Bay",
+        "description": "Vast tidal mudflats and salt marshes framing panoramic views towards the Cumbrian fells."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Cheshire salt beds",
+        "description": "Thick Triassic rock-salt deposits mined around Winsford and Northwich for centuries."
+      },
+      {
+        "name": "Irish Sea wind energy",
+        "description": "Large offshore wind farms off the Cumbrian and Merseyside coasts generating renewable power."
+      },
+      {
+        "name": "Upland hill sheep pastures",
+        "description": "Hardy Herdwick and Swaledale flocks grazing Cumbrian fells and shaping dry-stone wall landscapes."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Manchester",
+        "description": "Major research university where graphene was isolated and modern computing pioneered."
+      },
+      {
+        "name": "University of Liverpool",
+        "description": "Original red-brick university recognised for architecture, maritime studies and tropical medicine."
+      },
+      {
+        "name": "Lancaster University",
+        "description": "Collegiate campus university in Lancashire noted for environmental science and management."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Manchester",
+        "lat": 53.4808,
+        "lon": -2.2426,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "John Rylands Library",
+          "Science and Industry Museum"
+        ],
+        "specialties": [
+          "Eccles cakes",
+          "Manchester tart"
+        ],
+        "transport": "Metrolink trams and Piccadilly Station connect the city centre with Manchester Airport and trans-Pennine rail.",
+        "lookupTerms": [
+          "Manchester",
+          "John Rylands Library",
+          "Science and Industry Museum",
+          "Piccadilly Station"
+        ]
+      },
+      {
+        "name": "Liverpool",
+        "lat": 53.4084,
+        "lon": -2.9916,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Royal Liver Building",
+          "Royal Albert Dock"
+        ],
+        "specialties": [
+          "Scouse stew",
+          "Mersey gin"
+        ],
+        "transport": "Lime Street Station, Merseyrail trains and Mersey Ferries link the waterfront with Wirral and beyond.",
+        "lookupTerms": [
+          "Liverpool",
+          "Lime Street Station",
+          "Mersey Ferries",
+          "Wirral"
+        ]
+      },
+      {
+        "name": "Chester",
+        "lat": 53.193,
+        "lon": -2.8931,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Chester City Walls",
+          "The Rows"
+        ],
+        "specialties": [
+          "Cheshire cheese",
+          "Chester pudding"
+        ],
+        "transport": "Direct trains link Chester beside the River Dee with Liverpool, Manchester and North Wales.",
+        "lookupTerms": [
+          "Chester",
+          "The Rows",
+          "River Dee",
+          "North Wales"
+        ]
+      },
+      {
+        "name": "Carlisle",
+        "lat": 54.8925,
+        "lon": -2.9329,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Carlisle Castle",
+          "Tullie House Museum"
+        ],
+        "specialties": [
+          "Cumberland sausage",
+          "Sticky toffee pudding"
+        ],
+        "transport": "Carlisle sits on the West Coast Main Line and serves as the northern terminus of the Settle-Carlisle Railway.",
+        "lookupTerms": [
+          "Carlisle",
+          "Carlisle Castle",
+          "Tullie House Museum",
+          "Settle-Carlisle Railway"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "North West England",
+      "Royal Liver Building",
+      "Lake District",
+      "Royal Albert Dock",
+      "Chester City Walls",
+      "West Coast Main Line",
+      "Manchester Airport",
+      "Metrolink",
+      "Merseyrail",
+      "Cumbria",
+      "Irish Sea",
+      "Windermere",
+      "Scafell Pike",
+      "Forest of Bowland",
+      "Lancashire",
+      "Morecambe Bay",
+      "Cheshire",
+      "Winsford",
+      "Northwich",
+      "Merseyside",
+      "University of Manchester",
+      "University of Liverpool",
+      "Lancaster University",
+      "Liverpool",
+      "Chester",
+      "Manchester"
+    ]
+  },
+  "GB-SCT": {
+    "id": "GB-SCT",
+    "name": "Scotland",
+    "country": "United Kingdom",
+    "localNames": [
+      {
+        "name": "Alba",
+        "lang": "gd"
+      }
+    ],
+    "tagline": "Granite Highlands, volcanic Edinburgh crags, sea lochs and hundreds of Atlantic and North Sea islands",
+    "landmark": {
+      "name": "Edinburgh Castle",
+      "type": "castle",
+      "c1": "#7f878c",
+      "c2": "#4e7a57",
+      "c3": "#537d9c"
+    },
+    "attractions": [
+      "Edinburgh Castle",
+      "Loch Ness",
+      "Isle of Skye"
+    ],
+    "specialties": [
+      "Haggis",
+      "Single malt whisky",
+      "Harris tweed"
+    ],
+    "transport": "ScotRail scenic lines, Caledonian MacBrayne island ferries, Edinburgh Airport and Glasgow Airport link the Central Belt with the Highlands, Orkney and Shetland.",
+    "landscapes": [
+      {
+        "name": "Scottish Highlands",
+        "description": "Glaciated glens, heather moors and Britain's tallest peak, Ben Nevis."
+      },
+      {
+        "name": "Isle of Skye",
+        "description": "Jagged Cuillin basalt ridges and sea stacks rising above the Hebridean coast."
+      },
+      {
+        "name": "Loch Lomond and The Trossachs",
+        "description": "Wooded freshwater lochs and steep ridges straddling the Highland Boundary Fault."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Highland hydropower and wind",
+        "description": "Mountain reservoirs and windswept coasts making Scotland a major renewable-energy producer."
+      },
+      {
+        "name": "North Sea fisheries and salmon",
+        "description": "Cold northern waters supporting pelagic fishing ports like Peterhead alongside coastal aquaculture."
+      },
+      {
+        "name": "Caledonian pinewoods and barley",
+        "description": "Fertile eastern straths growing malting barley and pure mountain springs feeding historic distilleries."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Edinburgh",
+        "description": "Historic Enlightenment research university founded in 1583, famed for medicine and informatics."
+      },
+      {
+        "name": "University of Glasgow",
+        "description": "Ancient university founded in 1451 with Gothic cloisters overlooking Kelvingrove Park."
+      },
+      {
+        "name": "University of St Andrews",
+        "description": "Scotland's oldest university, established in 1413 on the rocky Fife coast."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Edinburgh",
+        "localNames": [
+          {
+            "name": "Dùn Èideann",
+            "lang": "gd"
+          }
+        ],
+        "lat": 55.9533,
+        "lon": -3.1883,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Edinburgh Castle",
+          "Royal Mile"
+        ],
+        "specialties": [
+          "Haggis",
+          "Shortbread"
+        ],
+        "transport": "Waverley Station sits beneath Castle Rock with trams running directly to Edinburgh Airport and Leith.",
+        "lookupTerms": [
+          "Edinburgh",
+          "Royal Mile",
+          "Waverley Station",
+          "Castle Rock",
+          "Leith"
+        ]
+      },
+      {
+        "name": "Glasgow",
+        "localNames": [
+          {
+            "name": "Glaschu",
+            "lang": "gd"
+          }
+        ],
+        "lat": 55.8642,
+        "lon": -4.2518,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Kelvingrove Art Gallery and Museum",
+          "Glasgow Cathedral"
+        ],
+        "specialties": [
+          "Cranachan",
+          "Cullen skink"
+        ],
+        "transport": "The circular Subway, Glasgow Central and Queen Street stations connect the Clyde with the West Highland Line.",
+        "lookupTerms": [
+          "Glasgow",
+          "Kelvingrove Art Gallery and Museum",
+          "Glasgow Cathedral",
+          "Glasgow Central",
+          "West Highland Line"
+        ]
+      },
+      {
+        "name": "Inverness",
+        "localNames": [
+          {
+            "name": "Inbhir Nis",
+            "lang": "gd"
+          }
+        ],
+        "lat": 57.4778,
+        "lon": -4.2247,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Inverness Castle",
+          "Caledonian Canal"
+        ],
+        "specialties": [
+          "Single malt whisky",
+          "Venison pie"
+        ],
+        "transport": "Highland Main Line trains and the Far North Line meet beside the River Ness near Inverness Airport.",
+        "lookupTerms": [
+          "Inverness",
+          "Inverness Castle",
+          "Caledonian Canal",
+          "Highland Main Line",
+          "River Ness"
+        ]
+      },
+      {
+        "name": "Aberdeen",
+        "localNames": [
+          {
+            "name": "Obar Dheathain",
+            "lang": "gd"
+          }
+        ],
+        "lat": 57.1497,
+        "lon": -2.0943,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Old Aberdeen",
+          "Aberdeen Maritime Museum"
+        ],
+        "specialties": [
+          "Butteries",
+          "Aberdeen Angus beef"
+        ],
+        "transport": "NorthLink Ferries sail from Aberdeen Harbour to Orkney and Shetland alongside East Coast trains.",
+        "lookupTerms": [
+          "Aberdeen",
+          "Old Aberdeen",
+          "Aberdeen Maritime Museum",
+          "NorthLink Ferries",
+          "Aberdeen Harbour"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Scotland",
+      "Edinburgh Castle",
+      "Loch Ness",
+      "Isle of Skye",
+      "ScotRail",
+      "Caledonian MacBrayne",
+      "Edinburgh Airport",
+      "Glasgow Airport",
+      "Central Belt",
+      "Orkney",
+      "Shetland",
+      "Scottish Highlands",
+      "Ben Nevis",
+      "Cuillin",
+      "Loch Lomond and The Trossachs",
+      "Peterhead",
+      "University of Edinburgh",
+      "University of Glasgow",
+      "Kelvingrove Park",
+      "University of St Andrews",
+      "Fife",
+      "Edinburgh",
+      "North Sea"
+    ]
+  },
+  "GB-SEE": {
+    "id": "GB-SEE",
+    "name": "South East England",
+    "country": "United Kingdom",
+    "tagline": "Chalk sea cliffs, dreaming Oxford spires, seaside piers and cathedral towns beside the English Channel",
+    "landmark": {
+      "name": "White Cliffs of Dover",
+      "type": "sea_cliffs",
+      "c1": "#f2f1eb",
+      "c2": "#4f8b5a",
+      "c3": "#3d85b0"
+    },
+    "attractions": [
+      "White Cliffs of Dover",
+      "Canterbury Cathedral",
+      "Windsor Castle"
+    ],
+    "specialties": [
+      "Sussex sparkling wine",
+      "Kentish cobnuts",
+      "Whitstable oysters"
+    ],
+    "transport": "Gatwick Airport, Channel Tunnel shuttles, Port of Dover ferries and dense commuter rail networks connect the coast with London and mainland Europe.",
+    "landscapes": [
+      {
+        "name": "South Downs",
+        "description": "Rolling chalk hills ending abruptly in the gleaming sea cliffs of Seven Sisters and Beachy Head."
+      },
+      {
+        "name": "New Forest",
+        "description": "Ancient heathland and broadleaf woods grazed by free-roaming ponies across Hampshire."
+      },
+      {
+        "name": "Chiltern Hills",
+        "description": "Beech-wooded chalk escarpments overlooking the upper River Thames valley."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Chalk downland vineyards",
+        "description": "Cretaceous chalk soils in Sussex and Kent ideally suited to traditional-method sparkling wines."
+      },
+      {
+        "name": "Kent orchards and hops",
+        "description": "Sunny fruit-growing lowlands nicknamed the Garden of England for apples, cherries and hops."
+      },
+      {
+        "name": "Solent maritime harbours",
+        "description": "Sheltered deep-water channels around Southampton and Portsmouth serving international shipping and ferries."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Oxford",
+        "description": "The oldest university in the English-speaking world, famed for its historic colleges and Bodleian Library."
+      },
+      {
+        "name": "University of Sussex",
+        "description": "Campus set within the South Downs near Brighton, noted for development studies and humanities."
+      },
+      {
+        "name": "University of Southampton",
+        "description": "Research university recognised for oceanography, optoelectronics and maritime engineering."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Brighton",
+        "lat": 50.8225,
+        "lon": -0.1372,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Royal Pavilion",
+          "The Lanes"
+        ],
+        "specialties": [
+          "Sussex sparkling wine",
+          "Brighton rock"
+        ],
+        "transport": "Direct trains run along the Brighton Main Line from London Victoria and Gatwick Airport to the seafront.",
+        "lookupTerms": [
+          "Brighton",
+          "Royal Pavilion",
+          "The Lanes",
+          "Brighton Main Line",
+          "London Victoria"
+        ]
+      },
+      {
+        "name": "Oxford",
+        "lat": 51.752,
+        "lon": -1.2577,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Radcliffe Camera",
+          "Ashmolean Museum"
+        ],
+        "specialties": [
+          "Oxford marmalade",
+          "Oxford sausages"
+        ],
+        "transport": "Frequent rail services from Paddington and Marylebone arrive minutes from the historic college quads.",
+        "lookupTerms": [
+          "Oxford",
+          "Radcliffe Camera",
+          "Ashmolean Museum",
+          "Paddington",
+          "Marylebone"
+        ]
+      },
+      {
+        "name": "Canterbury",
+        "lat": 51.2802,
+        "lon": 1.0789,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Canterbury Cathedral",
+          "St Augustine's Abbey"
+        ],
+        "specialties": [
+          "Kentish cobnuts",
+          "Gypsy tart"
+        ],
+        "transport": "High-speed Southeastern trains reach Canterbury West from London St Pancras in under an hour.",
+        "lookupTerms": [
+          "Canterbury",
+          "St Augustine's Abbey",
+          "Southeastern",
+          "London St Pancras"
+        ]
+      },
+      {
+        "name": "Portsmouth",
+        "lat": 50.8198,
+        "lon": -1.088,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Portsmouth Historic Dockyard",
+          "Spinnaker Tower"
+        ],
+        "specialties": [
+          "Solent sea bass",
+          "Naval rum cake"
+        ],
+        "transport": "Portsmouth Harbour station connects directly with Isle of Wight ferries and cross-Channel sailings.",
+        "lookupTerms": [
+          "Portsmouth",
+          "Portsmouth Historic Dockyard",
+          "Spinnaker Tower",
+          "Isle of Wight"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "South East England",
+      "White Cliffs of Dover",
+      "Canterbury Cathedral",
+      "Windsor Castle",
+      "Oxford",
+      "English Channel",
+      "Gatwick Airport",
+      "Channel Tunnel",
+      "Port of Dover",
+      "London",
+      "South Downs",
+      "Seven Sisters",
+      "Beachy Head",
+      "New Forest",
+      "Hampshire",
+      "Chiltern Hills",
+      "River Thames",
+      "Sussex",
+      "Kent",
+      "Solent",
+      "Southampton",
+      "Portsmouth",
+      "University of Oxford",
+      "Bodleian Library",
+      "University of Sussex",
+      "Brighton",
+      "University of Southampton"
+    ]
+  },
+  "GB-SWE": {
+    "id": "GB-SWE",
+    "name": "South West England",
+    "country": "United Kingdom",
+    "tagline": "Prehistoric stone circles, Georgian Bath crescents, granite moors and rugged Atlantic coves",
+    "landmark": {
+      "name": "Stonehenge",
+      "type": "stone_circle",
+      "c1": "#8f9490",
+      "c2": "#5f8f54",
+      "c3": "#6b98b8"
+    },
+    "attractions": [
+      "Stonehenge",
+      "Roman Baths",
+      "Eden Project"
+    ],
+    "specialties": [
+      "Cornish pasties",
+      "Clotted cream",
+      "Somerset cider"
+    ],
+    "transport": "Great Western Railway expresses, Bristol Airport and ferries from Plymouth and Poole link the peninsula from Wiltshire to Land's End.",
+    "landscapes": [
+      {
+        "name": "Jurassic Coast",
+        "description": "UNESCO World Heritage fossil cliffs spanning 185 million years along Dorset and east Devon."
+      },
+      {
+        "name": "Dartmoor",
+        "description": "High granite tors, wild ponies and ancient stone rows rising in the heart of Devon."
+      },
+      {
+        "name": "Cotswolds",
+        "description": "Honey-coloured limestone villages and rolling wolds across Gloucestershire and Wiltshire."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Cornish china clay and tin heritage",
+        "description": "Granite kaolin deposits around St Austell and historic mining valleys now explored for lithium."
+      },
+      {
+        "name": "Somerset orchards and dairy pastures",
+        "description": "Mild Atlantic rainfall sustaining traditional cider apple orchards and rich dairy herds."
+      },
+      {
+        "name": "Atlantic coastal fisheries",
+        "description": "Historic ports such as Newlyn and Brixham landing crab, mackerel and line-caught fish."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Bristol",
+        "description": "Red-brick research university overlooking Clifton, leading in aerospace and earth sciences."
+      },
+      {
+        "name": "University of Bath",
+        "description": "Hilltop campus recognised for architecture, engineering and Olympic sports training."
+      },
+      {
+        "name": "University of Exeter",
+        "description": "Green Streatham campus noted for climate science, archaeology and humanities."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Bristol",
+        "lat": 51.4545,
+        "lon": -2.5879,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Clifton Suspension Bridge",
+          "SS Great Britain"
+        ],
+        "specialties": [
+          "Somerset cider",
+          "Bristol cream sherry"
+        ],
+        "transport": "Bristol Temple Meads connects Great Western Railway trains with harbour ferries and Bristol Airport buses.",
+        "lookupTerms": [
+          "Bristol",
+          "Clifton Suspension Bridge",
+          "SS Great Britain",
+          "Bristol Temple Meads"
+        ]
+      },
+      {
+        "name": "Bath",
+        "lat": 51.3758,
+        "lon": -2.3599,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Roman Baths",
+          "Royal Crescent"
+        ],
+        "specialties": [
+          "Sally Lunn bun",
+          "Bath Oliver biscuits"
+        ],
+        "transport": "Bath Spa station sits beside the River Avon, twelve minutes by rail from Bristol.",
+        "lookupTerms": [
+          "Bath",
+          "Royal Crescent",
+          "Bath Spa",
+          "River Avon"
+        ]
+      },
+      {
+        "name": "Exeter",
+        "lat": 50.7184,
+        "lon": -3.5339,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Exeter Cathedral",
+          "Royal Albert Memorial Museum"
+        ],
+        "specialties": [
+          "Clotted cream",
+          "Devonshire splits"
+        ],
+        "transport": "Exeter St Davids links mainline routes from London with scenic Riviera Line coastal trains.",
+        "lookupTerms": [
+          "Exeter",
+          "Exeter Cathedral",
+          "Royal Albert Memorial Museum",
+          "Exeter St Davids",
+          "Riviera Line"
+        ]
+      },
+      {
+        "name": "Truro",
+        "lat": 50.2632,
+        "lon": -5.051,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Truro Cathedral",
+          "Royal Cornwall Museum"
+        ],
+        "specialties": [
+          "Cornish pasties",
+          "Saffron cake"
+        ],
+        "transport": "Cornish Main Line trains call at Truro with branch services to Falmouth and coaches to St Ives.",
+        "lookupTerms": [
+          "Truro",
+          "Truro Cathedral",
+          "Royal Cornwall Museum",
+          "Falmouth",
+          "St Ives"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "South West England",
+      "Stonehenge",
+      "Roman Baths",
+      "Eden Project",
+      "Bath",
+      "Great Western Railway",
+      "Bristol Airport",
+      "Plymouth",
+      "Poole",
+      "Wiltshire",
+      "Land's End",
+      "Jurassic Coast",
+      "Dorset",
+      "Devon",
+      "Dartmoor",
+      "Cotswolds",
+      "Gloucestershire",
+      "St Austell",
+      "Somerset",
+      "Newlyn",
+      "Brixham",
+      "University of Bristol",
+      "Clifton",
+      "University of Bath",
+      "University of Exeter"
+    ]
+  },
+  "GB-WLS": {
+    "id": "GB-WLS",
+    "name": "Wales",
+    "country": "United Kingdom",
+    "localNames": [
+      {
+        "name": "Cymru",
+        "lang": "cy"
+      }
+    ],
+    "tagline": "Slate mountain peaks, medieval coastal fortresses, choral traditions and dramatic Atlantic headlands",
+    "landmark": {
+      "name": "Caernarfon Castle",
+      "type": "castle",
+      "c1": "#b8aa93",
+      "c2": "#4f7c55",
+      "c3": "#4980a3"
+    },
+    "attractions": [
+      "Caernarfon Castle",
+      "Eryri National Park",
+      "Cardiff Castle"
+    ],
+    "specialties": [
+      "Bara brith",
+      "Caerphilly cheese",
+      "Laverbread"
+    ],
+    "transport": "Transport for Wales rail lines, Cardiff Airport, the M4 corridor and Irish Sea ferries from Holyhead and Fishguard connect north and south.",
+    "landscapes": [
+      {
+        "name": "Eryri",
+        "description": "Glaciated slate peaks around Yr Wyddfa, mountain lakes and steep glacial passes in the north-west."
+      },
+      {
+        "name": "Pembrokeshire Coast",
+        "description": "Seabird-lined cliffs, hidden coves and wildflower headlands traced by a continuous coastal path."
+      },
+      {
+        "name": "Bannau Brycheiniog",
+        "description": "Old Red Sandstone escarpments, waterfalls and dark-sky moorlands rising above the Usk Valley."
+      }
+    ],
+    "resources": [
+      {
+        "name": "North Wales slate",
+        "description": "UNESCO-listed historic quarry landscapes around Blaenau Ffestiniog and Dinorwig that once roofed cities worldwide."
+      },
+      {
+        "name": "Upland hill farming",
+        "description": "Mountain sheep pastures across mid and north Wales producing lamb with protected geographical status."
+      },
+      {
+        "name": "Hydro and tidal energy",
+        "description": "Pumped-storage mountain reservoirs at Dinorwig and strong Irish Sea currents supporting clean power."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Cardiff University",
+        "description": "Russell Group research university set around Cathays Park in the civic centre."
+      },
+      {
+        "name": "Swansea University",
+        "description": "Beachfront and bay campuses known for engineering, computing and marine ecology."
+      },
+      {
+        "name": "Aberystwyth University",
+        "description": "Historic coastal university beside the National Library of Wales noted for international politics and agriculture."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Cardiff",
+        "localNames": [
+          {
+            "name": "Caerdydd",
+            "lang": "cy"
+          }
+        ],
+        "lat": 51.4816,
+        "lon": -3.1791,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Cardiff Castle",
+          "Cardiff Bay"
+        ],
+        "specialties": [
+          "Bara brith",
+          "Glamorgan sausages"
+        ],
+        "transport": "Cardiff Central links South Wales mainline trains with Valleys lines and Cardiff Bay waterbuses.",
+        "lookupTerms": [
+          "Cardiff",
+          "Cardiff Bay",
+          "Cardiff Central"
+        ]
+      },
+      {
+        "name": "Swansea",
+        "localNames": [
+          {
+            "name": "Abertawe",
+            "lang": "cy"
+          }
+        ],
+        "lat": 51.6214,
+        "lon": -3.9436,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Gower Peninsula",
+          "National Waterfront Museum"
+        ],
+        "specialties": [
+          "Laverbread",
+          "Penclawdd cockles"
+        ],
+        "transport": "Direct Great Western Railway trains reach Swansea station near the marina and Gower bus links.",
+        "lookupTerms": [
+          "Swansea",
+          "Gower Peninsula",
+          "National Waterfront Museum",
+          "Great Western Railway"
+        ]
+      },
+      {
+        "name": "Aberystwyth",
+        "lat": 52.4153,
+        "lon": -4.0829,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "National Library of Wales",
+          "Aberystwyth Cliff Railway"
+        ],
+        "specialties": [
+          "Cardigan Bay crab",
+          "Caerphilly cheese"
+        ],
+        "transport": "The scenic Cambrian Line brings trains along the Dovey estuary to the Victorian seafront.",
+        "lookupTerms": [
+          "Aberystwyth",
+          "Aberystwyth Cliff Railway",
+          "Cardigan Bay",
+          "Cambrian Line"
+        ]
+      },
+      {
+        "name": "Wrexham",
+        "localNames": [
+          {
+            "name": "Wrecsam",
+            "lang": "cy"
+          }
+        ],
+        "lat": 53.0462,
+        "lon": -2.9925,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Pontcysyllte Aqueduct",
+          "Erddig"
+        ],
+        "specialties": [
+          "Wrexham lager",
+          "Cawl broth"
+        ],
+        "transport": "Wrexham General connects north-south rail lines with short bus rides to the Llangollen Canal.",
+        "lookupTerms": [
+          "Wrexham",
+          "Pontcysyllte Aqueduct",
+          "Erddig",
+          "Wrexham General",
+          "Llangollen Canal"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Wales",
+      "Caernarfon Castle",
+      "Eryri National Park",
+      "Cardiff Castle",
+      "Transport for Wales",
+      "Cardiff Airport",
+      "Irish Sea",
+      "Holyhead",
+      "Fishguard",
+      "Eryri",
+      "Yr Wyddfa",
+      "Pembrokeshire Coast",
+      "Bannau Brycheiniog",
+      "Usk Valley",
+      "North Wales",
+      "Blaenau Ffestiniog",
+      "Dinorwig",
+      "Cardiff University",
+      "Cathays Park",
+      "Swansea University",
+      "Aberystwyth University",
+      "National Library of Wales"
+    ]
+  },
+  "GB-WMD": {
+    "id": "GB-WMD",
+    "name": "West Midlands",
+    "country": "United Kingdom",
+    "tagline": "Historic canal networks, Industrial Revolution ironworks, Shakespearean towns and wooded shire hills",
+    "landmark": {
+      "name": "Iron Bridge",
+      "type": "arch_bridge",
+      "c1": "#4d555c",
+      "c2": "#5a8756",
+      "c3": "#5085a1"
+    },
+    "attractions": [
+      "Iron Bridge",
+      "Warwick Castle",
+      "Shakespeare's Birthplace"
+    ],
+    "specialties": [
+      "Balti curry",
+      "Staffordshire pottery",
+      "Worcestershire sauce"
+    ],
+    "transport": "Birmingham New Street, West Midlands Metro trams, Birmingham Airport and major motorway junctions place the region at the heart of Britain's rail and road network.",
+    "landscapes": [
+      {
+        "name": "Malvern Hills",
+        "description": "Sharp Precambrian ridge rising steeply above the Severn plain along Worcestershire and Herefordshire."
+      },
+      {
+        "name": "Shropshire Hills",
+        "description": "Heather-clad Long Mynd plateaus, rocky Stiperstones and quiet borderland valleys."
+      },
+      {
+        "name": "Ironbridge Gorge",
+        "description": "Steep wooded valley of the River Severn lined with historic furnaces and museums."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Staffordshire clay and coal heritage",
+        "description": "Local marl clays and coalfields that shaped Stoke-on-Trent's world-famous ceramics industry."
+      },
+      {
+        "name": "Herefordshire orchards",
+        "description": "Red-soil river valleys cultivating traditional cider apples, hops and beef herds."
+      },
+      {
+        "name": "Canal and engineering corridor",
+        "description": "Extensive navigable canals around Birmingham and Coventry now supporting heritage, leisure and greenways."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Birmingham",
+        "description": "Red-brick Edgbaston campus home to the iconic Old Joe clock tower and medical research."
+      },
+      {
+        "name": "University of Warwick",
+        "description": "Research campus on the edge of Coventry renowned for mathematics, economics and manufacturing."
+      },
+      {
+        "name": "Keele University",
+        "description": "Rural Staffordshire campus pioneering dual-honours degrees and sustainability research."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Birmingham",
+        "lat": 52.4862,
+        "lon": -1.8904,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Library of Birmingham",
+          "Jewellery Quarter"
+        ],
+        "specialties": [
+          "Balti curry",
+          "Handcrafted jewellery"
+        ],
+        "transport": "Birmingham New Street, Moor Street and West Midlands Metro trams connect the city centre with Birmingham Airport.",
+        "lookupTerms": [
+          "Birmingham",
+          "Library of Birmingham",
+          "Jewellery Quarter",
+          "Moor Street"
+        ]
+      },
+      {
+        "name": "Coventry",
+        "lat": 52.4068,
+        "lon": -1.5197,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Coventry Cathedral",
+          "Coventry Transport Museum"
+        ],
+        "specialties": [
+          "Coventry Godcakes",
+          "Craft ales"
+        ],
+        "transport": "Fast West Coast Main Line trains reach Coventry from London Euston in under an hour.",
+        "lookupTerms": [
+          "Coventry",
+          "Coventry Cathedral",
+          "Coventry Transport Museum",
+          "London Euston"
+        ]
+      },
+      {
+        "name": "Stratford-upon-Avon",
+        "lat": 52.1917,
+        "lon": -1.7083,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Shakespeare's Birthplace",
+          "Royal Shakespeare Theatre"
+        ],
+        "specialties": [
+          "Warwickshire cheeses",
+          "Cotswold honey"
+        ],
+        "transport": "Direct trains from Birmingham Moor Street and Leamington Spa stop near the River Avon theatres.",
+        "lookupTerms": [
+          "Stratford-upon-Avon",
+          "Royal Shakespeare Theatre",
+          "Leamington Spa",
+          "River Avon"
+        ]
+      },
+      {
+        "name": "Stoke-on-Trent",
+        "lat": 53.0027,
+        "lon": -2.1794,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Gladstone Pottery Museum",
+          "Trentham Gardens"
+        ],
+        "specialties": [
+          "Staffordshire oatcakes",
+          "Fine bone china"
+        ],
+        "transport": "Stoke-on-Trent station lies on the West Coast Main Line beside the Trent and Mersey Canal.",
+        "lookupTerms": [
+          "Stoke-on-Trent",
+          "Gladstone Pottery Museum",
+          "Trentham Gardens",
+          "Trent and Mersey Canal"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "West Midlands",
+      "Iron Bridge",
+      "Warwick Castle",
+      "Shakespeare's Birthplace",
+      "Birmingham New Street",
+      "West Midlands Metro",
+      "Birmingham Airport",
+      "Malvern Hills",
+      "Worcestershire",
+      "Herefordshire",
+      "Shropshire Hills",
+      "Long Mynd",
+      "Stiperstones",
+      "Ironbridge Gorge",
+      "River Severn",
+      "Stoke-on-Trent",
+      "Birmingham",
+      "Coventry",
+      "University of Birmingham",
+      "Edgbaston",
+      "University of Warwick",
+      "Keele University",
+      "Staffordshire"
+    ]
+  },
+  "GB-YTH": {
+    "id": "GB-YTH",
+    "name": "Yorkshire and the Humber",
+    "country": "United Kingdom",
+    "tagline": "Limestone dales, Gothic minsters, heather moors, steel-city heritage and North Sea cliffs",
+    "landmark": {
+      "name": "York Minster",
+      "type": "cathedral",
+      "c1": "#e5dcc5",
+      "c2": "#5c8554",
+      "c3": "#5e87a8"
+    },
+    "attractions": [
+      "York Minster",
+      "Fountains Abbey",
+      "Whitby Abbey"
+    ],
+    "specialties": [
+      "Wensleydale cheese",
+      "Forced rhubarb",
+      "Parkin ginger cake"
+    ],
+    "transport": "The East Coast Main Line, TransPennine Express trains, Leeds Bradford Airport and Humber ferries from Hull link Pennine cities with the North Sea.",
+    "landscapes": [
+      {
+        "name": "Yorkshire Dales",
+        "description": "Dry-stone walls, limestone pavements at Malham Cove and glacial river valleys."
+      },
+      {
+        "name": "North York Moors",
+        "description": "Sweeping purple heather moorland descending to fishing coves at Robin Hood's Bay and Whitby."
+      },
+      {
+        "name": "Flamborough Head",
+        "description": "Chalk promontory and seabird cliffs jutting into the North Sea along the East Riding coast."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Humber Estuary renewables",
+        "description": "Deep-water ports at Hull and Grimsby serving offshore wind assembly and maritime freight."
+      },
+      {
+        "name": "Rhubarb Triangle",
+        "description": "Historic West Riding forcing sheds producing tender winter rhubarb prized by chefs."
+      },
+      {
+        "name": "Millstone grit and steelcraft",
+        "description": "Pennine rivers and stone quarries that forged historic woollen mills and precision metallurgy in Sheffield."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Leeds",
+        "description": "Large Russell Group university known for climate science, textiles and transport studies."
+      },
+      {
+        "name": "University of York",
+        "description": "Collegiate parkland campus recognised for archaeology, medieval history and sciences."
+      },
+      {
+        "name": "University of Sheffield",
+        "description": "Civic research university famous for advanced manufacturing, architecture and materials science."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Leeds",
+        "lat": 53.8008,
+        "lon": -1.5491,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Royal Armouries Museum",
+          "Corn Exchange"
+        ],
+        "specialties": [
+          "Forced rhubarb",
+          "Parkin ginger cake"
+        ],
+        "transport": "Leeds Station is one of northern England's busiest rail hubs, linked by water taxis along the River Aire.",
+        "lookupTerms": [
+          "Leeds",
+          "Royal Armouries Museum",
+          "Corn Exchange",
+          "Leeds Station",
+          "River Aire"
+        ]
+      },
+      {
+        "name": "York",
+        "lat": 53.9591,
+        "lon": -1.0815,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "York Minster",
+          "The Shambles"
+        ],
+        "specialties": [
+          "Fat rascal scones",
+          "Craft chocolate"
+        ],
+        "transport": "York railway station sits right beside the medieval city walls on the East Coast Main Line.",
+        "lookupTerms": [
+          "York",
+          "The Shambles"
+        ]
+      },
+      {
+        "name": "Sheffield",
+        "lat": 53.3811,
+        "lon": -1.4701,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Kelham Island Museum",
+          "Winter Garden"
+        ],
+        "specialties": [
+          "Henderson's Relish",
+          "Fine steel cutlery"
+        ],
+        "transport": "Supertram routes and mainline trains link central Sheffield directly with the eastern edge of the Peak District.",
+        "lookupTerms": [
+          "Sheffield",
+          "Kelham Island Museum",
+          "Winter Garden",
+          "Henderson's Relish",
+          "Supertram",
+          "Peak District"
+        ]
+      },
+      {
+        "name": "Kingston upon Hull",
+        "lat": 53.7676,
+        "lon": -0.3274,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "The Deep",
+          "Hull Old Town"
+        ],
+        "specialties": [
+          "Humber smoked fish",
+          "Pattie and chips"
+        ],
+        "transport": "Hull Paragon Interchange connects direct trains to London and Leeds with overnight North Sea ferries to Rotterdam.",
+        "lookupTerms": [
+          "Kingston upon Hull",
+          "The Deep",
+          "Hull Old Town",
+          "Hull Paragon Interchange",
+          "Rotterdam"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Yorkshire and the Humber",
+      "York Minster",
+      "Fountains Abbey",
+      "Whitby Abbey",
+      "East Coast Main Line",
+      "TransPennine Express",
+      "Leeds Bradford Airport",
+      "Hull",
+      "North Sea",
+      "Yorkshire Dales",
+      "Malham Cove",
+      "North York Moors",
+      "Robin Hood's Bay",
+      "Whitby",
+      "Flamborough Head",
+      "Humber Estuary",
+      "Grimsby",
+      "Rhubarb Triangle",
+      "Sheffield",
+      "University of Leeds",
+      "University of York",
+      "University of Sheffield"
+    ]
+  },
   "IE-C": {
     "id": "IE-C",
     "name": "Connacht",
