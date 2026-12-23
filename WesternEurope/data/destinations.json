@@ -1,0 +1,1047 @@
+{
+  "IE-C": {
+    "id": "IE-C",
+    "name": "Connacht",
+    "country": "Ireland",
+    "localNames": [
+      {
+        "name": "Connachta",
+        "lang": "ga"
+      }
+    ],
+    "tagline": "Wild Atlantic peninsulas, peatland valleys and lively Galway streets",
+    "landmark": {
+      "name": "Kylemore Abbey",
+      "type": "abbey",
+      "c1": "#dce2e6",
+      "c2": "#4d7c58",
+      "c3": "#4c86a8"
+    },
+    "attractions": [
+      "Kylemore Abbey",
+      "Croagh Patrick",
+      "Aran Islands"
+    ],
+    "specialties": [
+      "Galway Bay oysters",
+      "Aran knitwear",
+      "Connemara hill lamb"
+    ],
+    "transport": "Iarnród Éireann trains link Galway, Westport and Sligo with Dublin, while Knock Airport serves the west.",
+    "landscapes": [
+      {
+        "name": "Connemara",
+        "description": "Blanket bogs, glacial loughs and the Twelve Bens quartzite peaks."
+      },
+      {
+        "name": "Benbulben",
+        "description": "Steep-sided limestone table mountain towering above Sligo."
+      },
+      {
+        "name": "Clew Bay",
+        "description": "Drowned drumlin islands scattered beneath Croagh Patrick."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Atlantic shellfisheries",
+        "description": "Cold coastal waters supporting oyster and mussel beds around Galway Bay and Clew Bay."
+      },
+      {
+        "name": "Blanket peatlands",
+        "description": "Carbon-rich Atlantic bogs across Mayo and Galway now widely restored for biodiversity."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Galway",
+        "description": "Research university beside the River Corrib noted for marine science and Irish studies."
+      },
+      {
+        "name": "Atlantic Technological University",
+        "description": "Multi-campus technological university with major centres in Galway and Sligo."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Galway",
+        "localNames": [
+          {
+            "name": "Gaillimh",
+            "lang": "ga"
+          }
+        ],
+        "lat": 53.2707,
+        "lon": -9.0568,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Eyre Square",
+          "Spanish Arch"
+        ],
+        "specialties": [
+          "Galway Bay oysters",
+          "Claddagh rings"
+        ],
+        "transport": "Direct trains from Heuston Station arrive steps from Eyre Square.",
+        "lookupTerms": [
+          "Galway",
+          "Eyre Square",
+          "Spanish Arch",
+          "Claddagh",
+          "Heuston Station"
+        ]
+      },
+      {
+        "name": "Sligo",
+        "localNames": [
+          {
+            "name": "Sligeach",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.27,
+        "lon": -8.47,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Sligo Abbey",
+          "Yeats Building"
+        ],
+        "specialties": [
+          "Seaweed baths",
+          "Artisan sourdough"
+        ],
+        "transport": "Intercity trains terminate beside the Garavogue River with buses to Strandhill.",
+        "lookupTerms": [
+          "Sligo",
+          "Sligo Abbey",
+          "Yeats Building",
+          "Garavogue River",
+          "Strandhill"
+        ]
+      },
+      {
+        "name": "Westport",
+        "localNames": [
+          {
+            "name": "Cathair na Mart",
+            "lang": "ga"
+          }
+        ],
+        "lat": 53.8,
+        "lon": -9.521,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Westport House",
+          "Great Western Greenway"
+        ],
+        "specialties": [
+          "Clew Bay mussels",
+          "Black pudding"
+        ],
+        "transport": "Mainline rail ends at Westport with cycling trails west to Achill Island.",
+        "lookupTerms": [
+          "Westport",
+          "Westport House",
+          "Great Western Greenway",
+          "Achill Island"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Connacht",
+      "Galway",
+      "Kylemore Abbey",
+      "Croagh Patrick",
+      "Aran Islands",
+      "Galway Bay",
+      "Connemara",
+      "Iarnród Éireann",
+      "Westport",
+      "Sligo",
+      "Dublin",
+      "Knock Airport",
+      "Twelve Bens",
+      "Benbulben",
+      "Clew Bay",
+      "Mayo",
+      "University of Galway",
+      "River Corrib",
+      "Atlantic Technological University"
+    ]
+  },
+  "IE-L": {
+    "id": "IE-L",
+    "name": "Leinster",
+    "country": "Ireland",
+    "localNames": [
+      {
+        "name": "Laighin",
+        "lang": "ga"
+      }
+    ],
+    "tagline": "Neolithic passage tombs, medieval towns and Georgian Dublin squares",
+    "landmark": {
+      "name": "Newgrange",
+      "type": "passage_tomb",
+      "c1": "#e4e2d8",
+      "c2": "#548a54",
+      "c3": "#7c8b8d"
+    },
+    "attractions": [
+      "Newgrange",
+      "Trinity College Dublin",
+      "Kilkenny Castle"
+    ],
+    "specialties": [
+      "Dry stout",
+      "Wexford strawberries",
+      "Irish soda bread"
+    ],
+    "transport": "Dublin Airport, DART coastal trains, Luas trams and Rosslare Europort ferries connect the east coast.",
+    "landscapes": [
+      {
+        "name": "Wicklow Mountains",
+        "description": "Granite ridges, heather moorland and glacial valleys around Glendalough."
+      },
+      {
+        "name": "Boyne Valley",
+        "description": "Fertile river plain crowned by prehistoric cairns in County Meath."
+      },
+      {
+        "name": "Curragh Plains",
+        "description": "Open sheep-grazed limestone grassland famous for thoroughbred horse training."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Tillage farmland",
+        "description": "Sunny south-east soils producing malting barley, wheat and soft fruit across Wexford and Kildare."
+      },
+      {
+        "name": "Irish Sea ports",
+        "description": "Deep-water shipping and ferry links through Dublin Port and Rosslare Europort."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Trinity College Dublin",
+        "description": "Ireland's oldest university, founded in 1592 and home to the Book of Kells."
+      },
+      {
+        "name": "University College Dublin",
+        "description": "Large research campus in Belfield spanning science, architecture and agriculture."
+      },
+      {
+        "name": "Maynooth University",
+        "description": "Historic university town campus west of Dublin focused on humanities and computing."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Dublin",
+        "localNames": [
+          {
+            "name": "Baile Átha Cliath",
+            "lang": "ga"
+          }
+        ],
+        "lat": 53.34,
+        "lon": -6.33,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Trinity College Dublin",
+          "Phoenix Park"
+        ],
+        "specialties": [
+          "Dry stout",
+          "Dublin coddle"
+        ],
+        "transport": "Luas trams, DART trains and express buses link Dublin Airport with the River Liffey quays.",
+        "lookupTerms": [
+          "Dublin",
+          "Trinity College Dublin",
+          "Phoenix Park",
+          "Luas",
+          "DART",
+          "River Liffey"
+        ]
+      },
+      {
+        "name": "Kilkenny",
+        "localNames": [
+          {
+            "name": "Cill Chainnigh",
+            "lang": "ga"
+          }
+        ],
+        "lat": 52.6541,
+        "lon": -7.2448,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Kilkenny Castle",
+          "St Canice's Cathedral"
+        ],
+        "specialties": [
+          "Irish red ale",
+          "Goatsbridge trout"
+        ],
+        "transport": "Direct trains run along the Dublin to Waterford line beside the River Nore.",
+        "lookupTerms": [
+          "Kilkenny",
+          "Kilkenny Castle",
+          "St Canice's Cathedral",
+          "Waterford",
+          "River Nore"
+        ]
+      },
+      {
+        "name": "Wexford",
+        "localNames": [
+          {
+            "name": "Loch Garman",
+            "lang": "ga"
+          }
+        ],
+        "lat": 52.3369,
+        "lon": -6.4633,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "National Opera House",
+          "Irish National Heritage Park"
+        ],
+        "specialties": [
+          "Wexford strawberries",
+          "Rissoles"
+        ],
+        "transport": "Coastal rail arrives along the River Slaney, twenty minutes north of Rosslare Europort.",
+        "lookupTerms": [
+          "Wexford",
+          "National Opera House",
+          "Irish National Heritage Park",
+          "River Slaney"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Leinster",
+      "Dublin",
+      "Newgrange",
+      "Trinity College Dublin",
+      "Kilkenny Castle",
+      "Wexford",
+      "Dublin Airport",
+      "DART",
+      "Luas",
+      "Rosslare Europort",
+      "Wicklow Mountains",
+      "Glendalough",
+      "Boyne Valley",
+      "County Meath",
+      "Curragh Plains",
+      "Kildare",
+      "Irish Sea",
+      "Dublin Port",
+      "Book of Kells",
+      "University College Dublin",
+      "Belfield",
+      "Maynooth University"
+    ]
+  },
+  "IE-M": {
+    "id": "IE-M",
+    "name": "Munster",
+    "country": "Ireland",
+    "localNames": [
+      {
+        "name": "An Mhumhain",
+        "lang": "ga"
+      }
+    ],
+    "tagline": "Soaring Atlantic sea cliffs, mountain peninsulas and historic harbour cities",
+    "landmark": {
+      "name": "Cliffs of Moher",
+      "type": "sea_cliffs",
+      "c1": "#5c7480",
+      "c2": "#3f8eb3",
+      "c3": "#4ca866"
+    },
+    "attractions": [
+      "Cliffs of Moher",
+      "Rock of Cashel",
+      "Blarney Castle"
+    ],
+    "specialties": [
+      "Farmhouse cheddar",
+      "Spiced beef",
+      "Waterford blaa"
+    ],
+    "transport": "Cork Airport, Shannon Airport and intercity rail link Cork, Limerick, Killarney and Waterford.",
+    "landscapes": [
+      {
+        "name": "Ring of Kerry",
+        "description": "Coastal circuit around the Iveragh Peninsula beneath MacGillycuddy's Reeks."
+      },
+      {
+        "name": "The Burren",
+        "description": "Glaciated karst limestone pavement in County Clare famed for alpine flora."
+      },
+      {
+        "name": "Dingle Peninsula",
+        "description": "Wind-sculpted headlands and early Christian beehive huts jutting into the Atlantic."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Golden Vale pastures",
+        "description": "Rich limestone lowlands across Limerick, Cork and Tipperary powering Irish dairy farming."
+      },
+      {
+        "name": "Cork Harbour",
+        "description": "One of the world's largest natural harbours, sheltering maritime trade and offshore wind hubs."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University College Cork",
+        "description": "Gothic quadrangle campus beside the River Lee leading in food science and photonics."
+      },
+      {
+        "name": "University of Limerick",
+        "description": "Riverside campus on the River Shannon recognised for engineering and cooperative education."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Cork",
+        "localNames": [
+          {
+            "name": "Corcaigh",
+            "lang": "ga"
+          }
+        ],
+        "lat": 51.8985,
+        "lon": -8.4756,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "English Market",
+          "St Fin Barre's Cathedral"
+        ],
+        "specialties": [
+          "Spiced beef",
+          "Drisheen"
+        ],
+        "transport": "Kent Station connects Cork with Dublin, Cobh and Midleton, with buses to Cork Airport.",
+        "lookupTerms": [
+          "Cork",
+          "English Market",
+          "St Fin Barre's Cathedral",
+          "Kent Station",
+          "Cobh",
+          "Midleton"
+        ]
+      },
+      {
+        "name": "Limerick",
+        "localNames": [
+          {
+            "name": "Luimneach",
+            "lang": "ga"
+          }
+        ],
+        "lat": 52.6638,
+        "lon": -8.6267,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "King John's Castle",
+          "Hunt Museum"
+        ],
+        "specialties": [
+          "Limerick ham",
+          "Milk Market cheeses"
+        ],
+        "transport": "Colbert Station links regional trains with frequent coaches to Shannon Airport.",
+        "lookupTerms": [
+          "Limerick",
+          "King John's Castle",
+          "Hunt Museum",
+          "Colbert Station"
+        ]
+      },
+      {
+        "name": "Killarney",
+        "localNames": [
+          {
+            "name": "Cill Airne",
+            "lang": "ga"
+          }
+        ],
+        "lat": 52.0599,
+        "lon": -9.5044,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Killarney National Park",
+          "Muckross House"
+        ],
+        "specialties": [
+          "Kerry mountain lamb",
+          "Heather honey"
+        ],
+        "transport": "Direct trains from Cork and Dublin stop beside the national park gateway.",
+        "lookupTerms": [
+          "Killarney",
+          "Killarney National Park",
+          "Muckross House"
+        ]
+      },
+      {
+        "name": "Waterford",
+        "localNames": [
+          {
+            "name": "Port Láirge",
+            "lang": "ga"
+          }
+        ],
+        "lat": 52.2593,
+        "lon": -7.1101,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Reginald's Tower",
+          "House of Waterford Crystal"
+        ],
+        "specialties": [
+          "Waterford blaa",
+          "Hand-cut crystal"
+        ],
+        "transport": "Plunkett Station sits across the River Suir beside the Waterford Greenway.",
+        "lookupTerms": [
+          "Waterford",
+          "Reginald's Tower",
+          "House of Waterford Crystal",
+          "Plunkett Station",
+          "River Suir",
+          "Waterford Greenway"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Munster",
+      "Cliffs of Moher",
+      "Rock of Cashel",
+      "Blarney Castle",
+      "Waterford",
+      "Cork Airport",
+      "Shannon Airport",
+      "Cork",
+      "Limerick",
+      "Killarney",
+      "Ring of Kerry",
+      "Iveragh Peninsula",
+      "MacGillycuddy's Reeks",
+      "The Burren",
+      "County Clare",
+      "Dingle Peninsula",
+      "Golden Vale",
+      "Tipperary",
+      "Cork Harbour",
+      "University College Cork",
+      "River Lee",
+      "University of Limerick",
+      "River Shannon"
+    ]
+  },
+  "IE-U": {
+    "id": "IE-U",
+    "name": "Ulster",
+    "country": "Ireland",
+    "localNames": [
+      {
+        "name": "Ulaidh",
+        "lang": "ga"
+      }
+    ],
+    "tagline": "Rugged Atlantic headlands and drumlin lakes across Cavan, Donegal and Monaghan — Ulster's other six counties lie in Northern Ireland",
+    "landmark": {
+      "name": "Glenveagh Castle",
+      "type": "castle",
+      "c1": "#8f979a",
+      "c2": "#4d7857",
+      "c3": "#4b82a1"
+    },
+    "attractions": [
+      "Glenveagh Castle",
+      "Slieve League",
+      "Malin Head"
+    ],
+    "specialties": [
+      "Donegal tweed",
+      "Potato boxty",
+      "Carrickmacross lace"
+    ],
+    "transport": "Donegal Airport, Bus Éireann express coaches and the N3 and N15 corridors link Letterkenny, Cavan and Monaghan.",
+    "landscapes": [
+      {
+        "name": "Slieve League",
+        "description": "Towering quartzite sea cliffs plunging nearly 600 metres into Donegal Bay."
+      },
+      {
+        "name": "Glenveagh National Park",
+        "description": "Glacial valley, red deer hills and lakeside gardens in the Derryveagh Mountains."
+      },
+      {
+        "name": "Cuilcagh Lakelands",
+        "description": "Winding drumlin lakes and limestone uplands stretching across Cavan."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Killybegs fisheries",
+        "description": "Ireland's premier pelagic fishing harbour on the south-west Donegal coast."
+      },
+      {
+        "name": "Atlantic wind energy",
+        "description": "High-capacity onshore wind farms harnessing steady ocean breezes across Donegal and Monaghan."
+      }
+    ],
+    "universities": [
+      {
+        "name": "Atlantic Technological University",
+        "description": "Letterkenny campus providing engineering, computing, nursing and design degrees in Donegal."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Letterkenny",
+        "localNames": [
+          {
+            "name": "Leitir Ceanainn",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.9508,
+        "lon": -7.7344,
+        "capital": false,
+        "mainCity": true,
+        "attractions": [
+          "Donegal County Museum",
+          "St Eunan's Cathedral"
+        ],
+        "specialties": [
+          "Donegal tweed",
+          "Wheaten bread"
+        ],
+        "transport": "Express coaches along the River Swilly corridor link Letterkenny with Dublin and Donegal Airport.",
+        "lookupTerms": [
+          "Letterkenny",
+          "Donegal County Museum",
+          "St Eunan's Cathedral",
+          "River Swilly",
+          "Dublin"
+        ]
+      },
+      {
+        "name": "Cavan",
+        "localNames": [
+          {
+            "name": "An Cabhán",
+            "lang": "ga"
+          }
+        ],
+        "lat": 53.9908,
+        "lon": -7.3606,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Cavan Burren Park",
+          "Killykeen Forest Park"
+        ],
+        "specialties": [
+          "Potato boxty",
+          "Farmhouse butter"
+        ],
+        "transport": "Frequent coaches follow the N3 corridor from Cavan directly to Dublin.",
+        "lookupTerms": [
+          "Cavan",
+          "Cavan Burren Park",
+          "Killykeen Forest Park",
+          "Dublin"
+        ]
+      },
+      {
+        "name": "Monaghan",
+        "localNames": [
+          {
+            "name": "Muineachán",
+            "lang": "ga"
+          }
+        ],
+        "lat": 54.2492,
+        "lon": -6.9683,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "St Macartan's Cathedral",
+          "Rossmore Forest Park"
+        ],
+        "specialties": [
+          "Carrickmacross lace",
+          "Drumlin mushrooms"
+        ],
+        "transport": "Regional coaches along the N2 highway connect Monaghan with Dublin and Letterkenny.",
+        "lookupTerms": [
+          "Monaghan",
+          "St Macartan's Cathedral",
+          "Rossmore Forest Park",
+          "Dublin"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Ulster",
+      "Cavan",
+      "Donegal",
+      "Monaghan",
+      "Northern Ireland",
+      "Glenveagh Castle",
+      "Slieve League",
+      "Malin Head",
+      "Donegal Airport",
+      "Bus Éireann",
+      "Letterkenny",
+      "Donegal Bay",
+      "Glenveagh National Park",
+      "Derryveagh Mountains",
+      "Cuilcagh Lakelands",
+      "Killybegs",
+      "Atlantic Technological University"
+    ]
+  },
+  "LU": {
+    "id": "LU",
+    "name": "Luxembourg",
+    "country": "Luxembourg",
+    "localNames": [
+      {
+        "name": "Lëtzebuerg",
+        "lang": "lb"
+      },
+      {
+        "name": "Luxemburg",
+        "lang": "de"
+      }
+    ],
+    "tagline": "Fortified river gorges, hilltop castles and fare-free public transport",
+    "landmark": {
+      "name": "Adolphe Bridge",
+      "type": "arch_bridge",
+      "c1": "#c9bca7",
+      "c2": "#5f8c5b",
+      "c3": "#5b89a6"
+    },
+    "attractions": [
+      "Bock Casemates",
+      "Vianden Castle",
+      "Grand Ducal Palace"
+    ],
+    "specialties": [
+      "Judd mat Gaardebounen",
+      "Moselle Crémant",
+      "Gromperekichelcher"
+    ],
+    "transport": "All domestic trains, trams and buses across the Grand Duchy are fare-free, with TGV links via Luxembourg station.",
+    "landscapes": [
+      {
+        "name": "Mullerthal",
+        "description": "Mossy sandstone gorges and rock formations nicknamed Little Switzerland."
+      },
+      {
+        "name": "Moselle Valley",
+        "description": "Sun-drenched terraced vineyards curving along the eastern river border."
+      },
+      {
+        "name": "Ösling",
+        "description": "Forested Ardennes plateaus and deep winding river valleys in the north."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Ardennes woodlands",
+        "description": "Managed oak and beech forests covering a third of the country across Ösling."
+      },
+      {
+        "name": "Minette ironstone",
+        "description": "Red oolitic iron-ore deposits in the south that forged the steel heritage of Belval."
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Luxembourg",
+        "description": "Multilingual research university centred on the repurposed blast-furnace campus at Belval."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Luxembourg",
+        "localNames": [
+          {
+            "name": "Lëtzebuerg",
+            "lang": "lb"
+          },
+          {
+            "name": "Luxemburg",
+            "lang": "de"
+          }
+        ],
+        "lat": 49.6116,
+        "lon": 6.1319,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Bock Casemates",
+          "Grand Ducal Palace"
+        ],
+        "specialties": [
+          "Gromperekichelcher",
+          "Quetschentaart"
+        ],
+        "transport": "Fare-free trams link Findel Airport, Kirchberg, the Old Quarter and Gare de Luxembourg.",
+        "lookupTerms": [
+          "Luxembourg",
+          "Bock Casemates",
+          "Grand Ducal Palace",
+          "Findel Airport",
+          "Kirchberg",
+          "Gare de Luxembourg"
+        ]
+      },
+      {
+        "name": "Esch-sur-Alzette",
+        "localNames": [
+          {
+            "name": "Esch-Uelzecht",
+            "lang": "lb"
+          },
+          {
+            "name": "Esch an der Alzette",
+            "lang": "de"
+          }
+        ],
+        "lat": 49.4958,
+        "lon": 5.9806,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Belval Blast Furnaces",
+          "Gaalgebierg Park"
+        ],
+        "specialties": [
+          "Rieslingspaschtéit",
+          "Craft lagers"
+        ],
+        "transport": "Frequent CFL trains connect Esch-sur-Alzette and Belval-Université with the capital in under 30 minutes.",
+        "lookupTerms": [
+          "Esch-sur-Alzette",
+          "Belval Blast Furnaces",
+          "Gaalgebierg Park",
+          "CFL",
+          "Belval-Université"
+        ]
+      },
+      {
+        "name": "Vianden",
+        "localNames": [
+          {
+            "name": "Veianen",
+            "lang": "lb"
+          }
+        ],
+        "lat": 49.935,
+        "lon": 6.2089,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Vianden Castle",
+          "Victor Hugo House"
+        ],
+        "specialties": [
+          "Vianden walnut liqueur",
+          "Rye bread"
+        ],
+        "transport": "Free regional buses link Vianden along the River Our with Ettelbruck railway station.",
+        "lookupTerms": [
+          "Vianden",
+          "Vianden Castle",
+          "Victor Hugo House",
+          "River Our",
+          "Ettelbruck"
+        ]
+      },
+      {
+        "name": "Echternach",
+        "localNames": [
+          {
+            "name": "Iechternach",
+            "lang": "lb"
+          }
+        ],
+        "lat": 49.8122,
+        "lon": 6.4217,
+        "capital": false,
+        "mainCity": false,
+        "attractions": [
+          "Abbey of Echternach",
+          "Mullerthal Trail"
+        ],
+        "specialties": [
+          "Moselle Crémant",
+          "Apple cider"
+        ],
+        "transport": "Express buses run along the River Sûre directly from Kirchberg to Echternach.",
+        "lookupTerms": [
+          "Echternach",
+          "Abbey of Echternach",
+          "Mullerthal Trail",
+          "River Sûre",
+          "Kirchberg"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Luxembourg",
+      "Adolphe Bridge",
+      "Bock Casemates",
+      "Vianden Castle",
+      "Grand Ducal Palace",
+      "Moselle Crémant",
+      "Grand Duchy",
+      "TGV",
+      "Mullerthal",
+      "Moselle Valley",
+      "Ösling",
+      "Ardennes",
+      "Belval",
+      "University of Luxembourg"
+    ]
+  },
+  "MC": {
+    "id": "MC",
+    "name": "Monaco",
+    "country": "Monaco",
+    "tagline": "Cliffside Mediterranean principality famed for maritime science and steep harbour views",
+    "landmark": {
+      "name": "Prince's Palace of Monaco",
+      "type": "palace",
+      "c1": "#f0d7b5",
+      "c2": "#c95b49",
+      "c3": "#4596c4"
+    },
+    "attractions": [
+      "Oceanographic Museum",
+      "Prince's Palace of Monaco",
+      "Casino de Monte-Carlo"
+    ],
+    "specialties": [
+      "Barbajuan pastries",
+      "Socca chickpea crêpes",
+      "Fougasse flatbread"
+    ],
+    "transport": "Frequent TER coastal trains call at Monaco-Monte-Carlo station, paired with electric buses and public lifts climbing the steep terrain.",
+    "landscapes": [
+      {
+        "name": "Le Rocher",
+        "description": "Fortified limestone headland rising sharply above Port Hercule and Fontvieille."
+      },
+      {
+        "name": "Exotic Garden cliffs",
+        "description": "Sun-baked Mediterranean terraces dotted with succulents overlooking the Côte d'Azur."
+      }
+    ],
+    "resources": [
+      {
+        "name": "Larvotto Marine Reserve",
+        "description": "Protected Mediterranean Posidonia seagrass meadows safeguarding coastal marine life."
+      },
+      {
+        "name": "Seawater thermal loops",
+        "description": "Deep-water heat pumps drawing renewable thermal energy from the Mediterranean to heat and cool buildings."
+      }
+    ],
+    "universities": [
+      {
+        "name": "International University of Monaco",
+        "description": "English-taught higher-education institution in Condamine specialising in finance, luxury and sport business."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Monaco",
+        "lat": 43.7311,
+        "lon": 7.4235,
+        "capital": true,
+        "mainCity": false,
+        "attractions": [
+          "Prince's Palace of Monaco",
+          "Oceanographic Museum"
+        ],
+        "specialties": [
+          "Barbajuan pastries",
+          "Fougasse flatbread"
+        ],
+        "transport": "Climb the medieval Rampe Major footpath or ride public lifts directly from Port Hercule.",
+        "lookupTerms": [
+          "Monaco",
+          "Prince's Palace of Monaco",
+          "Oceanographic Museum",
+          "Rampe Major",
+          "Port Hercule"
+        ]
+      },
+      {
+        "name": "Monte Carlo",
+        "lat": 43.7398,
+        "lon": 7.4272,
+        "capital": false,
+        "mainCity": false,
+        "district": true,
+        "attractions": [
+          "Casino de Monte-Carlo",
+          "Japanese Garden"
+        ],
+        "specialties": [
+          "Socca chickpea crêpes",
+          "Bitter orange marmalade"
+        ],
+        "transport": "Walk uphill from Monaco-Monte-Carlo station or ride buses along Boulevard des Moulins.",
+        "lookupTerms": [
+          "Monte Carlo",
+          "Casino de Monte-Carlo",
+          "Japanese Garden",
+          "Boulevard des Moulins"
+        ]
+      }
+    ],
+    "lookupTerms": [
+      "Monaco",
+      "Prince's Palace of Monaco",
+      "Oceanographic Museum",
+      "Casino de Monte-Carlo",
+      "TER",
+      "Le Rocher",
+      "Port Hercule",
+      "Fontvieille",
+      "Côte d'Azur",
+      "Larvotto Marine Reserve",
+      "International University of Monaco",
+      "Condamine"
+    ]
+  }
+}
