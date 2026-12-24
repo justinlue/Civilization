@@ -8,6 +8,75 @@ const lookup = (page, touch) => checkLookup(page, touch, {
   count: '#stamp-count',
 });
 
+async function measureViewportLayout(page, { profileOpen = false, isMobile = false } = {}) {
+  return page.evaluate(({ open, mobile }) => {
+    const rect = el => {
+      const b = el.getBoundingClientRect();
+      return { x: b.x, y: b.y, r: b.right, b: b.bottom, w: b.width, h: b.height };
+    };
+    const overlaps = (a, b) =>
+      a.w > 0 && a.h > 0 && b.w > 0 && b.h > 0 &&
+      a.x + 1 < b.r && a.r - 1 > b.x && a.y + 1 < b.b && a.b - 1 > b.y;
+    const inBounds = r =>
+      r.x >= -0.5 && r.y >= -0.5 && r.r <= innerWidth + 0.5 && r.b <= innerHeight + 0.5;
+
+    const hud = document.getElementById('hud');
+    const hudBox = rect(hud);
+    const controls = rect(document.getElementById('controls'));
+
+    if (open) {
+      const profileEl = document.getElementById('profile');
+      const prof = rect(profileEl);
+      return {
+        overflowX: document.documentElement.scrollWidth > innerWidth,
+        profileOverflowX: profileEl.scrollWidth > profileEl.clientWidth,
+        isSheet: mobile
+          ? Math.abs(prof.w - innerWidth) <= 1 && Math.abs(prof.b - innerHeight) <= 1
+          : prof.w < innerWidth,
+        ctrlInBounds: inBounds(controls),
+        ctrlOverlapsHud: overlaps(controls, hudBox),
+        ctrlOverlapsProfile: overlaps(controls, prof),
+        reducedAnimations: document.getAnimations().length,
+      };
+    }
+
+    const hudKids = [...hud.children]
+      .filter(el => getComputedStyle(el).display !== 'none')
+      .map(el => ({ id: el.id, box: rect(el) }));
+    const hudKidOverlaps = [];
+    for (let i = 0; i < hudKids.length; i++) {
+      for (let j = i + 1; j < hudKids.length; j++) {
+        if (overlaps(hudKids[i].box, hudKids[j].box)) {
+          hudKidOverlaps.push(`${hudKids[i].id}<->${hudKids[j].id}`);
+        }
+      }
+    }
+
+    const legend = rect(document.getElementById('legend'));
+    const inset = rect(document.querySelector('#frames rect'));
+    const land = rect(document.getElementById('land'));
+    const insetTop = document.elementFromPoint(inset.x + inset.w / 2, inset.y + inset.h / 2);
+
+    return {
+      overflowX: document.documentElement.scrollWidth > innerWidth,
+      hudOverflow: hud.scrollWidth > hud.clientWidth || hud.scrollHeight > hud.clientHeight,
+      hudKidOverlaps,
+      hudInBounds: inBounds(hudBox),
+      legendInBounds: inBounds(legend),
+      controlsInBounds: inBounds(controls),
+      insetInBounds: inBounds(inset),
+      landInBounds: land.y >= hudBox.b - 1 && land.b <= legend.y + 2 && land.x >= -1 && land.r <= innerWidth + 1,
+      legendOverlapsHud: overlaps(legend, hudBox),
+      controlsOverlapsHud: overlaps(controls, hudBox),
+      legendOverlapsControls: overlaps(legend, controls),
+      insetOverlapsControls: overlaps(inset, controls),
+      insetOverlapsLegend: overlaps(inset, legend),
+      insetHitIsMonaco: insetTop?.dataset?.id === 'MC',
+      mapTransition: getComputedStyle(document.getElementById('map')).transitionDuration,
+    };
+  }, { open: profileOpen, mobile: isMobile });
+}
+
 offline(async ({ newPage, url }) => {
   // === Slice 1: Desktop keyboard reachability, :focus-visible, focus return, ARIA tabs & Local names ===
   const page = await newPage({ viewport: { width: 1280, height: 800 } });
@@ -319,62 +388,22 @@ offline(async ({ newPage, url }) => {
   assert.ok(await sheet.isHidden(), 'Pinch zoom must not open profile');
   assert.equal(await phone.evaluate(() => getSelection().toString()), '', 'Pinch zoom must not select text');
 
-  // Reset and touch tap Main map Destination -> opens Bottom sheet
+  // Reset and touch tap Main map Destination -> opens fixed 45vh Bottom sheet
   await phone.getByRole('button', { name: 'Reset view' }).tap();
   const tapBox = await naqBox();
   await phone.touchscreen.tap(Math.round(tapBox.x + tapBox.width / 2), Math.round(tapBox.y + tapBox.height / 2));
   assert.ok(await sheet.isVisible(), 'Touch tap on Main map Destination should open Bottom sheet');
-  const halfBounds = await sheet.boundingBox();
+  const sheetBounds = await sheet.boundingBox();
   assert.ok(
-    halfBounds.width === 360 && halfBounds.y >= 390 && Math.abs(halfBounds.y + halfBounds.height - 780) <= 1,
-    `Expected Bottom sheet along lower edge of 360x780 phone, got ${JSON.stringify(halfBounds)}`
+    sheetBounds.width === 360 &&
+    Math.abs(sheetBounds.height - 780 * 0.45) <= 2 &&
+    Math.abs(sheetBounds.y + sheetBounds.height - 780) <= 1,
+    `Expected 45vh Bottom sheet along lower edge of 360x780 phone, got ${JSON.stringify(sheetBounds)}`
   );
-
-  // Bottom sheet handle: tap toggles expand & collapse, swipe down collapses then closes
-  const handle = sheet.locator('#sheet-handle');
-  assert.ok(await handle.isVisible(), 'Bottom sheet drag/expand handle should be visible on phone');
-  assert.equal(await handle.getAttribute('aria-expanded'), 'false');
-  await handle.tap();
-  assert.equal(await handle.getAttribute('aria-expanded'), 'true', 'Tapping handle should expand Bottom sheet');
-  const expandedBounds = await sheet.boundingBox();
-  assert.ok(
-    expandedBounds.height > halfBounds.height + 100 && expandedBounds.y > 68,
-    `Expanded Bottom sheet should grow cleanly below HUD: ${JSON.stringify({ halfBounds, expandedBounds })}`
-  );
-  // Controls stay non-overlapping with HUD & sheet when expanded
-  const expandedOverlap = await phone.evaluate(() => {
-    const hud = document.getElementById('hud').getBoundingClientRect();
-    const ctrl = document.getElementById('controls').getBoundingClientRect();
-    const prof = document.getElementById('profile').getBoundingClientRect();
-    return {
-      overlapsHud: ctrl.top < hud.bottom - 1,
-      overlapsSheet: ctrl.bottom > prof.top + 1,
-      offscreen: ctrl.left < 0 || ctrl.right > innerWidth,
-    };
-  });
-  assert.deepEqual(expandedOverlap, { overlapsHud: false, overlapsSheet: false, offscreen: false },
-    `Controls must not overlap HUD or expanded Bottom sheet: ${JSON.stringify(expandedOverlap)}`);
-
-  // Swipe down on handle collapses expanded Bottom sheet back to half height
-  const hb1 = await handle.boundingBox();
-  const hx1 = Math.round(hb1.x + hb1.width / 2);
-  const hy1 = Math.round(hb1.y + hb1.height / 2);
-  await touch('touchStart', { x: hx1, y: hy1 });
-  await touch('touchMove', { x: hx1, y: hy1 + 70 });
-  await touch('touchEnd');
-  assert.equal(await handle.getAttribute('aria-expanded'), 'false', 'Swiping down on expanded handle should collapse sheet');
-  assert.ok(await sheet.isVisible(), 'Collapsing from expanded should keep Bottom sheet open');
-
-  // Swipe up on handle expands again, then tap handle collapses
-  const hb2 = await handle.boundingBox();
-  const hx2 = Math.round(hb2.x + hb2.width / 2);
-  const hy2 = Math.round(hb2.y + hb2.height / 2);
-  await touch('touchStart', { x: hx2, y: hy2 });
-  await touch('touchMove', { x: hx2, y: hy2 - 70 });
-  await touch('touchEnd');
-  assert.equal(await handle.getAttribute('aria-expanded'), 'true', 'Swiping up on handle should expand sheet');
-  await handle.tap();
-  assert.equal(await handle.getAttribute('aria-expanded'), 'false', 'Tapping expanded handle should collapse sheet');
+  const openPhoneLayout = await measureViewportLayout(phone, { profileOpen: true, isMobile: true });
+  assert.equal(openPhoneLayout.ctrlInBounds, true, 'Controls must remain in viewport with Bottom sheet open');
+  assert.equal(openPhoneLayout.ctrlOverlapsHud, false, 'Controls must not overlap HUD with Bottom sheet open');
+  assert.equal(openPhoneLayout.ctrlOverlapsProfile, false, 'Controls must not overlap Bottom sheet');
 
   // Touch tabs, touch Lookup links (via unmodified ../../tests/lookup.cjs), touch city pin & drag-on-pin pan
   await sheet.getByRole('tab', { name: 'Transport' }).tap();
@@ -399,22 +428,21 @@ offline(async ({ newPage, url }) => {
   );
 
   // Drag starting on a city pin pans the map without opening City card
+  // (explicit timestamps give a realistic stop-before-lift drag instead of triggering a CDP fling)
   const pinStart = await pin.boundingBox();
   const pinCenter = { x: Math.round(pinStart.x + pinStart.width / 2), y: Math.round(pinStart.y + pinStart.height / 2) };
-  await touch('touchStart', pinCenter);
-  await touch('touchMove', { x: pinCenter.x + 35, y: pinCenter.y });
-  await touch('touchEnd');
+  const dragEnd = { x: pinCenter.x + 35, y: pinCenter.y };
+  const t = Date.now() / 1000;
+  await session.send('Input.dispatchTouchEvent', { type: 'touchStart', timestamp: t, touchPoints: [pinCenter] });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', timestamp: t + 0.15, touchPoints: [dragEnd] });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchMove', timestamp: t + 0.3, touchPoints: [dragEnd] });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', timestamp: t + 0.35, touchPoints: [] });
   assert.ok((await pin.boundingBox()).x > pinStart.x + 28, 'Dragging on a city pin should pan map');
   assert.ok(await sheet.locator('#city-card').isHidden(), 'Dragging on a city pin must not open City card');
 
-  // Swipe down on collapsed handle closes Bottom sheet
-  const hb3 = await handle.boundingBox();
-  const hx3 = Math.round(hb3.x + hb3.width / 2);
-  const hy3 = Math.round(hb3.y + hb3.height / 2);
-  await touch('touchStart', { x: hx3, y: hy3 });
-  await touch('touchMove', { x: hx3, y: hy3 + 95 });
-  await touch('touchEnd');
-  assert.ok(await sheet.isHidden(), 'Swiping down on collapsed Bottom sheet handle should close profile');
+  // Closing Bottom sheet via Back to map
+  await sheet.getByRole('button', { name: 'Back to map' }).tap();
+  assert.ok(await sheet.isHidden(), 'Tapping Back to map should close Bottom sheet');
 
   // Touch tap Monaco Inset & Brussels callout on phone
   const insetBox = await phone.locator('#frames rect').boundingBox();
@@ -456,55 +484,7 @@ offline(async ({ newPage, url }) => {
     });
     await vpPage.goto(url);
 
-    const layout = await vpPage.evaluate(() => {
-      const rect = el => {
-        const b = el.getBoundingClientRect();
-        return { x: b.x, y: b.y, r: b.right, b: b.bottom, w: b.width, h: b.height };
-      };
-      const overlaps = (a, b) =>
-        a.w > 0 && a.h > 0 && b.w > 0 && b.h > 0 &&
-        a.x + 1 < b.r && a.r - 1 > b.x && a.y + 1 < b.b && a.b - 1 > b.y;
-      const inBounds = r =>
-        r.x >= -0.5 && r.y >= -0.5 && r.r <= innerWidth + 0.5 && r.b <= innerHeight + 0.5;
-
-      const hud = document.getElementById('hud');
-      const hudBox = rect(hud);
-      const hudKids = [...hud.children]
-        .filter(el => getComputedStyle(el).display !== 'none')
-        .map(el => ({ id: el.id, box: rect(el) }));
-      const hudKidOverlaps = [];
-      for (let i = 0; i < hudKids.length; i++) {
-        for (let j = i + 1; j < hudKids.length; j++) {
-          if (overlaps(hudKids[i].box, hudKids[j].box)) {
-            hudKidOverlaps.push(`${hudKids[i].id}<->${hudKids[j].id}`);
-          }
-        }
-      }
-
-      const legend = rect(document.getElementById('legend'));
-      const controls = rect(document.getElementById('controls'));
-      const inset = rect(document.querySelector('#frames rect'));
-      const land = rect(document.getElementById('land'));
-      const insetTop = document.elementFromPoint(inset.x + inset.w / 2, inset.y + inset.h / 2);
-
-      return {
-        overflowX: document.documentElement.scrollWidth > innerWidth,
-        hudOverflow: hud.scrollWidth > hud.clientWidth || hud.scrollHeight > hud.clientHeight,
-        hudKidOverlaps,
-        hudInBounds: inBounds(hudBox),
-        legendInBounds: inBounds(legend),
-        controlsInBounds: inBounds(controls),
-        insetInBounds: inBounds(inset),
-        landInBounds: land.y >= hudBox.b - 1 && land.b <= legend.y + 2 && land.x >= -1 && land.r <= innerWidth + 1,
-        legendOverlapsHud: overlaps(legend, hudBox),
-        controlsOverlapsHud: overlaps(controls, hudBox),
-        legendOverlapsControls: overlaps(legend, controls),
-        insetOverlapsControls: overlaps(inset, controls),
-        insetOverlapsLegend: overlaps(inset, legend),
-        insetHitIsMonaco: insetTop?.dataset?.id === 'MC',
-        mapTransition: getComputedStyle(document.getElementById('map')).transitionDuration,
-      };
-    });
+    const layout = await measureViewportLayout(vpPage, { profileOpen: false, isMobile: vp.isMobile });
 
     assert.equal(layout.overflowX, false, `${vp.name}: unexpected horizontal overflow`);
     assert.equal(layout.hudOverflow, false, `${vp.name}: #hud overflowed`);
@@ -529,29 +509,11 @@ offline(async ({ newPage, url }) => {
     } else {
       await vpPage.locator('path.state[data-id="MC"]').press('Enter');
     }
-    const openCheck = await vpPage.evaluate(mobile => {
-      const rect = el => {
-        const b = el.getBoundingClientRect();
-        return { x: b.x, y: b.y, r: b.right, b: b.bottom, w: b.width, h: b.height };
-      };
-      const overlaps = (a, b) =>
-        a.w > 0 && a.h > 0 && b.w > 0 && b.h > 0 &&
-        a.x + 1 < b.r && a.r - 1 > b.x && a.y + 1 < b.b && a.b - 1 > b.y;
-      const hud = rect(document.getElementById('hud'));
-      const prof = rect(document.getElementById('profile'));
-      const ctrl = rect(document.getElementById('controls'));
-      return {
-        overflowX: document.documentElement.scrollWidth > innerWidth,
-        profileOverflowX: document.getElementById('profile').scrollWidth > document.getElementById('profile').clientWidth,
-        isSheet: mobile ? (Math.abs(prof.w - innerWidth) <= 1 && Math.abs(prof.b - innerHeight) <= 1) : prof.w < innerWidth,
-        ctrlOverlapsHud: overlaps(ctrl, hud),
-        ctrlOverlapsProfile: overlaps(ctrl, prof),
-        reducedAnimations: document.getAnimations().length,
-      };
-    }, vp.isMobile);
+    const openCheck = await measureViewportLayout(vpPage, { profileOpen: true, isMobile: vp.isMobile });
     assert.equal(openCheck.overflowX, false, `${vp.name} (open): horizontal overflow`);
     assert.equal(openCheck.profileOverflowX, false, `${vp.name} (open): #profile horizontal overflow`);
     assert.equal(openCheck.isSheet, true, `${vp.name} (open): wrong profile container geometry`);
+    assert.equal(openCheck.ctrlInBounds, true, `${vp.name} (open): #controls clipped outside viewport`);
     assert.equal(openCheck.ctrlOverlapsHud, false, `${vp.name} (open): #controls overlaps #hud`);
     assert.equal(openCheck.ctrlOverlapsProfile, false, `${vp.name} (open): #controls overlaps #profile`);
     assert.equal(openCheck.reducedAnimations, 0, `${vp.name} (open): reduced motion must suppress animations`);

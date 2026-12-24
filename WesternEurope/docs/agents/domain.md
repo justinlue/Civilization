@@ -66,8 +66,8 @@ Stamp rally and the Quiz.
   entry persists when switching Destinations across all six tabs (`Attractions`, `Specialties`,
   `Transport`, `Landscapes`, `Natural resources`, `Universities`). Each of the 324 inline SVG
   postcards (`54 × 6`) tilts gently on pointer hover. Selecting a Popular city opens a compact
-  City card within the profile. Narrow viewports (`≤ 768px`) display the profile as an
-  expandable and collapsible Bottom sheet.
+  City card within the profile. Narrow viewports (`≤ 768px`) display the profile as a
+  Bottom sheet.
 - **Shared window events:**
   - `tour:hover` (`{ id, name }`) — map hover change (or `{ id: null, name: undefined }` on leave).
   - `tour:select` (`{ id, name }`) — player visits a Destination.
