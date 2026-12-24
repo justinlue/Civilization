@@ -4,8 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / 'src'
-DATA = ROOT / 'data'
+COMPONENTS = ('profile', 'stamps', 'mascot', 'quiz')
 MAX_BYTES = 4_000_000
 
 
@@ -18,54 +17,63 @@ def unique_keys(pairs):
     return result
 
 
-def load_validator():
-    validator_path = ROOT / 'scripts' / 'validate_content.py'
+def load_validator(root=ROOT):
+    validator_path = Path(root) / 'scripts' / 'validate_content.py'
     if not validator_path.exists():
-        return None
+        raise FileNotFoundError(f'Missing required validator: {validator_path}')
     spec = importlib.util.spec_from_file_location('validate_content', validator_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return getattr(module, 'validate', None)
+    validate_fn = getattr(module, 'validate', None)
+    if validate_fn is None:
+        raise AttributeError(f'Validator {validator_path} does not define validate()')
+    return validate_fn
 
 
-def inline_json(path, required=True, validator=None):
+def inline_json(path, *, validator=None):
     if not path.exists():
-        if required:
-            raise FileNotFoundError(f'Missing required data file: {path}')
-        data = {}
-    else:
-        data = json.loads(path.read_text(encoding='utf8'), object_pairs_hook=unique_keys)
-        if validator is not None and data:
-            report = validator(data, allow_partial=True)
-            if isinstance(report, dict) and report.get('missing'):
-                print(
-                    f"Validated {len(report['validated'])} destinations "
-                    f"({len(report['missing'])} still missing content)"
-                )
+        raise FileNotFoundError(f'Missing required data file: {path}')
+    data = json.loads(path.read_text(encoding='utf8'), object_pairs_hook=unique_keys)
+    if validator is not None:
+        validator(data, allow_partial=False)
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
 
-def build():
-    html = (SRC / 'index.html').read_text(encoding='utf8')
-    validator = load_validator()
-    profiles_json = inline_json(DATA / 'destinations.json', required=False, validator=validator)
-    map_json = inline_json(DATA / 'map.json', required=True)
+def replace_once(html, token, value):
+    if token not in html:
+        raise ValueError(f'Missing placeholder {token!r} in src/index.html')
+    return html.replace(token, value, 1)
 
-    html = html.replace('<!--content-->', f'<script>const profiles={profiles_json};</script>')
-    html = html.replace('/*geometry*/', map_json)
-    for component in ('profile', 'stamps', 'mascot', 'quiz'):
-        fragment = SRC / f'{component}.html'
-        html = html.replace(
-            f'<!--{component}-->',
-            fragment.read_text(encoding='utf8') if fragment.exists() else '',
-        )
 
-    out = ROOT / 'index.html'
+def build(root=ROOT):
+    root = Path(root)
+    src = root / 'src'
+    data = root / 'data'
+
+    shell_path = src / 'index.html'
+    if not shell_path.exists():
+        raise FileNotFoundError(f'Missing required shell template: {shell_path}')
+    html = shell_path.read_text(encoding='utf8')
+
+    validator = load_validator(root)
+    profiles_json = inline_json(data / 'destinations.json', validator=validator)
+    map_json = inline_json(data / 'map.json')
+
+    html = replace_once(html, '<!--content-->', f'<script>const profiles={profiles_json};</script>')
+    html = replace_once(html, '/*geometry*/', map_json)
+    for component in COMPONENTS:
+        fragment = src / f'{component}.html'
+        if not fragment.exists():
+            raise FileNotFoundError(f'Missing required component fragment: {fragment}')
+        html = replace_once(html, f'<!--{component}-->', fragment.read_text(encoding='utf8'))
+
+    out = root / 'index.html'
     out.write_text(html, encoding='utf8', newline='\n')
     size = out.stat().st_size
     if size >= MAX_BYTES:
         raise ValueError(f'{out} is {size:,} bytes (limit: {MAX_BYTES:,})')
     print(f'Built {out} ({size:,} bytes)')
+    return out
 
 
 if __name__ == '__main__':

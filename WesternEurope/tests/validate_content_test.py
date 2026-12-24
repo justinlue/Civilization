@@ -2,6 +2,7 @@
 
 import copy
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import build as build_mod  # noqa: E402
 from scripts.validate_content import (  # noqa: E402
     EXPECTED_COUNTRIES,
     EXPECTED_DESTINATIONS,
@@ -904,6 +906,59 @@ class ValidateContentTest(unittest.TestCase):
             )
             self.assertNotEqual(fail.returncode, 0)
             self.assertIn("48", fail.stderr + fail.stdout)
+
+
+class BuildStrictnessTest(unittest.TestCase):
+    def _stage_tree(self, tmp_path):
+        for rel in (
+            "src/index.html",
+            "src/profile.html",
+            "src/stamps.html",
+            "src/mascot.html",
+            "src/quiz.html",
+            "data/map.json",
+            "data/destinations.json",
+            "scripts/validate_content.py",
+        ):
+            dst = tmp_path / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / rel, dst)
+
+    def test_build_rejects_missing_destinations_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._stage_tree(root)
+            (root / "data/destinations.json").unlink()
+            with self.assertRaises(FileNotFoundError):
+                build_mod.build(root=root)
+
+    def test_build_rejects_partial_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._stage_tree(root)
+            (root / "data/destinations.json").write_text(
+                json.dumps(make_valid_six(), ensure_ascii=False), encoding="utf8"
+            )
+            with self.assertRaisesRegex(ValueError, r"Missing content for 48 destinations"):
+                build_mod.build(root=root)
+
+    def test_build_rejects_missing_component_fragment(self):
+        for part in ("profile", "stamps", "mascot", "quiz"):
+            with self.subTest(fragment=part):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    self._stage_tree(root)
+                    (root / f"src/{part}.html").unlink()
+                    with self.assertRaises(FileNotFoundError):
+                        build_mod.build(root=root)
+
+    def test_build_succeeds_with_all_54_destinations_and_fragments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._stage_tree(root)
+            out = build_mod.build(root=root)
+            self.assertTrue(out.exists())
+            self.assertLess(out.stat().st_size, build_mod.MAX_BYTES)
 
 
 if __name__ == "__main__":
