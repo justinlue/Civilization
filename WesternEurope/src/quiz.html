@@ -1,0 +1,190 @@
+<style>
+#start-quiz,#quiz button{border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);padding:8px 14px;background:#a5f2ca;user-select:none;-webkit-user-select:none}
+#quiz{width:min(94vw,460px);max-width:96vw;background:var(--paper);color:var(--ink);border:3px solid;border-radius:24px;text-align:center;padding:20px;box-shadow:0 7px,0 18px 60px #142b4980;user-select:text;-webkit-user-select:text}
+#quiz::backdrop{background:#123651ba}
+#quiz button{min-height:44px}
+#quiz #close-quiz{position:absolute;right:6px;top:5px;font-size:26px;line-height:1;width:44px;padding:0;border:0;box-shadow:none;background:none}
+#question-count{display:inline-block;text-transform:uppercase;font-size:13px;letter-spacing:2px;color:#a72c31;padding-block:5px}
+#prompt{font-size:clamp(18px,5vw,24px);line-height:1.22;margin:12px auto 18px;outline:none}
+#outline{overflow:visible;width:100%;height:clamp(84px,18vh,154px);margin:0 auto 16px;fill:#73d8bb;stroke:var(--ink);user-select:none;-webkit-user-select:none}
+#outline path{fill-rule:evenodd;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#choices button{background:white;padding:8px 6px;overflow-wrap:anywhere}
+#choices button:disabled{cursor:default;box-shadow:none}
+#choices .right{background:#a5f2ca}
+#choices .wrong{background:#ffb5a7}
+#quiz-guide:not(:empty){margin-top:16px}
+#result{font-size:18px;font-weight:800;margin:8px 0 12px}
+#quiz #advance,#quiz button:enabled:hover,#start-quiz:hover{background:var(--gold)}
+#quiz button:focus-visible,#start-quiz:focus-visible{outline:3px solid #1352ac;outline-offset:3px}
+@media(max-width:850px){#hud #brand{display:none}#hud #mascot{margin-right:auto}}
+@media(max-width:420px){
+ #hud{padding:0 5px;gap:4px}
+ #start-quiz{font-size:13px;padding:7px 7px;flex:none}
+ #hud #mascot{gap:4px}
+ #hud #mascot span{padding:2px 4px;font-size:9.5px;line-height:1.05;max-height:58px;overflow:hidden}
+ #hud #mascot svg{width:30px}
+ #hud #reset-stamps,#hud #stamp-count{padding:5px 4px;font-size:12px}
+ #mute{width:34px;height:34px}
+ #quiz{padding:13px}
+ #quiz-guide #mascot svg{width:50px}
+ #choices button{font-size:14px}
+}
+</style>
+<button id="start-quiz" type="button">Quiz</button>
+<dialog id="quiz" aria-label="Western Europe Quiz">
+  <button type="button" aria-label="Close quiz" id="close-quiz">×</button>
+  <b id="question-count"></b>
+  <h2 id="prompt" tabindex="-1"></h2>
+  <svg id="outline" role="img" aria-label="Map outline"><path fill-rule="evenodd"/></svg>
+  <div id="choices" role="group" aria-label="Answer choices"></div>
+  <div id="quiz-guide"></div>
+  <p role="status" id="result"></p>
+  <button id="advance" type="button"></button>
+</dialog>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const quiz = get('quiz');
+  const start = get('start-quiz');
+  const choices = get('choices');
+  const prompt = get('prompt');
+  const count = get('question-count');
+  const outline = get('outline');
+  const outlinePath = outline.querySelector('path');
+  const result = get('result');
+  const advance = get('advance');
+  const guideSlot = get('quiz-guide');
+  const mascot = get('mascot');
+  const mute = get('mute');
+  if (mute) mute.before(start);
+  else get('hud').append(start);
+
+  const restoreGuide = () => {
+    const rally = get('rally');
+    if (mascot && rally) rally.before(mascot);
+  };
+
+  get('close-quiz').onclick = () => quiz.close();
+  quiz.onclose = restoreGuide;
+  quiz.onkeydown = event => event.stopPropagation();
+
+  const destinations = Object.values(profiles);
+  const roundLength = 10;
+  const excludedCapitals = new Set([
+    'BE-VAN', 'BE-BRU', 'NL-GR', 'BE-WLG', 'GB-LND', 'LU', 'MC', 'BE-WNA', 'NL-UT',
+  ]);
+  const cityEligible = destinations.filter(d => !excludedCapitals.has(d.id));
+
+  function shuffle(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  let deck = [];
+  let score = 0;
+  let best = 0;
+  const bestKey = 'western-europe-tour.bestScore';
+  try {
+    const saved = Number(localStorage.getItem(bestKey));
+    if (Number.isInteger(saved) && saved >= 0 && saved <= roundLength) best = saved;
+  } catch { /* Storage may be disabled on file URLs. */ }
+
+  function buildDeck() {
+    const kindOrder = shuffle(['city', 'outline', 'specialty']);
+    const kinds = Array.from({ length: roundLength }, (_, i) => kindOrder[i % 3]);
+    const cityCount = kinds.filter(k => k === 'city').length;
+    const cityTargets = shuffle(cityEligible).slice(0, cityCount);
+    const used = new Set(cityTargets.map(d => d.id));
+    const otherTargets = shuffle(destinations.filter(d => !used.has(d.id))).slice(0, roundLength - cityCount);
+    return shuffle(kinds.map(kind => ({
+      dest: kind === 'city' ? cityTargets.pop() : otherTargets.pop(),
+      kind,
+    })));
+  }
+
+  function begin() {
+    deck = buildDeck();
+    score = 0;
+    next();
+  }
+
+  function next() {
+    restoreGuide();
+    choices.replaceChildren();
+    outline.style.display = 'none';
+    advance.hidden = true;
+    result.textContent = '';
+    if (!deck.length) {
+      count.textContent = 'Round complete';
+      prompt.textContent = 'Score: ' + score + ' / ' + roundLength;
+      result.textContent = 'Best: ' + best + ' / ' + roundLength;
+      advance.textContent = 'Play again';
+      advance.onclick = begin;
+      advance.hidden = false;
+    } else {
+      count.textContent = 'Question ' + (roundLength + 1 - deck.length) + ' of ' + roundLength;
+      ask(deck.pop());
+    }
+    prompt.focus();
+  }
+
+  function ask({ dest, kind }) {
+    if (kind === 'outline') {
+      prompt.textContent = 'Which destination matches this outline?';
+      const path = document.querySelector('.state[data-id="' + dest.id + '"]');
+      const { x, y, width, height } = path.getBBox();
+      const pad = Math.max(width, height) * 0.04;
+      outline.setAttribute('viewBox', [x - pad, y - pad, width + pad * 2, height + pad * 2].join(' '));
+      outlinePath.setAttribute('d', path.getAttribute('d'));
+      outlinePath.setAttribute('fill-rule', 'evenodd');
+      outline.style.display = 'block';
+    } else if (kind === 'city') {
+      const lead = dest.cities.find(c => c.capital || c.mainCity);
+      prompt.textContent = lead.capital
+        ? 'Which destination has the capital ' + lead.name + '?'
+        : 'Which destination has the main city ' + lead.name + '?';
+    } else {
+      const [a, b] = shuffle(dest.specialties);
+      prompt.textContent = 'Which destination lists both specialties in its profile? ' + a + ' and ' + b;
+    }
+
+    const others = shuffle(destinations.filter(d => d !== dest)).slice(0, 3);
+    for (const option of shuffle([dest, ...others])) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option.name;
+      choices.append(button);
+      button.onclick = () => {
+        for (const choice of choices.children) {
+          choice.disabled = true;
+          if (choice.textContent === dest.name) choice.className = 'right';
+        }
+        const correct = option === dest;
+        if (correct) score++;
+        else button.className = 'wrong';
+        if (!deck.length && score > best) {
+          best = score;
+          try { localStorage.setItem(bestKey, String(best)); } catch { /* Keep session best. */ }
+        }
+        if (mascot) guideSlot.append(mascot);
+        window.dispatchEvent(new CustomEvent('tour:answer', { detail: { correct } }));
+        result.textContent = (correct ? 'Correct! ' : 'Not quite! ') + dest.name + '.';
+        advance.textContent = deck.length ? 'Next question' : 'See score';
+        advance.onclick = next;
+        advance.hidden = false;
+        advance.focus();
+      };
+    }
+  }
+
+  start.onclick = () => {
+    quiz.showModal();
+    begin();
+  };
+})();
+</script>
