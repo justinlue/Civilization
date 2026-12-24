@@ -1,0 +1,281 @@
+<style>
+#mascot{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;pointer-events:none}
+#mascot svg{width:62px;flex:none;pointer-events:none;user-select:none;-webkit-user-select:none}
+#mascot span{position:relative;padding:6px 12px;border:2px solid;border-radius:16px;background:#fff0ae;font:bold 14px/1.15 system-ui;text-align:center;pointer-events:auto;user-select:text;-webkit-user-select:text;cursor:text}
+#mascot span:before{content:"";position:absolute;left:-6px;top:calc(50% - 5px);width:8px;height:8px;transform:rotate(45deg);background:inherit;border:solid;border-width:0 0 2px 2px;pointer-events:none}
+#mascot .face{display:none}
+#mascot[data-mood=idle] .face-idle,
+#mascot[data-mood=hover] .face-hover,
+#mascot[data-mood=visit] .face-visit,
+#mascot[data-mood=stamp] .face-stamp,
+#mascot[data-mood=complete] .face-complete,
+#mascot[data-mood=correct] .face-correct,
+#mascot[data-mood=wrong] .face-wrong{display:inline}
+@media(max-width:760px){
+ #hud #brand{display:none}
+ #hud #mascot{flex:1;min-width:0;justify-content:start;gap:5px}
+ #hud #mascot svg{width:clamp(36px,11vw,54px)}
+ #hud #mascot span{font-size:clamp(10px,2.9vw,13px);line-height:1.1;padding:4px 6px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ #mascot.pop svg{animation:tilly-hop .55s ease-out}
+ #mascot.nudge svg{animation:tilly-nudge .42s ease-out}
+ #mascot.pop:before,#mascot.pop:after{position:absolute;content:"";inset:0;pointer-events:none;animation:tilly-flash .68s ease-out both}
+ #mascot.pop:before{background:repeating-conic-gradient(var(--coral) 0deg 2deg,transparent 3deg 12deg);mask:radial-gradient(ellipse,transparent 45%,black 65%,transparent 72%)}
+ #mascot.pop:after{content:"✦";color:var(--gold);font-size:23px;text-shadow:0 1px var(--ink),32px 30px #ffb100,66px 3px var(--coral);inset:-4px auto auto 0}
+ @keyframes tilly-hop{30%{transform:translateY(-4px) rotate(-10deg)}65%{transform:rotate(6deg)}}
+ @keyframes tilly-nudge{35%{transform:translateY(-2px) rotate(-5deg)}70%{transform:rotate(4deg)}}
+ @keyframes tilly-flash{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:0;transform:scale(1.12)}}
+}
+#mute{display:grid;place-items:center;background:var(--gold);border:2px solid;border-radius:50%;width:40px;height:40px;flex:none;box-shadow:0 2px;user-select:none;-webkit-user-select:none}
+#mute[aria-pressed=true]{background:#eee}
+#mute[aria-pressed=true] .waves,#mute[aria-pressed=false] .cross{display:none}
+</style>
+<button id="mute" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+ <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+  <path fill="currentColor" d="M1 8H6L13 2V22L6 16H1Z"/>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+   <path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+   <path class="cross" d="M16 9L22 15M16 15L22 9"/>
+  </g>
+ </svg>
+</button>
+<div id="mascot" data-mood="idle">
+ <svg viewBox="0 0 100 100" role="img" aria-label="Tilly the fox" fill="#e86c2c" stroke="#153656" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g data-part="tail">
+   <path d="M35 84C14 86 5 73 10 57C14 48 24 47 26 57C28 65 32 70 38 73Z"/>
+   <path fill="#fff4dc" stroke="none" d="M10 61C9 55 15 48 22 52C20 58 17 62 12 64Z"/>
+   <path fill="none" d="M35 84C14 86 5 73 10 57C14 48 24 47 26 57"/>
+  </g>
+  <path d="M31 68Q50 62 69 68L72 92Q50 97 28 92Z"/>
+  <path fill="#fff4dc" stroke="none" d="M40 70Q50 67 60 70L58 92Q50 95 42 92Z"/>
+  <g data-part="ears">
+   <path d="M23 38L16 9L43 22Z"/>
+   <path fill="#332327" stroke="none" d="M16 9L27 15L20 22Z"/>
+   <path fill="#fff4dc" stroke-width="2" d="M25 33L21 17L36 24Z"/>
+   <path d="M77 38L84 9L57 22Z"/>
+   <path fill="#332327" stroke="none" d="M84 9L73 15L80 22Z"/>
+   <path fill="#fff4dc" stroke-width="2" d="M75 33L79 17L64 24Z"/>
+  </g>
+  <g data-part="head">
+   <path d="M22 39C20 21 35 16 50 16C65 16 80 21 78 39C85 45 83 54 74 58C65 65 56 66 50 66C44 66 35 65 26 58C17 54 15 45 22 39Z"/>
+   <path fill="#fff4dc" stroke="none" d="M20 46C27 42 36 44 43 49Q50 53 57 49C64 44 73 42 80 46C81 53 74 58 67 61C60 65 55 66 50 66C45 66 40 65 33 61C26 58 19 53 20 46Z"/>
+   <path fill="none" d="M22 39C20 21 35 16 50 16C65 16 80 21 78 39C85 45 83 54 74 58C65 65 56 66 50 66C44 66 35 65 26 58C17 54 15 45 22 39Z"/>
+  </g>
+  <g stroke="none">
+   <ellipse cx="29" cy="52" rx="5.5" ry="3" fill="#ff9987"/>
+   <ellipse cx="71" cy="52" rx="5.5" ry="3" fill="#ff9987"/>
+   <path fill="#153656" d="M45 48Q50 45 55 48Q53 54 50 54Q47 54 45 48Z"/>
+   <circle cx="48.5" cy="48.5" r="1.2" fill="#fffdf4"/>
+  </g>
+  <g class="face face-idle" data-mood-face="idle">
+   <g stroke="none" fill="#153656">
+    <ellipse cx="37" cy="40" rx="4.5" ry="5.5"/>
+    <ellipse cx="63" cy="40" rx="4.5" ry="5.5"/>
+    <circle cx="38.5" cy="38" r="1.8" fill="#fffdf4"/>
+    <circle cx="64.5" cy="38" r="1.8" fill="#fffdf4"/>
+   </g>
+   <path fill="none" stroke-width="2.5" d="M44 56Q50 61 56 56"/>
+  </g>
+  <g class="face face-hover" data-mood-face="hover">
+   <g stroke="none" fill="#153656">
+    <ellipse cx="38" cy="39" rx="5" ry="6"/>
+    <ellipse cx="64" cy="39" rx="5" ry="6"/>
+    <circle cx="40" cy="37.5" r="2" fill="#fffdf4"/>
+    <circle cx="66" cy="37.5" r="2" fill="#fffdf4"/>
+   </g>
+   <path fill="none" stroke-width="2.2" d="M32 30Q37 27 42 30M58 30Q63 27 68 30"/>
+   <ellipse cx="50" cy="58" rx="3.2" ry="2.6" fill="#ef574e" stroke-width="2"/>
+  </g>
+  <g class="face face-visit" data-mood-face="visit">
+   <path fill="none" stroke-width="3" d="M32 41Q37 35 42 41M58 41Q63 35 68 41"/>
+   <path fill="none" stroke-width="2.5" d="M42 56Q50 63 58 56"/>
+  </g>
+  <g class="face face-stamp" data-mood-face="stamp">
+   <path fill="none" stroke-width="3.2" d="M31 41Q37 33 43 41M57 41Q63 33 69 41"/>
+   <path fill="#ef574e" stroke-width="2.4" d="M42 55Q50 65 58 55Z"/>
+  </g>
+  <g class="face face-complete" data-mood-face="complete">
+   <path fill="#ffcb45" stroke-width="2" d="M37 33l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z"/>
+   <path fill="#ffcb45" stroke-width="2" d="M63 33l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2Z"/>
+   <path fill="#ef574e" stroke-width="2.4" d="M40 54Q50 66 60 54Z"/>
+  </g>
+  <g class="face face-correct" data-mood-face="correct">
+   <g stroke="none" fill="#153656">
+    <ellipse cx="37" cy="40" rx="4.8" ry="5.8"/>
+    <circle cx="38.5" cy="38" r="2" fill="#fffdf4"/>
+   </g>
+   <path fill="none" stroke-width="3.2" d="M57 40Q63 34 69 40"/>
+   <path fill="#ef574e" stroke-width="2.4" d="M42 55Q50 64 58 55Z"/>
+  </g>
+  <g class="face face-wrong" data-mood-face="wrong">
+   <g stroke="none" fill="#153656">
+    <ellipse cx="37" cy="41" rx="4.2" ry="5"/>
+    <ellipse cx="63" cy="41" rx="4.2" ry="5"/>
+    <circle cx="38" cy="39.5" r="1.6" fill="#fffdf4"/>
+    <circle cx="64" cy="39.5" r="1.6" fill="#fffdf4"/>
+   </g>
+   <path fill="none" stroke-width="2.2" d="M32 33L42 30M68 33L58 30"/>
+   <path fill="none" stroke-width="2.4" d="M45 59Q50 55 55 59"/>
+  </g>
+  <g data-part="satchel">
+   <path fill="none" stroke-width="7.5" d="M36 68Q51 77 68 81"/>
+   <path fill="none" stroke="#8a5228" stroke-width="4" d="M36 68Q51 77 68 81"/>
+   <path fill="#fffdf4" stroke-width="2" d="M77 65L87 67L84 77L74 75Z"/>
+   <path fill="none" stroke="#ef574e" stroke-width="2" d="M78 69.5L84.5 71"/>
+   <rect x="65" y="72" width="26" height="21" rx="5" fill="#8a5228"/>
+   <path fill="#b97236" d="M64 74Q78 68 92 74L90 82Q78 86 66 82Z"/>
+   <rect x="75" y="79" width="6.5" height="5.5" rx="1.5" fill="#ffcb45" stroke-width="2"/>
+  </g>
+  <g data-part="scarf">
+   <path fill="#2487a8" d="M32 68L22 86L34 89L41 72Z"/>
+   <path fill="none" stroke="#ffcb45" stroke-width="2.5" d="M26 79L36 82"/>
+   <path fill="none" stroke="#ef574e" stroke-width="2.2" d="M24 83L34 86"/>
+   <path fill="none" stroke-width="2" d="M24 88L22 92M28 89L27 93M32 90L31 94"/>
+   <path fill="#2487a8" d="M29 61Q50 70 71 61Q74 68 70 73Q50 81 30 73Q26 68 29 61Z"/>
+   <path fill="none" stroke="#ffcb45" stroke-width="2.4" d="M40 66L38 75M60 66L62 75"/>
+   <path fill="none" stroke="#ef574e" stroke-width="2" d="M50 68V77"/>
+  </g>
+ </svg>
+ <span>Where to first?</span>
+</div>
+<script>
+(() => {
+  const hud = document.getElementById('hud');
+  const mascot = document.getElementById('mascot');
+  const bubble = mascot.querySelector('span');
+  const mute = document.getElementById('mute');
+  hud.insertBefore(mascot, document.getElementById('rally'));
+  hud.append(mute);
+
+  const muteKey = 'western-europe-tour.muted';
+  let audio = null;
+  let volume = null;
+  let muted = false;
+  try { muted = localStorage.getItem(muteKey) === 'true'; } catch {}
+
+  function updateMute() {
+    mute.setAttribute('aria-pressed', String(muted));
+    mute.title = muted ? 'Turn sound on' : 'Mute sound';
+    if (volume) volume.gain.value = muted ? 0 : 0.08;
+  }
+  updateMute();
+
+  function unlock(event) {
+    if (muted || !event?.isTrusted || !window.AudioContext) return;
+    if (!audio) {
+      audio = new AudioContext();
+      volume = audio.createGain();
+      volume.connect(audio.destination);
+      updateMute();
+    }
+    if (audio.state === 'suspended') audio.resume();
+  }
+  for (const event of ['keydown', 'pointerdown', 'click']) {
+    window.addEventListener(event, unlock, true);
+  }
+  mute.onclick = event => {
+    muted = !muted;
+    updateMute();
+    unlock(event);
+    try { localStorage.setItem(muteKey, String(muted)); } catch {}
+  };
+
+  function play(notes, duration = 0.09, delay = 0) {
+    if (!audio || muted) return;
+    const now = audio.currentTime + delay;
+    notes.forEach((pitch, i) => {
+      const tone = audio.createOscillator();
+      const envelope = audio.createGain();
+      const start = now + i * duration;
+      tone.frequency.value = pitch;
+      envelope.gain.setValueAtTime(0, start);
+      envelope.gain.linearRampToValueAtTime(1, start + 0.006);
+      envelope.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      tone.connect(envelope).connect(volume);
+      tone.start(start);
+      tone.stop(start + duration);
+    });
+  }
+
+  let idle = bubble.textContent;
+  let idleMood = 'idle';
+  let reaction = null;
+  let hovered = null;
+
+  function showHover() {
+    bubble.textContent = hovered ? 'Explore ' + hovered + '?' : idle;
+    mascot.dataset.mood = hovered ? 'hover' : idleMood;
+  }
+
+  function react(text, mood, celebrate = false) {
+    bubble.textContent = idle = text;
+    idleMood = mood;
+    mascot.dataset.mood = mood;
+    mascot.classList.remove('pop', 'nudge');
+    void mascot.offsetWidth;
+    mascot.classList.add(celebrate ? 'pop' : 'nudge');
+    clearTimeout(reaction);
+    reaction = setTimeout(() => {
+      reaction = null;
+      showHover();
+    }, 1100);
+  }
+
+  window.addEventListener('tour:hover', ({ detail }) => {
+    const name = detail?.name || null;
+    if (name) play([880], 0.04);
+    hovered = name;
+    if (!reaction) showHover();
+  });
+
+  window.addEventListener('tour:restore', ({ detail }) => {
+    clearTimeout(reaction);
+    reaction = null;
+    hovered = null;
+    mascot.classList.remove('pop', 'nudge');
+    if (detail?.name) idle = 'Back in ' + detail.name + '.';
+    idleMood = 'idle';
+    bubble.textContent = idle;
+    mascot.dataset.mood = 'idle';
+  });
+
+  window.addEventListener('tour:reset', () => {
+    clearTimeout(reaction);
+    reaction = null;
+    hovered = null;
+    mascot.classList.remove('pop', 'nudge');
+    bubble.textContent = idle = 'Where to next?';
+    idleMood = 'idle';
+    mascot.dataset.mood = 'idle';
+  });
+
+  // The stamp rally dispatches tour:stamp synchronously with the exact tour:select detail object.
+  const awards = new WeakSet();
+  window.addEventListener('tour:select', ({ detail }) => {
+    if (detail && !awards.has(detail)) react('Welcome back to ' + detail.name + '!', 'visit', false);
+  });
+  window.addEventListener('tour:stamp', ({ detail }) => {
+    if (!detail) return;
+    awards.add(detail);
+    react(detail.name + ' stamp secured!', 'stamp', true);
+    play([262, 523, 784]);
+  });
+  window.addEventListener('tour:answer', ({ detail }) => {
+    const correct = Boolean(detail?.correct);
+    react(correct ? 'Correct! Brilliant!' : 'So close! Try again.', correct ? 'correct' : 'wrong', correct);
+    play(correct ? [659, 988] : [330, 220]);
+  });
+  window.addEventListener('tour:complete', () => {
+    play([523, 659, 784, 1047, 784, 1047], 0.14, 0.27);
+    const slot = document.getElementById('certificate-guide');
+    if (slot) {
+      slot.append(mascot);
+      slot.closest('dialog')?.addEventListener('close', () => {
+        hud.insertBefore(mascot, document.getElementById('rally'));
+      }, { once: true });
+    }
+    react('All 54 stamps! We did it!', 'complete', true);
+  });
+})();
+</script>
