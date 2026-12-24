@@ -452,7 +452,7 @@
     const lm = window.tour.landmark?.(id);
     landmarkEl.hidden = !lm;
     if (lm) {
-      landmarkEl.innerHTML = '<b>Landmark</b><span></span>';
+      landmarkEl.innerHTML = '<b>3D Landmark</b><span></span>';
       landmarkEl.querySelector('span').append(linkedText(lm.name));
     }
 

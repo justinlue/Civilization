@@ -80,9 +80,9 @@ offline(async ({ newPage, url }) => {
       }
     }
 
-    // Landmark badge populated from profile data (headed "Landmark" until 3D dioramas land)
+    // Landmark badge populated from profile data
     const lmText = await profile.locator('#state-landmark').innerText();
-    assert.equal(await profile.locator('#state-landmark b').innerText(), 'LANDMARK', `${dest.id}: landmark badge heading`);
+    assert.equal(await profile.locator('#state-landmark b').innerText(), '3D LANDMARK', `${dest.id}: landmark badge heading`);
     assert.ok(lmText.includes(dest.landmark.name), `${dest.id}: missing landmark badge`);
     if (dest.id === 'GB-LND') {
       assert.equal(dest.landmark.type, 'big_ben', 'London must use dedicated big_ben landmark drawing type');
