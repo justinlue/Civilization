@@ -17,7 +17,7 @@
 #certificate p{line-height:1.45}
 #certificate strong{display:block;width:100px;line-height:88px;margin:20px auto;background:var(--gold);border:6px double;border-radius:50%;transform:rotate(-10deg);font-size:20px}
 #certificate-guide:not(:empty){margin-bottom:20px}
-@media(max-width:760px){
+@media(max-width:768px){
  #rally{gap:4px;font-size:14px}
  #rally [role=status]{flex-direction:column;gap:2px}
  #rally span{font-size:11px}
@@ -61,11 +61,36 @@
   const toast = get('stamp-toast');
   const certificate = get('certificate');
   let hideToast;
+  let resetting = false;
 
   count.onclick = () => {
     if (!certificate.open) certificate.showModal();
   };
   certificate.onkeydown = event => event.stopPropagation();
+  let handledCertClose = false;
+  const focusCertTrigger = () => {
+    if (!resetting && !count.disabled) count.focus({ preventScroll: true });
+  };
+  const closeCert = () => {
+    handledCertClose = true;
+    if (certificate.open) certificate.close();
+    focusCertTrigger();
+  };
+  certificate.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeCert();
+  });
+  certificate.querySelector('form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    closeCert();
+  });
+  certificate.addEventListener('close', () => {
+    if (handledCertClose) {
+      handledCertClose = false;
+      return;
+    }
+    focusCertTrigger();
+  });
 
   function render() {
     count.textContent = stamps.size + ' / ' + pathMap.size;
@@ -89,12 +114,14 @@
 
   get('reset-stamps').onclick = () => {
     if (!confirm('Erase all your Western Europe stamps and start again?')) return;
+    resetting = true;
     if (certificate.open) certificate.close();
     tour.reset();
     stamps.clear();
     clearTimeout(hideToast);
     toast.hidden = true;
     save();
+    resetting = false;
   };
 
   window.addEventListener('tour:select', ({ detail }) => {

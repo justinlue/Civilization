@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Western Europe Tour • Seven Countries</title>
 <style>
-:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
+:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--sheet-expanded-height:68vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;background:#d6f4f7 radial-gradient(#9cd9de80 1.1px,transparent 1.2px) 0 0/16px 16px}
 button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
+button:focus-visible{outline:3px solid #005fc4;outline-offset:2px}
 #hud{height:68px;position:relative;z-index:10;background:var(--paper);border-bottom:3px solid;display:flex;align-items:center;padding:0 18px;gap:12px}
 #brand{margin:0 auto 0 0;line-height:.94;white-space:nowrap;font-size:28px;font-weight:1000;font-style:italic;letter-spacing:-1px}
 #brand b{color:#df4543}
@@ -35,6 +36,7 @@ button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
 #controls{position:fixed;right:16px;bottom:17px;display:grid;overflow:hidden;border-radius:15px;z-index:6}
 #controls button{background:none;border:0;width:42px;height:42px;font-size:24px}
 #controls button:hover{background:var(--gold)}
+#controls button:focus-visible{outline:3px solid #005fc4;outline-offset:-3px;background:var(--gold)}
 #tilt3d{font-size:13px!important;font-weight:900;letter-spacing:.4px}
 #tilt3d[aria-pressed=true]{background:var(--gold);color:#b22520}
 #map{transition:transform .48s cubic-bezier(.2,.8,.2,1)}
@@ -60,14 +62,15 @@ body.view-3d #map{transform:perspective(1150px) rotateX(24deg) scale(1.02);trans
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;white-space:pre-line;box-shadow:0 4px 12px #15365640}
 body.profile-open #controls{right:calc(var(--panel-width) + var(--panel-gap) + 22px)}
 body.profile-open #legend{display:none}
-@media(max-width:760px){
+@media(max-width:768px){
   #hud{padding:0 7px;gap:5px}
   #brand{font-size:18px}
   #brand small{display:none}
-  #legend{left:8px;right:56px;transform:none;width:auto;max-width:none;bottom:8px;font-size:11px;gap:4px 9px;padding:6px 10px}
+  #legend{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:8px;font-size:11px;gap:4px 9px;padding:6px 10px}
   #legend i{width:10px;height:10px;margin-right:3px}
-  #controls{right:6px;bottom:56px}
-  body.profile-open #controls{right:6px;bottom:calc(var(--sheet-height) + 1vh)}
+  #controls{top:76px;right:6px;bottom:auto}
+  body.profile-open #controls{top:auto;right:6px;bottom:calc(var(--sheet-height) + 1vh)}
+  body.profile-open.sheet-expanded #controls{top:auto;right:6px;bottom:calc(var(--sheet-expanded-height) + 8px);grid-auto-flow:column}
 }
 </style>
 <body>
@@ -887,7 +890,9 @@ body.profile-open #legend{display:none}
     const panel = get('profile')?.getBoundingClientRect();
     const sheet = panel?.width === map.clientWidth;
     const width = panel?.width && !sheet ? panel.left : map.clientWidth;
-    const height = map.clientHeight - (sheet ? panel.height : panel?.width ? 0 : 54);
+    const legend = !panel?.width && get('legend')?.getBoundingClientRect();
+    const bottomPad = sheet ? panel.height : panel?.width ? 0 : legend?.height ? innerHeight - legend.top + 8 : 54;
+    const height = map.clientHeight - bottomPad;
     return { width, height };
   }
 
@@ -986,6 +991,8 @@ body.profile-open #legend{display:none}
 
   function reset() {
     clearTimeout(pendingClick);
+    pointers.clear();
+    dragging = false;
     highlight(null);
     const previous = paths[selected];
     paths[selected]?.setAttribute('aria-pressed', 'false');
@@ -1048,19 +1055,37 @@ body.profile-open #legend{display:none}
 
   const pointers = new Map();
   let dragging = false;
+  let ghostClick = null;
+  window.addEventListener('pointerdown', () => { ghostClick = null; }, true);
+  window.addEventListener('keydown', () => { ghostClick = null; }, true);
+  window.addEventListener('click', e => {
+    if (
+      ghostClick &&
+      performance.now() < ghostClick.until &&
+      Math.hypot(e.clientX - ghostClick.x, e.clientY - ghostClick.y) < 25
+    ) {
+      ghostClick = null;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
   function gesture() {
     const [a, b] = pointers.values();
     return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) } : a;
   }
   map.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    if (!pointers.size) dragging = false;
+    if (e.isPrimary) {
+      pointers.clear();
+      dragging = false;
+    } else if (!pointers.size) {
+      dragging = false;
+    }
     const p = point(e);
     pointers.set(e.pointerId, { ...p, start: p });
     if (pointers.size > 1) dragging = true;
-    e.target.setPointerCapture(e.pointerId);
   });
-  map.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId)) return;
     const { start } = pointers.get(e.pointerId);
     const next = point(e);
@@ -1071,9 +1096,17 @@ body.profile-open #legend{display:none}
     const to = gesture();
     zoom(from.distance ? to.distance / from.distance : 1, from, to);
   });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    map.addEventListener(event, e => pointers.delete(e.pointerId));
-  }
+  window.addEventListener('pointerup', e => {
+    const tracked = pointers.delete(e.pointerId);
+    if (tracked && e.pointerType === 'touch' && !dragging && !pointers.size && !e.target.closest('#markers')) {
+      const id = targetId(e);
+      if (id) {
+        ghostClick = { x: e.clientX, y: e.clientY, until: performance.now() + 400 };
+        select(id);
+      }
+    }
+  });
+  window.addEventListener('pointercancel', e => pointers.delete(e.pointerId));
   map.addEventListener('click', e => {
     if (dragging && e.detail) e.stopImmediatePropagation();
   }, true);
@@ -1168,11 +1201,18 @@ body.profile-open #legend{display:none}
 #city-card .city-local { margin:0 0 6px; font-size:12.5px; color:#365770; font-weight:650 }
 #city-card button { float:right }
 #profile-fallback { color:#365770; font-size:14px; margin-top:10px }
-@media (max-width:760px) {
-  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
+#profile #sheet-handle { display:none }
+@media (max-width:768px) {
+  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding:0 16px calc(16px + env(safe-area-inset-bottom)) }
+  body.sheet-expanded #profile { height:var(--sheet-expanded-height,68vh) }
+  #profile #sheet-handle { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:center; width:calc(100% + 32px); min-height:28px; height:28px; padding:0; margin:0 -16px 6px; border:0; border-bottom:1px solid #15365618; background:var(--paper,#fffdf4); border-radius:18px 18px 0 0; touch-action:none; cursor:grab }
+  #profile #sheet-handle:hover { background:#f5efd8 }
+  #profile #sheet-handle:focus-visible { outline:3px solid #005fc4; outline-offset:-3px }
+  #profile #sheet-handle span { width:44px; height:5px; border-radius:99px; background:#8da3b0; pointer-events:none }
 }
 </style>
 <aside hidden id="profile" aria-labelledby="state-name">
+  <button type="button" id="sheet-handle" aria-label="Expand profile sheet" aria-expanded="false"><span></span></button>
   <button type="button" id="profile-close" aria-label="Back to map">✕</button>
   <small id="dest-country"></small>
   <h2 id="state-name"></h2>
@@ -1188,6 +1228,7 @@ body.profile-open #legend{display:none}
 <script>
 (() => {
   const panel = document.querySelector('#profile');
+  const handle = panel.querySelector('#sheet-handle');
   const entry = panel.querySelector('#state-entry');
   const cities = panel.querySelector('#city-list');
   const cityHeading = panel.querySelector('#city-heading');
@@ -1412,7 +1453,7 @@ body.profile-open #legend{display:none}
     close.setAttribute('aria-label', 'Close city');
     close.onclick = () => {
       showCity(-1);
-      opener?.focus();
+      opener?.focus({ preventScroll: true });
     };
     const heading = document.createElement('h3');
     heading.append(linkedText(city.name, city), CITY_KIND[cityKind(city)].heading);
@@ -1513,6 +1554,59 @@ body.profile-open #legend{display:none}
     markers.append(marker);
   }
 
+  function setSheetExpanded(expanded) {
+    document.body.classList.toggle('sheet-expanded', expanded);
+    handle.setAttribute('aria-expanded', String(expanded));
+    handle.setAttribute('aria-label', expanded ? 'Collapse profile sheet' : 'Expand profile sheet');
+    if (!panel.hidden) window.dispatchEvent(new Event('resize'));
+  }
+
+  let sheetDragY = null;
+  let sheetPointerId = null;
+  let sheetDragged = false;
+  let skipSheetClick = false;
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    sheetDragY = event.clientY;
+    sheetPointerId = event.pointerId;
+    sheetDragged = false;
+    skipSheetClick = false;
+  });
+  window.addEventListener('pointermove', event => {
+    if (sheetDragY === null || event.pointerId !== sheetPointerId) return;
+    if (Math.abs(event.clientY - sheetDragY) > 10) sheetDragged = true;
+  });
+  window.addEventListener('pointerup', event => {
+    if (sheetDragY === null || event.pointerId !== sheetPointerId) return;
+    const dy = event.clientY - sheetDragY;
+    sheetDragY = null;
+    sheetPointerId = null;
+    const expanded = document.body.classList.contains('sheet-expanded');
+    if (sheetDragged) {
+      skipSheetClick = true;
+      if (dy < -36) setSheetExpanded(true);
+      else if (dy > 36 && expanded) setSheetExpanded(false);
+      else if (dy > 55 && !expanded) window.tour.reset();
+    } else if (event.pointerType === 'touch') {
+      skipSheetClick = true;
+      setSheetExpanded(!expanded);
+    }
+  });
+  window.addEventListener('pointercancel', event => {
+    if (event.pointerId !== sheetPointerId) return;
+    sheetDragY = null;
+    sheetPointerId = null;
+    sheetDragged = false;
+  });
+  handle.addEventListener('click', event => {
+    if (skipSheetClick) {
+      skipSheetClick = false;
+      event.preventDefault();
+      return;
+    }
+    setSheetExpanded(!document.body.classList.contains('sheet-expanded'));
+  });
+
   panel.querySelector('#profile-close').onclick = () => window.tour.reset();
   window.addEventListener('tour:reset', () => {
     state = null;
@@ -1520,7 +1614,9 @@ body.profile-open #legend{display:none}
     markers.replaceChildren();
     card.hidden = true;
     panel.hidden = true;
-    document.body.classList.remove('profile-open');
+    document.body.classList.remove('profile-open', 'sheet-expanded');
+    handle.setAttribute('aria-expanded', 'false');
+    handle.setAttribute('aria-label', 'Expand profile sheet');
   });
 
   window.addEventListener('tour:select', showProfile);
@@ -1530,6 +1626,9 @@ body.profile-open #legend{display:none}
     state = profiles[id] || null;
     panel.hidden = false;
     document.body.classList.add('profile-open');
+    document.body.classList.remove('sheet-expanded');
+    handle.setAttribute('aria-expanded', 'false');
+    handle.setAttribute('aria-label', 'Expand profile sheet');
     markerParts.length = 0;
     markers.replaceChildren();
     cities.replaceChildren();
@@ -1620,7 +1719,7 @@ body.profile-open #legend{display:none}
 #certificate p{line-height:1.45}
 #certificate strong{display:block;width:100px;line-height:88px;margin:20px auto;background:var(--gold);border:6px double;border-radius:50%;transform:rotate(-10deg);font-size:20px}
 #certificate-guide:not(:empty){margin-bottom:20px}
-@media(max-width:760px){
+@media(max-width:768px){
  #rally{gap:4px;font-size:14px}
  #rally [role=status]{flex-direction:column;gap:2px}
  #rally span{font-size:11px}
@@ -1664,11 +1763,36 @@ body.profile-open #legend{display:none}
   const toast = get('stamp-toast');
   const certificate = get('certificate');
   let hideToast;
+  let resetting = false;
 
   count.onclick = () => {
     if (!certificate.open) certificate.showModal();
   };
   certificate.onkeydown = event => event.stopPropagation();
+  let handledCertClose = false;
+  const focusCertTrigger = () => {
+    if (!resetting && !count.disabled) count.focus({ preventScroll: true });
+  };
+  const closeCert = () => {
+    handledCertClose = true;
+    if (certificate.open) certificate.close();
+    focusCertTrigger();
+  };
+  certificate.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeCert();
+  });
+  certificate.querySelector('form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    closeCert();
+  });
+  certificate.addEventListener('close', () => {
+    if (handledCertClose) {
+      handledCertClose = false;
+      return;
+    }
+    focusCertTrigger();
+  });
 
   function render() {
     count.textContent = stamps.size + ' / ' + pathMap.size;
@@ -1692,12 +1816,14 @@ body.profile-open #legend{display:none}
 
   get('reset-stamps').onclick = () => {
     if (!confirm('Erase all your Western Europe stamps and start again?')) return;
+    resetting = true;
     if (certificate.open) certificate.close();
     tour.reset();
     stamps.clear();
     clearTimeout(hideToast);
     toast.hidden = true;
     save();
+    resetting = false;
   };
 
   window.addEventListener('tour:select', ({ detail }) => {
@@ -1731,7 +1857,7 @@ body.profile-open #legend{display:none}
 #mascot[data-mood=complete] .face-complete,
 #mascot[data-mood=correct] .face-correct,
 #mascot[data-mood=wrong] .face-wrong{display:inline}
-@media(max-width:760px){
+@media(max-width:768px){
  #hud #brand{display:none}
  #hud #mascot{flex:1;min-width:0;justify-content:start;gap:5px}
  #hud #mascot svg{width:clamp(36px,11vw,54px)}
@@ -2067,8 +2193,28 @@ body.profile-open #legend{display:none}
     if (mascot && rally) rally.before(mascot);
   };
 
-  get('close-quiz').onclick = () => quiz.close();
-  quiz.onclose = restoreGuide;
+  let handledClose = false;
+  const finishClose = () => {
+    restoreGuide();
+    start.focus({ preventScroll: true });
+  };
+  const closeQuiz = () => {
+    handledClose = true;
+    if (quiz.open) quiz.close();
+    finishClose();
+  };
+  get('close-quiz').onclick = closeQuiz;
+  quiz.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeQuiz();
+  });
+  quiz.onclose = () => {
+    if (handledClose) {
+      handledClose = false;
+      return;
+    }
+    finishClose();
+  };
   quiz.onkeydown = event => event.stopPropagation();
 
   const destinations = Object.values(profiles);

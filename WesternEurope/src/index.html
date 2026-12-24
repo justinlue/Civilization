@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Western Europe Tour • Seven Countries</title>
 <style>
-:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
+:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--sheet-expanded-height:68vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;background:#d6f4f7 radial-gradient(#9cd9de80 1.1px,transparent 1.2px) 0 0/16px 16px}
 button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
+button:focus-visible{outline:3px solid #005fc4;outline-offset:2px}
 #hud{height:68px;position:relative;z-index:10;background:var(--paper);border-bottom:3px solid;display:flex;align-items:center;padding:0 18px;gap:12px}
 #brand{margin:0 auto 0 0;line-height:.94;white-space:nowrap;font-size:28px;font-weight:1000;font-style:italic;letter-spacing:-1px}
 #brand b{color:#df4543}
@@ -35,6 +36,7 @@ button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
 #controls{position:fixed;right:16px;bottom:17px;display:grid;overflow:hidden;border-radius:15px;z-index:6}
 #controls button{background:none;border:0;width:42px;height:42px;font-size:24px}
 #controls button:hover{background:var(--gold)}
+#controls button:focus-visible{outline:3px solid #005fc4;outline-offset:-3px;background:var(--gold)}
 #tilt3d{font-size:13px!important;font-weight:900;letter-spacing:.4px}
 #tilt3d[aria-pressed=true]{background:var(--gold);color:#b22520}
 #map{transition:transform .48s cubic-bezier(.2,.8,.2,1)}
@@ -60,14 +62,15 @@ body.view-3d #map{transform:perspective(1150px) rotateX(24deg) scale(1.02);trans
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;white-space:pre-line;box-shadow:0 4px 12px #15365640}
 body.profile-open #controls{right:calc(var(--panel-width) + var(--panel-gap) + 22px)}
 body.profile-open #legend{display:none}
-@media(max-width:760px){
+@media(max-width:768px){
   #hud{padding:0 7px;gap:5px}
   #brand{font-size:18px}
   #brand small{display:none}
-  #legend{left:8px;right:56px;transform:none;width:auto;max-width:none;bottom:8px;font-size:11px;gap:4px 9px;padding:6px 10px}
+  #legend{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:8px;font-size:11px;gap:4px 9px;padding:6px 10px}
   #legend i{width:10px;height:10px;margin-right:3px}
-  #controls{right:6px;bottom:56px}
-  body.profile-open #controls{right:6px;bottom:calc(var(--sheet-height) + 1vh)}
+  #controls{top:76px;right:6px;bottom:auto}
+  body.profile-open #controls{top:auto;right:6px;bottom:calc(var(--sheet-height) + 1vh)}
+  body.profile-open.sheet-expanded #controls{top:auto;right:6px;bottom:calc(var(--sheet-expanded-height) + 8px);grid-auto-flow:column}
 }
 </style>
 <body>
@@ -887,7 +890,9 @@ body.profile-open #legend{display:none}
     const panel = get('profile')?.getBoundingClientRect();
     const sheet = panel?.width === map.clientWidth;
     const width = panel?.width && !sheet ? panel.left : map.clientWidth;
-    const height = map.clientHeight - (sheet ? panel.height : panel?.width ? 0 : 54);
+    const legend = !panel?.width && get('legend')?.getBoundingClientRect();
+    const bottomPad = sheet ? panel.height : panel?.width ? 0 : legend?.height ? innerHeight - legend.top + 8 : 54;
+    const height = map.clientHeight - bottomPad;
     return { width, height };
   }
 
@@ -986,6 +991,8 @@ body.profile-open #legend{display:none}
 
   function reset() {
     clearTimeout(pendingClick);
+    pointers.clear();
+    dragging = false;
     highlight(null);
     const previous = paths[selected];
     paths[selected]?.setAttribute('aria-pressed', 'false');
@@ -1048,19 +1055,37 @@ body.profile-open #legend{display:none}
 
   const pointers = new Map();
   let dragging = false;
+  let ghostClick = null;
+  window.addEventListener('pointerdown', () => { ghostClick = null; }, true);
+  window.addEventListener('keydown', () => { ghostClick = null; }, true);
+  window.addEventListener('click', e => {
+    if (
+      ghostClick &&
+      performance.now() < ghostClick.until &&
+      Math.hypot(e.clientX - ghostClick.x, e.clientY - ghostClick.y) < 25
+    ) {
+      ghostClick = null;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
   function gesture() {
     const [a, b] = pointers.values();
     return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) } : a;
   }
   map.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    if (!pointers.size) dragging = false;
+    if (e.isPrimary) {
+      pointers.clear();
+      dragging = false;
+    } else if (!pointers.size) {
+      dragging = false;
+    }
     const p = point(e);
     pointers.set(e.pointerId, { ...p, start: p });
     if (pointers.size > 1) dragging = true;
-    e.target.setPointerCapture(e.pointerId);
   });
-  map.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId)) return;
     const { start } = pointers.get(e.pointerId);
     const next = point(e);
@@ -1071,9 +1096,17 @@ body.profile-open #legend{display:none}
     const to = gesture();
     zoom(from.distance ? to.distance / from.distance : 1, from, to);
   });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    map.addEventListener(event, e => pointers.delete(e.pointerId));
-  }
+  window.addEventListener('pointerup', e => {
+    const tracked = pointers.delete(e.pointerId);
+    if (tracked && e.pointerType === 'touch' && !dragging && !pointers.size && !e.target.closest('#markers')) {
+      const id = targetId(e);
+      if (id) {
+        ghostClick = { x: e.clientX, y: e.clientY, until: performance.now() + 400 };
+        select(id);
+      }
+    }
+  });
+  window.addEventListener('pointercancel', e => pointers.delete(e.pointerId));
   map.addEventListener('click', e => {
     if (dragging && e.detail) e.stopImmediatePropagation();
   }, true);
