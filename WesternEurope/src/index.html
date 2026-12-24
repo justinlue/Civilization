@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Western Europe Tour • Seven Countries</title>
 <style>
-:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--sheet-expanded-height:68vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
+:root{--panel-width:340px;--panel-gap:10px;--sheet-height:45vh;--ink:#153656;--coral:#ef574e;--gold:#ffcb45;--paper:#fffdf4}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:var(--ink);font:16px "Segoe UI",system-ui,sans-serif;background:#d6f4f7 radial-gradient(#9cd9de80 1.1px,transparent 1.2px) 0 0/16px 16px}
 button{cursor:pointer;color:inherit;font:inherit;font-weight:750}
@@ -44,20 +44,18 @@ body.view-3d #map{transform:perspective(1150px) rotateX(24deg) scale(1.02);trans
 @media(prefers-reduced-motion:no-preference){
   #landmark-3d.pop-in .lm-stage{animation:lmPop .52s cubic-bezier(.2,1.25,.35,1) both}
   #landmark-3d .lm-float{animation:lmFloat 3.6s ease-in-out infinite}
-  #landmark-3d .lm-steam{animation:lmSteam 2.6s ease-in-out infinite}
   #landmark-3d .lm-wave{animation:lmWave 3.2s ease-in-out infinite}
   #landmark-3d .lm-twinkle{animation:lmTwinkle 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   #landmark-3d .lm-spin{animation:lmSpin 14s linear infinite;transform-box:fill-box;transform-origin:center}
   @keyframes lmPop{0%{opacity:0;transform:translateY(22px) scale(.35)}65%{opacity:1;transform:translateY(-4px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
   @keyframes lmFloat{0%,100%{transform:translateX(-2.5px) translateY(0)}50%{transform:translateX(3px) translateY(-3px)}}
-  @keyframes lmSteam{0%,100%{opacity:.45;transform:translateY(2px) scaleY(.92)}50%{opacity:.96;transform:translateY(-6px) scaleY(1.1)}}
   @keyframes lmWave{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2.5px)}}
   @keyframes lmTwinkle{0%,100%{opacity:.48;transform:scale(.85)}50%{opacity:1;transform:scale(1.16)}}
   @keyframes lmSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 }
 @media(prefers-reduced-motion:reduce){
   #map{transition:none}
-  #landmark-3d .lm-stage,#landmark-3d .lm-float,#landmark-3d .lm-steam,#landmark-3d .lm-wave,#landmark-3d .lm-twinkle,#landmark-3d .lm-spin{animation:none}
+  #landmark-3d .lm-stage,#landmark-3d .lm-float,#landmark-3d .lm-wave,#landmark-3d .lm-twinkle,#landmark-3d .lm-spin{animation:none}
 }
 #tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;white-space:pre-line;box-shadow:0 4px 12px #15365640}
 body.profile-open #controls{right:calc(var(--panel-width) + var(--panel-gap) + 22px)}
@@ -70,7 +68,6 @@ body.profile-open #legend{display:none}
   #legend i{width:10px;height:10px;margin-right:3px}
   #controls{top:76px;right:6px;bottom:auto}
   body.profile-open #controls{top:auto;right:6px;bottom:calc(var(--sheet-height) + 1vh)}
-  body.profile-open.sheet-expanded #controls{top:auto;right:6px;bottom:calc(var(--sheet-expanded-height) + 8px);grid-auto-flow:column}
 }
 </style>
 <body>

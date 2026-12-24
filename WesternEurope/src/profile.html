@@ -47,18 +47,11 @@
 #city-card .city-local { margin:0 0 6px; font-size:12.5px; color:#365770; font-weight:650 }
 #city-card button { float:right }
 #profile-fallback { color:#365770; font-size:14px; margin-top:10px }
-#profile #sheet-handle { display:none }
 @media (max-width:768px) {
-  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding:0 16px calc(16px + env(safe-area-inset-bottom)) }
-  body.sheet-expanded #profile { height:var(--sheet-expanded-height,68vh) }
-  #profile #sheet-handle { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:center; width:calc(100% + 32px); min-height:28px; height:28px; padding:0; margin:0 -16px 6px; border:0; border-bottom:1px solid #15365618; background:var(--paper,#fffdf4); border-radius:18px 18px 0 0; touch-action:none; cursor:grab }
-  #profile #sheet-handle:hover { background:#f5efd8 }
-  #profile #sheet-handle:focus-visible { outline:3px solid #005fc4; outline-offset:-3px }
-  #profile #sheet-handle span { width:44px; height:5px; border-radius:99px; background:#8da3b0; pointer-events:none }
+  #profile { inset:auto 0 0; width:100%; height:var(--sheet-height); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
 }
 </style>
 <aside hidden id="profile" aria-labelledby="state-name">
-  <button type="button" id="sheet-handle" aria-label="Expand profile sheet" aria-expanded="false"><span></span></button>
   <button type="button" id="profile-close" aria-label="Back to map">✕</button>
   <small id="dest-country"></small>
   <h2 id="state-name"></h2>
@@ -74,7 +67,6 @@
 <script>
 (() => {
   const panel = document.querySelector('#profile');
-  const handle = panel.querySelector('#sheet-handle');
   const entry = panel.querySelector('#state-entry');
   const cities = panel.querySelector('#city-list');
   const cityHeading = panel.querySelector('#city-heading');
@@ -400,59 +392,6 @@
     markers.append(marker);
   }
 
-  function setSheetExpanded(expanded) {
-    document.body.classList.toggle('sheet-expanded', expanded);
-    handle.setAttribute('aria-expanded', String(expanded));
-    handle.setAttribute('aria-label', expanded ? 'Collapse profile sheet' : 'Expand profile sheet');
-    if (!panel.hidden) window.dispatchEvent(new Event('resize'));
-  }
-
-  let sheetDragY = null;
-  let sheetPointerId = null;
-  let sheetDragged = false;
-  let skipSheetClick = false;
-  handle.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    sheetDragY = event.clientY;
-    sheetPointerId = event.pointerId;
-    sheetDragged = false;
-    skipSheetClick = false;
-  });
-  window.addEventListener('pointermove', event => {
-    if (sheetDragY === null || event.pointerId !== sheetPointerId) return;
-    if (Math.abs(event.clientY - sheetDragY) > 10) sheetDragged = true;
-  });
-  window.addEventListener('pointerup', event => {
-    if (sheetDragY === null || event.pointerId !== sheetPointerId) return;
-    const dy = event.clientY - sheetDragY;
-    sheetDragY = null;
-    sheetPointerId = null;
-    const expanded = document.body.classList.contains('sheet-expanded');
-    if (sheetDragged) {
-      skipSheetClick = true;
-      if (dy < -36) setSheetExpanded(true);
-      else if (dy > 36 && expanded) setSheetExpanded(false);
-      else if (dy > 55 && !expanded) window.tour.reset();
-    } else if (event.pointerType === 'touch') {
-      skipSheetClick = true;
-      setSheetExpanded(!expanded);
-    }
-  });
-  window.addEventListener('pointercancel', event => {
-    if (event.pointerId !== sheetPointerId) return;
-    sheetDragY = null;
-    sheetPointerId = null;
-    sheetDragged = false;
-  });
-  handle.addEventListener('click', event => {
-    if (skipSheetClick) {
-      skipSheetClick = false;
-      event.preventDefault();
-      return;
-    }
-    setSheetExpanded(!document.body.classList.contains('sheet-expanded'));
-  });
-
   panel.querySelector('#profile-close').onclick = () => window.tour.reset();
   window.addEventListener('tour:reset', () => {
     state = null;
@@ -460,9 +399,7 @@
     markers.replaceChildren();
     card.hidden = true;
     panel.hidden = true;
-    document.body.classList.remove('profile-open', 'sheet-expanded');
-    handle.setAttribute('aria-expanded', 'false');
-    handle.setAttribute('aria-label', 'Expand profile sheet');
+    document.body.classList.remove('profile-open');
   });
 
   window.addEventListener('tour:select', showProfile);
@@ -472,9 +409,6 @@
     state = profiles[id] || null;
     panel.hidden = false;
     document.body.classList.add('profile-open');
-    document.body.classList.remove('sheet-expanded');
-    handle.setAttribute('aria-expanded', 'false');
-    handle.setAttribute('aria-label', 'Expand profile sheet');
     markerParts.length = 0;
     markers.replaceChildren();
     cities.replaceChildren();

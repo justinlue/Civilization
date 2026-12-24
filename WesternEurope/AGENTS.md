@@ -61,7 +61,7 @@ inline. Use system fonts and WebAudio so the game runs from a local file without
   `Specialties`, `Transport`, `Landscapes`, `Natural resources`, `Universities`), 324 distinct
   inline SVG postcards (`54 × 6`) with gentle 3D hover tilt, the `3D Landmark` badge, official
   Local names with BCP-47 `lang` attributes, Unicode-aware Lookup links, Popular city markers
-  and City cards, and the expandable mobile Bottom sheet.
+  and City cards, and the mobile Bottom sheet.
 - **Stamp rally (`src/stamps.html`)** listens to selection, tracks all 54 Destinations
   (`n / 54`), animates Stamp awards, confirms resets and presents the Completion certificate
   at `54 / 54`.

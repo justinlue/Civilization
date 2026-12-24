@@ -27,6 +27,23 @@ function distinctiveTokens(name) {
     .filter(t => t.folded.length >= 3 && !GENERIC_PLACE_TOKENS.has(t.folded));
 }
 
+function classifyClue(promptText) {
+  if (/outline/i.test(promptText)) return 'outline';
+  if (/\bmain city\b/i.test(promptText)) return 'main';
+  if (/\bcapital\b/i.test(promptText)) return 'capital';
+  return 'specialty';
+}
+
+function matchClueDestinations(clueType, promptText, dests) {
+  if (clueType === 'main') {
+    return dests.filter(d => d.cities.some(c => c.mainCity && promptText.endsWith(c.name + '?')));
+  }
+  if (clueType === 'capital') {
+    return dests.filter(d => d.cities.some(c => c.capital && promptText.endsWith(c.name + '?')));
+  }
+  return dests.filter(d => d.specialties.filter(s => promptText.includes(s)).length >= 2);
+}
+
 function assertClueDoesNotLeakAnswer(prompt, answerName) {
   const foldedPrompt = foldText(prompt);
   const foldedBase = foldText(basePlaceName(answerName));
@@ -120,7 +137,8 @@ offline(async ({ newPage, url }) => {
       }
 
       let answer;
-      if (/outline/i.test(prompt)) {
+      const clueType = classifyClue(prompt);
+      if (clueType === 'outline') {
         types.add('outline');
         const outlineSvg = quiz.getByRole('img', { name: /outline/i });
         assert.ok(await outlineSvg.isVisible(), 'Outline SVG must be visible for outline clues');
@@ -139,28 +157,22 @@ offline(async ({ newPage, url }) => {
         assert.ok(outlineMeta.vb[2] > 0 && outlineMeta.vb[3] > 0, `Outline viewBox must be positive: ${outlineMeta.vb}`);
         answer = outlines[outlineMeta.d];
         assert.ok(answer, 'Outline path d must match a Destination in #land');
-      } else if (/\bmain city\b/i.test(prompt)) {
+      } else if (clueType === 'main') {
         types.add('city');
         assert.doesNotMatch(prompt, /\bcapital\b/i, `Main-city prompt must never say "capital": ${prompt}`);
-        const matches = destinations.filter(d =>
-          d.cities.some(c => c.mainCity && prompt.endsWith(c.name + '?'))
-        );
+        const matches = matchClueDestinations(clueType, prompt, destinations);
         assert.equal(matches.length, 1, `Main-city clue must match exactly one Destination: ${prompt}`);
         answer = matches[0].name;
-      } else if (/\bcapital\b/i.test(prompt)) {
+      } else if (clueType === 'capital') {
         types.add('city');
-        const matches = destinations.filter(d =>
-          d.cities.some(c => c.capital && prompt.endsWith(c.name + '?'))
-        );
+        const matches = matchClueDestinations(clueType, prompt, destinations);
         assert.equal(matches.length, 1, `Capital clue must match exactly one Destination: ${prompt}`);
         assert.ok(!EXCLUDED_CAPITALS.has(matches[0].id),
           `Excluded Destination ${matches[0].id} (${matches[0].name}) must never receive a Capital clue`);
         answer = matches[0].name;
       } else {
         types.add('specialty');
-        const matches = destinations.filter(d =>
-          d.specialties.filter(s => prompt.includes(s)).length >= 2
-        );
+        const matches = matchClueDestinations(clueType, prompt, destinations);
         assert.equal(matches.length, 1, `Specialty clue must fit exactly one Destination: ${prompt}`);
         answer = matches[0].name;
       }
@@ -337,16 +349,10 @@ offline(async ({ newPage, url }) => {
   for (let n = 1; n <= 10; n++) {
     const prompt = await memQuiz.getByRole('heading').innerText();
     const options = await memChoices.allTextContents();
-    let answer;
-    if (/outline/i.test(prompt)) {
-      answer = memOutlines[await memQuiz.locator('#outline path').getAttribute('d')];
-    } else if (/\bmain city\b/i.test(prompt)) {
-      answer = destinations.find(d => d.cities.some(c => c.mainCity && prompt.endsWith(c.name + '?'))).name;
-    } else if (/\bcapital\b/i.test(prompt)) {
-      answer = destinations.find(d => d.cities.some(c => c.capital && prompt.endsWith(c.name + '?'))).name;
-    } else {
-      answer = destinations.find(d => d.specialties.filter(s => prompt.includes(s)).length >= 2).name;
-    }
+    const clueType = classifyClue(prompt);
+    const answer = clueType === 'outline'
+      ? memOutlines[await memQuiz.locator('#outline path').getAttribute('d')]
+      : matchClueDestinations(clueType, prompt, destinations)[0].name;
     await memChoices.nth(options.indexOf(answer)).click();
     await memQuiz.getByRole('button', { name: n === 10 ? 'See score' : 'Next question', exact: true }).click();
   }
@@ -395,6 +401,7 @@ offline(async ({ newPage, url }) => {
   // Country-qualified names have been exercised in the rendered Quiz dialog.
   const auditPage = await newPage({ viewport: { width: 1280, height: 800 } });
   await auditPage.goto(url);
+  await auditPage.addScriptTag({ content: `${classifyClue}\n${matchClueDestinations}` });
   const sweep = await auditPage.evaluate(({ excludedList, targetOutlines, qualifiedNames }) => {
     let seed = 42;
     Math.random = () => {
@@ -454,7 +461,8 @@ offline(async ({ newPage, url }) => {
 
         let answerDest = null;
         let kind = '';
-        if (/outline/i.test(promptText)) {
+        const clueType = classifyClue(promptText);
+        if (clueType === 'outline') {
           kind = 'outline';
           const dAttr = outlinePath.getAttribute('d') || '';
           const id = landPaths.get(dAttr);
@@ -473,21 +481,21 @@ offline(async ({ newPage, url }) => {
               };
             }
           }
-        } else if (/\bmain city\b/i.test(promptText)) {
+        } else if (clueType === 'main') {
           kind = 'city';
           if (/\bcapital\b/i.test(promptText)) {
             errors.push(`Round ${rounds} Q${q}: main-city prompt mentioned "capital": ${promptText}`);
           }
-          const matches = dests.filter(d => d.cities.some(c => c.mainCity && promptText.endsWith(c.name + '?')));
+          const matches = matchClueDestinations(clueType, promptText, dests);
           if (matches.length !== 1) {
             errors.push(`Round ${rounds} Q${q}: main-city prompt matched ${matches.length} destinations: ${promptText}`);
           } else {
             answerDest = matches[0];
             seenMains.add(answerDest.id);
           }
-        } else if (/\bcapital\b/i.test(promptText)) {
+        } else if (clueType === 'capital') {
           kind = 'city';
-          const matches = dests.filter(d => d.cities.some(c => c.capital && promptText.endsWith(c.name + '?')));
+          const matches = matchClueDestinations(clueType, promptText, dests);
           if (matches.length !== 1) {
             errors.push(`Round ${rounds} Q${q}: capital prompt matched ${matches.length} destinations: ${promptText}`);
           } else {
@@ -499,7 +507,7 @@ offline(async ({ newPage, url }) => {
           }
         } else {
           kind = 'specialty';
-          const matches = dests.filter(d => d.specialties.filter(s => promptText.includes(s)).length >= 2);
+          const matches = matchClueDestinations(clueType, promptText, dests);
           if (matches.length !== 1) {
             errors.push(`Round ${rounds} Q${q}: specialty prompt matched ${matches.length} destinations: ${promptText}`);
           } else {
