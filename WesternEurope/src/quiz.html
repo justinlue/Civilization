@@ -65,8 +65,28 @@
     if (mascot && rally) rally.before(mascot);
   };
 
-  get('close-quiz').onclick = () => quiz.close();
-  quiz.onclose = restoreGuide;
+  let handledClose = false;
+  const finishClose = () => {
+    restoreGuide();
+    start.focus({ preventScroll: true });
+  };
+  const closeQuiz = () => {
+    handledClose = true;
+    if (quiz.open) quiz.close();
+    finishClose();
+  };
+  get('close-quiz').onclick = closeQuiz;
+  quiz.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeQuiz();
+  });
+  quiz.onclose = () => {
+    if (handledClose) {
+      handledClose = false;
+      return;
+    }
+    finishClose();
+  };
   quiz.onkeydown = event => event.stopPropagation();
 
   const destinations = Object.values(profiles);
