@@ -1,7 +1,7 @@
 # Spec: Western Europe Tour Map
 
 > Project: WesternEurope section. Vocabulary: see `WesternEurope/GLOSSARY.md`.
-> Status: needs-info (waiting for the user's explicit approval to start coding)
+> Status: resolved (tickets 01–11 implemented, reviewed, and verified on `codex/western-europe-tour-map`)
 > Design agreed in three grilling rounds ("yes to all" each time).
 
 ## Problem Statement
